@@ -248,7 +248,7 @@ figure.fig figcaption b{color:var(--green)}
 <h2><span class="n">09</span>리소스 활용하기</h2>
 <div class="sum"><b class="t">한 줄 요약</b>리소스는 <span class="k">앱 리소스</span>(R)와 <span class="k">플랫폼 리소스</span>(android.R)로 나뉨. 디렉터리 이름의 붙임표(-) 뒤에 조건(ko-rKR, land, xhdpi…)을 붙이면, 코드는 식별자 하나만 쓰고 기기 환경에 맞는 리소스는 플랫폼이 알아서 고름. 크기는 dp/sp로 설계하고, 코드에서는 px = dp × (dpi/160)으로 변환.</div>
 <h3>09-1 리소스 개요: 앱 리소스 vs 플랫폼 리소스</h3>
-<p>리소스는 크게 둘로 나뉨.</p>
+<p>리소스는 크게 둘로 나뉘어요.</p>
 <ul>
   <li><span class="k">앱 리소스</span> – 개발자가 직접 <code>res</code> 아래에 추가한 리소스 → 내 앱의 <code>R</code>에 등록</li>
   <li><span class="k">플랫폼 리소스</span> – 안드로이드 플랫폼이 미리 제공하는 리소스 → <code>android.R</code>에 등록</li>
@@ -256,8 +256,8 @@ figure.fig figcaption b{color:var(--green)}
 
 <h4>앱 리소스의 이름 규칙</h4>
 <ul>
-  <li>리소스 디렉터리명은 <span class="k">고정</span> – drawable, layout, values … 처럼 정해진 이름만 써야 해요. 내 마음대로 <code>images</code> 같은 폴더를 만들면 리소스로 인식 안 됨.</li>
-  <li>리소스 파일명은 자바의 이름 규칙을 따르며 <span class="k">알파벳 대문자 사용 불가</span> (예: <code>gradient_box.xml</code> ✔, <code>GradientBox.xml</code> ✘)</li>
+  <li>리소스 디렉터리명은 <span class="k">고정</span> – drawable, layout, values … 처럼 정해진 이름만 사용 가능. 내 마음대로 <code>images</code> 같은 폴더를 만들면 리소스로 인식 안 됨.</li>
+  <li>리소스 파일명은 자바의 이름 규칙을 따르며 <span class="k">알파벳 대문자 사용 불가</span>. 예) <code>gradient_box.xml</code> ✔, <code>GradientBox.xml</code> ✘</li>
   <li>리소스 <b>디렉터리명</b>과 <b>파일명</b>이 <span class="k">R 파일</span>에 식별자로 등록 → <code>R.drawable.gradient_box</code>, <code>R.layout.activity_main</code></li>
   <li><b>예외</b>: <span class="k">values</span>에 추가하는 리소스는 파일명이 아니라 태그의 name 속성값이 식별자 (아래에서 설명)</li>
 </ul>
@@ -293,7 +293,7 @@ figure.fig figcaption b{color:var(--green)}
   </div>
   <figcaption><b>그림 9-1</b> 프로젝트를 만들면 res 아래에 drawable·layout·mipmap·values가 기본 생성. 나머지는 필요할 때 직접 추가</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> <b>animator</b> = 속성 애니메이션, <b>anim</b> = 트윈 애니메이션. 이름이 비슷하니 짝으로 외우기. 또 <b>color 디렉터리</b>(상태별 색상 목록, selector)와 <b>values/colors.xml</b>(단순 색상 값)은 다른 것!</div>
+<div class="trap"><strong>헷갈림 주의</strong> <b>animator</b> = 속성 애니메이션, <b>anim</b> = 트윈 애니메이션. 이름이 비슷하니 짝으로 외우기. 또 <b>color 디렉터리</b>(상태별 색상 목록, selector)와 <b>values/colors.xml</b>(단순 색상 값)은 서로 다른 것.</div>
 
 <h3>레이아웃·이미지 리소스 (layout, drawable)</h3>
 <ul>
@@ -346,7 +346,7 @@ figure.fig figcaption b{color:var(--green)}
 <tr><td><span class="k">&lt;solid&gt;</span></td><td>도형의 색상 지정 (단색)</td></tr>
 <tr><td><span class="k">&lt;stroke&gt;</span></td><td>도형의 윤곽선 지정</td></tr>
 </table></div>
-<div class="trap"><strong>헷갈림 주의</strong> <b>solid</b>는 안을 채우는 단색, <b>gradient</b>는 그러데이션 채우기, <b>stroke</b>는 테두리선. corners는 rectangle에서만 의미가 있어요 (oval에는 모서리가 없으니까).</div>
+<div class="trap"><strong>헷갈림 주의</strong> <b>solid</b>는 안을 채우는 단색, <b>gradient</b>는 그러데이션 채우기, <b>stroke</b>는 테두리선. corners는 rectangle에서만 의미 있음 (oval에는 모서리가 없으니까).</div>
 
 <h3>실행 아이콘·값 리소스 (mipmap, values)</h3>
 <ul>
@@ -389,7 +389,7 @@ binding.textView.text = getString(R.string.txt_data2)</pre>
   </div>
   <figcaption><b>그림 9-3</b> values 리소스는 파일명(strings)이 아니라 태그 이름(string) + name 값(txt_data1)이 식별자가 됨</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> drawable·layout 같은 일반 리소스는 <b>파일명</b>이 식별자 (대문자 ✘). values 리소스는 <b>name 속성값</b>이 식별자이고 파일명은 자유 (대문자 ✔). 그래서 strings.xml을 MyStrings.xml로 바꿔도 <code>R.string.txt_data1</code>은 그대로!</div>
+<div class="exam"><strong>시험 포인트</strong> drawable·layout 같은 일반 리소스는 <b>파일명</b>이 식별자 (대문자 ✘). values 리소스는 <b>name 속성값</b>이 식별자이고 파일명은 자유 (대문자 ✔). 그래서 strings.xml을 MyStrings.xml로 바꿔도 <code>R.string.txt_data1</code>은 그대로.</div>
 
 <h4>색상·크기 리소스</h4>
 <pre><span class="c">&lt;!-- res/values/colors.xml : 색상 리소스 등록 --&gt;</span>
@@ -484,7 +484,7 @@ binding.textView.textSize = resources.getDimension(R.dimen.txt_size)</pre>
   </div>
   <figcaption><b>그림 9-5</b> 상속 + 재정의 결과 = 속성 3개 (20sp, 파란 글자, 빨간 배경). 부모의 노란색은 덮어써져서 안 보임</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> 뷰에 스타일을 줄 때는 <code>style="@style/…"</code> – 앞에 <b>android: 가 붙지 않아요</b>. 반면 스타일 안의 item 이름은 <code>name="android:textColor"</code>처럼 android:가 붙음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 뷰에 스타일을 줄 때는 <code>style="@style/…"</code> – 앞에 <b>android: 가 붙지 않음</b>. 반면 스타일 안의 item 이름은 <code>name="android:textColor"</code>처럼 android:가 붙음.</div>
 
 <h3>색상 리소스 (color 디렉터리)</h3>
 <ul>
@@ -515,7 +515,7 @@ binding.textView.textSize = resources.getDimension(R.dimen.txt_size)</pre>
   </div>
   <figcaption><b>그림 9-6</b> 하나의 @color/button_text가 뷰의 상태에 따라 다른 색으로 바뀜. ※ Button에는 state_focused가 적용 안 됨 → EditText에 적용해 보기</figcaption>
 </figure>
-<p>위에서부터 순서대로 검사해서 <b>처음 맞는 item</b>이 적용돼요. 그래서 조건 없는 기본 item은 <b>맨 마지막</b>에 둠 (맨 위에 두면 항상 그것만 걸림).</p>
+<p>위에서부터 순서대로 검사해서 <b>처음 맞는 item</b>이 적용돼요. 그래서 조건 없는 기본 item은 <b>맨 마지막</b>에 둬요 (맨 위에 두면 항상 그것만 걸려요).</p>
 <figure class="fig">
   <div class="figrow" style="align-items:flex-start">
     <div class="figcol"><div class="ch09-dlg">
@@ -643,9 +643,9 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
 
 <h4>리소스 조건 = 디렉터리 이름의 붙임표(-) 뒤 단어</h4>
 <ul>
-  <li>리소스 디렉터리 이름에서 <span class="k">붙임표(-) 뒤의 단어</span>가 리소스의 조건 (예: mipmap<b>-hdpi</b>)</li>
+  <li>리소스 디렉터리 이름에서 <span class="k">붙임표(-) 뒤의 단어</span>가 리소스의 조건. 예) mipmap<b>-hdpi</b></li>
   <li><b>동일한 파일명</b>의 여러 리소스를 서로 다른 조건의 리소스 디렉터리에 구분해서 저장</li>
-  <li>R 파일에는 <span class="k">식별자가 하나만</span> 생성되며, 코드에서는 각 리소스를 구분할 필요 없이 하나의 식별자만 사용 (예: <code>R.mipmap.ic_launcher</code>)</li>
+  <li>R 파일에는 <span class="k">식별자가 하나만</span> 생성되며, 코드에서는 각 리소스를 구분할 필요 없이 하나의 식별자만 사용. 예) <code>R.mipmap.ic_launcher</code></li>
   <li>코드에서 알고리즘(if문 등)으로 해결하지 않고 디렉터리명에 조건을 명시하면 각 환경에 맞는 리소스를 <b>플랫폼이 알아서 적용</b></li>
 </ul>
 <h4>실행 아이콘의 디렉터리 조건</h4>
@@ -795,7 +795,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
         android:layout_weight=<span class="s">"1"</span>
         android:src=<span class="s">"@drawable/image2"</span>/&gt;
 &lt;/<span class="kw">LinearLayout</span>&gt;</pre>
-<p>세로 화면에선 <b>vertical + height 0dp + weight 1</b>로 위아래 반씩, 가로 화면에선 <b>horizontal + width 0dp + weight 1</b>로 좌우 반씩 (7장 layout_weight 복습: 나누는 방향의 크기를 0dp로).</p>
+<p>세로 화면에선 <b>vertical + height 0dp + weight 1</b>로 위아래 반씩, 가로 화면에선 <b>horizontal + width 0dp + weight 1</b>로 좌우 반씩 나눠요 (7장 layout_weight 복습: 나누는 방향의 크기를 0dp로).</p>
 <pre><span class="c">// MainActivity.kt – ver1</span>
 <span class="kw">class</span> MainActivity : AppCompatActivity() {
     <span class="kw">override fun</span> onCreate(savedInstanceState: Bundle?) {
@@ -888,10 +888,10 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
   </div>
   <figcaption><b>그림 9-16</b> 기기 언어 설정만 바꿨는데 화면 문자열과 앱 이름(app_name)이 같이 바뀜. 코드는 @string/intro 그대로</figcaption>
 </figure>
-<div class="tip"><strong>팁</strong> 조건 없는 <code>values/strings.xml</code>은 <b>기본 리소스</b>예요. 기기 언어가 일본어처럼 따로 준비하지 않은 언어면 기본(영어)이 쓰여요. 그래서 기본 폴더에는 모든 name이 다 있어야 안전.</div>
+<div class="tip"><strong>팁</strong> 조건 없는 <code>values/strings.xml</code>은 <b>기본 리소스</b>예요. 기기 언어가 일본어처럼 따로 준비하지 않은 언어면 기본(영어)이 쓰여요. 그래서 기본 폴더에는 모든 name이 다 있어야 안전해요.</div>
 
 <h3>09-3 폰 크기의 호환성: 화면 호환성 개요</h3>
-<p>안드로이드는 다양한 기기에서 실행되고, 기기마다 <b>화면 크기</b>와 <b>픽셀 밀도</b>가 다양함. 시스템이 기본적인 배율 조정과 크기 변경을 해 주지만, 각 화면에서 UI가 매끄럽게 보이게 하려면 개발자의 <b>추가 작업</b>이 필요.</p>
+<p>안드로이드는 다양한 기기에서 실행되고, 기기마다 <b>화면 크기</b>와 <b>픽셀 밀도</b>가 제각각이에요. 시스템이 기본적인 배율 조정과 크기 변경을 해 주지만, 각 화면에서 UI가 매끄럽게 보이게 하려면 개발자의 <b>추가 작업</b>이 필요해요.</p>
 <div class="two">
   <div class="card"><b>다양한 화면 크기 지원</b><ul><li>유연한 레이아웃 제공</li><li>대체 레이아웃 제공</li><li>늘릴 수 있는 이미지 사용</li></ul></div>
   <div class="card"><b>다양한 픽셀 밀도(<span class="k">dpi</span>: dots per inch) 지원</b><ul><li>밀도 독립성을 구현한 UI 디자인 → 픽셀 대신 <span class="k">dp</span> 단위 사용</li><li>대체 비트맵 제공</li><li>벡터 그래픽 사용</li></ul></div>
@@ -915,7 +915,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
     <li><span class="k">dp</span> (dip: density-independent pixels)<br>– 실제 스크린의 밀도에 기반한 <b>논리적 픽셀</b> 단위<br>– <span class="k">160dpi</span> 화면의 1픽셀이 1dp<br>– <b>그래픽 요소</b>는 dp로 설계 권고</li>
     <li><span class="k">sp</span> (sip: scale-independent pixels)<br>– dp와 비슷하지만 <b>글꼴 크기 설정</b>에도 영향을 받음<br>– <b>텍스트 요소</b>는 sp로 설계 권고</li></ul></div>
 </div>
-<div class="trap"><strong>헷갈림 주의</strong> dp와 sp는 기본 크기가 같지만, 사용자가 설정에서 “글꼴 크기 크게”를 하면 <b>sp만</b> 커져요. 그래서 글자 크기(textSize)는 sp, 뷰 크기·여백은 dp. dp의 정식 이름은 density-independent, sp는 scale-independent.</div>
+<div class="trap"><strong>헷갈림 주의</strong> dp와 sp는 기본 크기가 같지만, 사용자가 설정에서 “글꼴 크기 크게”를 하면 <b>sp만</b> 커짐. 그래서 글자 크기(textSize)는 sp, 뷰 크기·여백은 dp. dp의 정식 이름은 density-independent, sp는 scale-independent.</div>
 
 <h3>단위 변환 (dp → px)</h3>
 <ul>
@@ -937,7 +937,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
 
     <span class="c">// Use mGestureThreshold as a distance in pixels...</span>
 }</pre>
-<p><code>+ 0.5f</code> 후 <code>toInt()</code> = 소수점 버리기 전에 0.5를 더해서 <b>반올림</b> 효과.</p>
+<p><code>+ 0.5f</code> 후 <code>toInt()</code> = 소수점 버리기 전에 0.5를 더해서 <b>반올림</b> 효과를 내요.</p>
 <div class="two">
   <div class="tbl" style="margin:0"><table>
   <tr><th colspan="2">다양한 화면의 픽셀 밀도</th></tr>
@@ -968,8 +968,8 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
   </div>
   <figcaption><b>그림 9-18</b> 같은 16dp(GESTURE_THRESHOLD_DP)도 밀도가 높을수록 픽셀 수가 늘어나서 실제 눈에 보이는 길이는 같아짐. 아이콘 48×48(mdpi) → 192×192(xxxhdpi)도 같은 원리</figcaption>
 </figure>
-<div class="ex"><p>xhdpi(320dpi) 폰에서 100dp는 몇 px? 배율 = 320/160 = 2.0 → 100 × 2 = <b>200px</b>. xxhdpi(480dpi)라면 배율 3.0 → <b>300px</b>.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> <code>resources.displayMetrics.density</code>는 <b>밀도 배율</b>(1.0, 1.5, 2.0 …)이지 dpi 값(160, 240 …)이 아님. dpi/160을 이미 계산해 둔 값이라 바로 곱하면 돼요.</div>
+<div class="ex"><p>xhdpi(320dpi) 폰에서 100dp는 몇 px? 배율 = 320/160 = 2.0 → 100 × 2 = <b>200px</b>이에요. xxhdpi(480dpi)라면 배율 3.0 → <b>300px</b>이 돼요.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>resources.displayMetrics.density</code>는 <b>밀도 배율</b>(1.0, 1.5, 2.0 …)이지 dpi 값(160, 240 …)이 아님. dpi/160을 이미 계산해 둔 값이라 바로 곱하면 됨.</div>
 
 <h3>화면 정보 가져오기 (WindowMetrics / DisplayMetrics)</h3>
 <ul>
@@ -1052,7 +1052,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
     &lt;<span class="kw">string</span> name=<span class="s">"intro_button"</span>&gt;설정&lt;/<span class="kw">string</span>&gt;
     &lt;<span class="kw">string</span> name=<span class="s">"intro_delay"</span>&gt;나중에 하기&lt;/<span class="kw">string</span>&gt;
 &lt;/<span class="kw">resources</span>&gt;</pre>
-<p>name은 두 파일에서 <b>똑같고</b> 값만 다름 → 레이아웃은 <code>@string/intro_main</code> 하나만 쓰면 됨.</p>
+<p>name은 두 파일에서 <b>똑같고</b> 값만 달라요. 그래서 레이아웃은 <code>@string/intro_main</code> 하나만 쓰면 돼요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:flex-start">
     <div class="figcol"><div class="ch09-dlg">
@@ -1145,10 +1145,10 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
   </div>
   <figcaption><b>그림 9-22</b> 위에서부터 below로 쌓고, 아래에서부터 alignParentBottom → above로 쌓는 RelativeLayout 배치</figcaption>
 </figure>
-<p class="memo">버튼 배경 <code>@drawable/round_button</code>은 drawable에 따로 넣어 둔 둥근 버튼 이미지예요 (슬라이드 29의 drawable 목록에 round_button이 보임).</p>
+<p class="memo">버튼 배경 <code>@drawable/round_button</code>은 drawable에 따로 넣어 둔 둥근 버튼 이미지예요 (슬라이드 29의 drawable 목록에 round_button이 보여요).</p>
 
 <h4>5단계. 가로 방향 화면 – layout-land/activity_main.xml</h4>
-<p>layout 우클릭 → New → Layout Resource File → File name: activity_main, Root element: RelativeLayout → Available qualifiers에서 <b>Orientation</b> 선택 → &gt;&gt; → Screen orientation: <b>Landscape</b> → Directory name이 <code>layout-land</code>로 자동 생성.</p>
+<p>layout 우클릭 → New → Layout Resource File → File name: activity_main, Root element: RelativeLayout → Available qualifiers에서 <b>Orientation</b> 선택 → &gt;&gt; → Screen orientation: <b>Landscape</b> → Directory name이 <code>layout-land</code>로 자동으로 정해져요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:flex-start">
     <div class="figcol"><div class="ch09-dlg">
@@ -1208,13 +1208,13 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
   </div>
   <figcaption><b>그림 9-24</b> 언어별 문자열 리소스 테스트와 화면 회전 테스트. 슬라이드 화면에선 버튼 글자가 두 언어 모두 TURN ON / NOT NOW로 찍혀 있음</figcaption>
 </figure>
-<div class="eg">코드는 한 줄도 안 바꿨어요. “영어면 이 파일, 한국어면 저 파일, 가로면 이 레이아웃”을 <b>폴더 이름</b>에 적어 두기만 하면 플랫폼이 실행 순간의 환경을 보고 알맞은 걸 골라 줍니다. 이게 리소스 조건 설정의 핵심.</div>
+<div class="eg">코드는 한 줄도 안 바꿨어요. “영어면 이 파일, 한국어면 저 파일, 가로면 이 레이아웃”을 <b>폴더 이름</b>에 적어 두기만 하면 플랫폼이 실행 순간의 환경을 보고 알맞은 걸 골라 줘요. 이게 리소스 조건 설정의 핵심이에요.</div>
 </section>
 
 <!-- ============ CH10 ============ -->
 <section id="ch10">
 <h2><span class="n">10</span>다이얼로그와 알림 이용하기</h2>
-<div class="sum"><b class="t">한 줄 요약</b>API 레벨 호환성은 <span class="k">Build.VERSION.SDK_INT</span>로 직접 분기하고, dangerous 퍼미션은 <span class="k">checkSelfPermission</span>으로 확인한 뒤 <span class="k">registerForActivityResult</span>로 요청해요. AlertDialog.Builder로 다이얼로그를 만들고, 알림은 채널 → <span class="k">NotificationCompat.Builder</span> → <span class="k">notify()</span> 순서로 띄워요.</div>
+<div class="sum"><b class="t">한 줄 요약</b>API 레벨 호환성은 <span class="k">Build.VERSION.SDK_INT</span>로 직접 분기하고, dangerous 퍼미션은 <span class="k">checkSelfPermission</span>으로 확인한 뒤 <span class="k">registerForActivityResult</span>로 요청. 다이얼로그는 AlertDialog.Builder로 만들고, 알림은 채널 → <span class="k">NotificationCompat.Builder</span> → <span class="k">notify()</span> 순서로 발생.</div>
 <h3>10-1 API 레벨 설정 (compileSdk · minSdk · targetSdk)</h3>
 <p>모듈 수준 빌드 파일(build.gradle.kts)에 API 레벨 3개를 적어요. 각각 하는 일이 달라요.</p>
 <div class="tbl"><table>
@@ -1239,7 +1239,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
 <pre>compileSdk = 36
 minSdk = 24
 targetSdk = 36</pre>
-<p>→ 이 앱은 <b>36</b> 버전 API로 컴파일·테스트하지만 <b>24</b> 버전 기기에서도 오류 없이 동작해야 해요. 그래서 <b>minSdk보다 상위 버전에서 추가된 API</b>를 쓰면 호환성을 고려해야 함.</p>
+<p>→ 이 앱은 <b>36</b> 버전 API로 컴파일·테스트하지만 <b>24</b> 버전 기기에서도 오류 없이 동작해야 해요. 그래서 <b>minSdk보다 상위 버전에서 추가된 API</b>를 쓰면 호환성을 고려해야 해요.</p>
 <figure class="fig">
   <div class="sc"><svg class="ch10-svg" viewBox="0 0 640 170" role="img" aria-label="API 레벨 1, 24, 31, 36 타임라인">
     <line class="lnm" x1="60" y1="30" x2="60" y2="140"/><line class="lnm" x1="230" y1="30" x2="230" y2="140"/>
@@ -1278,7 +1278,7 @@ targetSdk = 36</pre>
             Notification.CallStyle.forIncomingCall(caller, declineIntent, answerIntent)
         )
 }</pre>
-<div class="trap"><strong>헷갈림 주의</strong> 애너테이션은 <b>스튜디오의 오류 표시만</b> 없애 줄 뿐, 낮은 버전 기기에서 실행되면 여전히 죽어요. 앱이 <b>실행될 때</b> 문제를 막으려면 <span class="k">Build.VERSION.SDK_INT</span>로 기기 버전을 직접 비교하는 코드가 필요해요. 그래서 실습은 둘을 같이 씀 (함수엔 @RequiresApi, 호출부엔 if).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 애너테이션은 <b>스튜디오의 오류 표시만</b> 없애 줄 뿐, 낮은 버전 기기에서 실행되면 여전히 앱이 죽음. 앱이 <b>실행될 때</b> 문제를 막으려면 <span class="k">Build.VERSION.SDK_INT</span>로 기기 버전을 직접 비교하는 코드 필요. 그래서 실습은 둘을 같이 씀 (함수엔 @RequiresApi, 호출부엔 if).</div>
 <div class="exam"><strong>시험 포인트</strong> 이 장에 나오는 <code>Build.VERSION_CODES</code> 상수 ↔ API 레벨
 <div class="tbl" style="margin:6px 0 0"><table>
 <tr><th>상수</th><th>API</th><th>이 장에서 쓰인 곳</th></tr>
@@ -1289,7 +1289,7 @@ targetSdk = 36</pre>
 </table></div></div>
 
 <h3>10-2 퍼미션 설정과 퍼미션 사용 설정</h3>
-<p>퍼미션(permission) = 앱의 특정 기능에 부여한 <b>접근 권한</b>. A 앱의 컴포넌트를 B 앱에서 쓰는 상황에서, A 앱이 컴포넌트에 퍼미션을 걸면 B 앱은 그냥은 연동할 수 없어요.</p>
+<p>퍼미션(permission)은 앱의 특정 기능에 부여한 <b>접근 권한</b>이에요. A 앱의 컴포넌트를 B 앱에서 쓰는 상황에서, A 앱이 컴포넌트에 퍼미션을 걸면 B 앱은 그냥은 연동할 수 없어요.</p>
 <figure class="fig">
   <div class="figrow">
     <div class="figcol">
@@ -1374,7 +1374,7 @@ targetSdk = 36</pre>
 </figure>
 
 <h4>컴포넌트에 퍼미션 적용</h4>
-<p>&lt;permission&gt;만 선언하면 끝이 아니라, 보호하려는 <b>컴포넌트에 적용</b>해야 해요. 실습에선 테스트용 OneActivity를 추가해서 걸어 봄.</p>
+<p>&lt;permission&gt;만 선언하면 끝이 아니라, 보호하려는 <b>컴포넌트에 적용</b>해야 해요. 실습에선 테스트용 OneActivity를 추가해서 걸어 봐요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <div class="box" style="text-align:left;font-size:12px;width:220px">
@@ -1406,7 +1406,7 @@ targetSdk = 36</pre>
 &lt;/application&gt;</pre>
 <p>그러면 이 컴포넌트를 <b>이용하는 쪽</b>은 매니페스트에 이렇게 선언해야 정상 실행돼요.</p>
 <pre>&lt;uses-permission android:name=<span class="s">"com.example.permission.TEST_PERMISSION"</span> /&gt;</pre>
-<div class="trap"><strong>헷갈림 주의</strong> 컴포넌트에 거는 건 <code>&lt;activity <b>android:permission</b>="..."&gt;</code> <b>속성</b>이고, 퍼미션을 새로 정의하는 건 <code>&lt;permission&gt;</code> <b>태그</b>예요. 둘 다 이름이 “permission”이라 섞이기 쉬움.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 컴포넌트에 거는 건 <code>&lt;activity <b>android:permission</b>="..."&gt;</code> <b>속성</b>이고, 퍼미션을 새로 정의하는 건 <code>&lt;permission&gt;</code> <b>태그</b>. 둘 다 이름이 “permission”이라 섞이기 쉬움.</div>
 
 <h4>시스템이 보호하는 기능도 &lt;uses-permission&gt;</h4>
 <div class="tbl"><table>
@@ -1421,7 +1421,7 @@ targetSdk = 36</pre>
 </table></div>
 
 <h3>10-2 퍼미션 허용 확인 (API 23부터 허가제)</h3>
-<p><b>API 레벨 <span class="k">23</span></b>부터 <b>허가제</b>로 바뀌었어요. &lt;uses-permission&gt;으로 선언했더라도 사용자가 <b>권한 화면에서 거부</b>할 수 있게 됨. 그래서 앱을 <b>실행할 때</b> 거부됐는지 확인하고, 거부됐으면 다시 허용해 달라고 요청해야 해요.</p>
+<p><b>API 레벨 <span class="k">23</span></b>부터 <b>허가제</b>로 바뀌었어요. &lt;uses-permission&gt;으로 선언했더라도 사용자가 <b>권한 화면에서 거부</b>할 수 있게 됐어요. 그래서 앱을 <b>실행할 때</b> 거부됐는지 확인하고, 거부됐으면 다시 허용해 달라고 요청해야 해요.</p>
 <figure class="fig">
   <div class="figrow">
     <div class="figcol"><div class="phone"><div class="sb"><span>6:29</span><span>▮▮</span></div><div class="scr" style="font-size:10px">
@@ -1440,7 +1440,7 @@ targetSdk = 36</pre>
       <div>🎤 마이크</div><div>👤 연락처</div><div>📍 위치</div><div>📞 전화</div>
     </div><div class="nb"></div></div><span class="cap">네이버 지도 설치 직후<br>초기 퍼미션은 모두 거부 상태</span></div>
   </div>
-  <figcaption><b>그림 10-6</b> 선언만으로는 안 되고, 사용자가 언제든 거부할 수 있다</figcaption>
+  <figcaption><b>그림 10-6</b> 선언만으로는 부족. 사용자가 언제든 거부 가능</figcaption>
 </figure>
 
 <h4>① 허용했는지 확인: checkSelfPermission()</h4>
@@ -1458,7 +1458,7 @@ targetSdk = 36</pre>
 
 <h4>② 거부됐으면 요청: ActivityResultLauncher</h4>
 <ul>
-  <li><span class="k">ActivityResultLauncher</span> 객체를 이용하고, 이 객체는 <span class="k">registerForActivityResult()</span> 함수로 만들어요.</li>
+  <li><span class="k">ActivityResultLauncher</span> 객체를 이용. 이 객체는 <span class="k">registerForActivityResult()</span> 함수로 생성</li>
   <li>첫 번째 매개변수: 어떤 요청인지 나타내는 <b>ActivityResultContract</b> 타입 객체 (서브클래스가 여러 개)
     <ul><li>퍼미션 허용 요청 → <span class="k">RequestPermission</span></li>
         <li>다른 액티비티를 실행하고 결과를 돌려받기 → StartActivityForResult</li></ul></li>
@@ -1510,11 +1510,11 @@ requestPermissionLauncher.launch(<span class="s">"android.permission.ACCESS_FINE
   </div>
   <figcaption><b>그림 10-7</b> 확인 → (거부면) 요청 다이얼로그 → 결과는 콜백으로. 허용하면 앱 권한 화면의 위치가 “앱 사용 중에만 허용”으로 바뀜</figcaption>
 </figure>
-<div class="tip"><strong>팁</strong> 같은 이름으로 설치된 이전 앱의 권한이 그대로 남아 있으니, 권한 테스트를 다시 할 때는 권한을 바꾸거나 앱을 삭제 후 재설치하세요.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 슬라이드 18의 코드처럼 콜백 매개변수를 생략하면 <code>if(it)</code>로 써요 – <code>it</code>이 곧 isGranted(Boolean). <code>registerForActivityResult()</code>는 <b>등록</b>, <code>launch()</code>가 <b>실제 요청</b>이에요.</div>
+<div class="tip"><strong>팁</strong> 같은 이름으로 설치된 이전 앱의 권한이 그대로 남아 있으니, 권한 테스트를 다시 할 때는 권한을 바꾸거나 앱을 삭제 후 재설치하면 돼요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 슬라이드 18의 코드처럼 콜백 매개변수를 생략하면 <code>if(it)</code>로 씀 – <code>it</code>이 곧 isGranted(Boolean). <code>registerForActivityResult()</code>는 <b>등록</b>, <code>launch()</code>가 <b>실제 요청</b>.</div>
 
 <h3>10-3 토스트 메시지</h3>
-<p>토스트는 화면 아래쪽에 잠깐 보였다가 사라지는 문자열. <code>Toast.<span class="k">makeText</span>()</code>로 만들고 <code>show()</code>로 띄워요.</p>
+<p>토스트는 화면 아래쪽에 잠깐 보였다가 사라지는 문자열이에요. <code>Toast.<span class="k">makeText</span>()</code>로 만들고 <code>show()</code>로 띄워요.</p>
 <pre>open static fun makeText(context: Context!, text: CharSequence!, duration: Int): Toast!
 open static fun makeText(context: Context!, resId: Int, duration: Int): Toast!</pre>
 <p>세 번째 매개변수 = 출력 시간: <span class="k">LENGTH_SHORT</span> 또는 LENGTH_LONG</p>
@@ -1531,7 +1531,7 @@ toast.show()</pre>
   <figcaption><b>그림 10-8</b> 지도 앱에서 뒤로 가기를 한 번 누르면 아래쪽에 잠깐 뜨는 토스트</figcaption>
 </figure>
 <h4>Toast.Callback – API 30</h4>
-<p>토스트가 <b>보이거나 사라지는 순간</b>을 콜백으로 감지할 수 있어요. 이 기능은 <b>API 레벨 <span class="k">30</span></b>에서 추가 → 호환성 고려 필요.</p>
+<p>토스트가 <b>보이거나 사라지는 순간</b>을 콜백으로 감지할 수 있어요. 이 기능은 <b>API 레벨 <span class="k">30</span></b>에서 추가됐으니 호환성을 고려해야 해요.</p>
 <pre><span class="kw">class</span> MainActivity : AppCompatActivity() {
     <span class="kw">override fun</span> onCreate(savedInstanceState: Bundle?) {
         ...
@@ -1559,10 +1559,10 @@ toast.show()</pre>
 }</pre>
 <div class="out">toast shown
 toast hidden</div>
-<p class="memo"><code>object : Toast.Callback()</code>에 괄호가 있는 이유 = Toast.Callback은 인터페이스가 아니라 (추상) <b>클래스</b>라서 생성자를 호출 (8장 OnBackPressedCallback과 같은 패턴).</p>
+<p class="memo"><code>object : Toast.Callback()</code>에 괄호가 있는 건 Toast.Callback이 인터페이스가 아니라 (추상) <b>클래스</b>라서 생성자를 호출하기 때문이에요 (8장 OnBackPressedCallback과 같은 패턴).</p>
 
 <h3>10-3 날짜 또는 시간 입력받기</h3>
-<p>날짜는 <span class="k">DatePickerDialog</span>, 시간은 <span class="k">TimePickerDialog</span>. 사용자가 고른 값은 <b>콜백 함수</b>로 받아요.</p>
+<p>날짜는 <span class="k">DatePickerDialog</span>, 시간은 <span class="k">TimePickerDialog</span>로 입력받아요. 사용자가 고른 값은 <b>콜백 함수</b>로 받아요.</p>
 <pre>DatePickerDialog(<span class="kw">this</span>, <span class="kw">object</span>: DatePickerDialog.OnDateSetListener {
     <span class="kw">override fun</span> onDateSet(p0: DatePicker?, p1: Int, p2: Int, p3: Int) {   <span class="c">// 사용자가 설정한 년, 월, 일</span>
         Log.d(<span class="s">"kkang"</span>, <span class="s">"year : $p1, month : ${p2+1}, dayOfMonth : $p3"</span>)
@@ -1610,10 +1610,10 @@ TimePickerDialog(<span class="kw">this</span>, <span class="kw">object</span>: T
   </div>
   <figcaption><b>그림 10-9</b> 데이트 피커 / 타임 피커 다이얼로그. 날짜는 월 값 8로 열어서 <b>9월</b> 21일, 시간은 24시간 형식이라 15:00</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> 월(month)은 <b>0~11</b>, <span class="k">0</span>이 1월이에요. 그래서 슬라이드 코드의 <code>2024, 4, 6</code>은 2024년 <b>5월</b> 6일, 실습 소스의 <code>2024, 8, 21</code>은 <b>9월</b> 21일로 열려요. 콜백으로 받은 월도 0부터라서 사람이 읽는 월을 찍으려면 <code>${p2+1}</code>.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 월(month)은 <b>0~11</b>, <span class="k">0</span>이 1월. 그래서 슬라이드 코드의 <code>2024, 4, 6</code>은 2024년 <b>5월</b> 6일, 실습 소스의 <code>2024, 8, 21</code>은 <b>9월</b> 21일로 열림. 콜백으로 받은 월도 0부터라서 사람이 읽는 월을 찍으려면 <code>${p2+1}</code>.</div>
 
 <h3>10-3 알림 창 (AlertDialog)</h3>
-<p>다이얼로그의 기본은 AlertDialog. <b>제목 · 내용 · 버튼</b> 세 영역으로 나뉘고, <span class="k">AlertDialog.Builder</span>로 만들어요.</p>
+<p>다이얼로그의 기본은 AlertDialog예요. <b>제목 · 내용 · 버튼</b> 세 영역으로 나뉘고, <span class="k">AlertDialog.Builder</span>로 만들어요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <div style="display:flex;flex-direction:column;gap:3px;width:250px">
@@ -1730,7 +1730,7 @@ setSingleChoiceItems(items, 1, <span class="kw">object</span>: DialogInterface.O
     setPositiveButton(<span class="s">"닫기"</span>, <span class="kw">null</span>)
     show()                                <span class="c">// show()는 AlertDialog 반환</span>
 }.setCanceledOnTouchOutside(<span class="kw">false</span>)       <span class="c">// → { }도 AlertDialog → run()도 AlertDialog 반환</span></pre>
-<div class="trap"><strong>헷갈림 주의</strong> 왜 setCanceledOnTouchOutside만 <code>}</code> 바깥에 있을까? 이건 Builder가 아니라 <b>Dialog</b>의 함수라서, <code>run { }</code> 블록의 <b>마지막 줄 show()</b>가 돌려준 AlertDialog에 대고 불러야 하기 때문이에요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 왜 setCanceledOnTouchOutside만 <code>}</code> 바깥에 있을까? 이건 Builder가 아니라 <b>Dialog</b>의 함수라서, <code>run { }</code> 블록의 <b>마지막 줄 show()</b>가 돌려준 AlertDialog에 대고 불러야 하기 때문.</div>
 
 <h4>참고: 코틀린 run()</h4>
 <p>두 가지 형태: 인자 없는 익명 함수처럼 쓰는 <code>run { }</code>, 객체에서 호출하는 <code>obj.run { }</code>. 둘 다 <b>블록의 마지막 표현식이 반환</b>돼요(생략되면 Unit).</p>
@@ -1762,14 +1762,14 @@ setSingleChoiceItems(items, 1, <span class="kw">object</span>: DialogInterface.O
 <div class="out">Person(name=Kildong, skills=Kotlin)
 Person(name=Dooly, skills=C#)
 returnObj: success</div>
-<p class="memo">그래서 <code>AlertDialog.Builder(this).run { … }</code> 안에서 <code>this.</code> 없이 setTitle()을 바로 부를 수 있었던 것 (블록 안의 this = Builder 객체).</p>
+<p class="memo">그래서 <code>AlertDialog.Builder(this).run { … }</code> 안에서 <code>this.</code> 없이 setTitle()을 바로 부를 수 있었던 거예요 (블록 안의 this = Builder 객체).</p>
 
 <h3>10-4 소리 알림</h3>
 <p>시스템은 알림(<b>NOTIFICATION</b>), 알람(<b>ALARM</b>), 벨소리(<b>RINGTONE</b>) 소리를 제공하고, <span class="k">RingtoneManager</span>로 얻어요.</p>
 <pre><span class="kw">val</span> notification: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 <span class="kw">val</span> ringtone = RingtoneManager.getRingtone(applicationContext, notification)
 ringtone.play()</pre>
-<p>앱이 <b>자체 음원</b>을 재생할 때는 <span class="k">MediaPlayer</span>. 음원 리소스 디렉터리는 <span class="k">res/raw</span>.</p>
+<p>앱이 <b>자체 음원</b>을 재생할 때는 <span class="k">MediaPlayer</span>를 써요. 음원 리소스 디렉터리는 <span class="k">res/raw</span>예요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <ul class="tree"><li>res<ul><li>drawable</li><li>layout</li><li>mipmap</li><li><b>raw</b><ul><li>fallbackring.ogg <span class="tag">음원</span></li></ul></li><li>values</li></ul></li></ul>
@@ -1781,7 +1781,7 @@ player.start()</pre>
 </figure>
 
 <h3>10-4 진동 알림</h3>
-<p>먼저 매니페스트에 퍼미션: <code>&lt;uses-permission android:name="android.permission.VIBRATE"/&gt;</code>. 진동은 <span class="k">Vibrator</span> 클래스로 울려요.</p>
+<p>먼저 매니페스트에 <code>&lt;uses-permission android:name="android.permission.VIBRATE"/&gt;</code> 퍼미션을 선언해요. 진동은 <span class="k">Vibrator</span> 클래스로 울려요.</p>
 <ul>
   <li><b>30 이전</b>: <code>VIBRATOR_SERVICE</code>로 식별되는 시스템 서비스를 바로 이용</li>
   <li><b>31부터</b>: <span class="k">VIBRATOR_MANAGER_SERVICE</span>로 식별되는 <span class="k">VibratorManager</span>를 얻고, 이 서비스에서 Vibrator를 꺼내 씀</li>
@@ -1855,10 +1855,10 @@ player.start()</pre>
   </svg></div>
   <figcaption><b>그림 10-16</b> timings = (500, 1000, 500, 2000), amplitudes = (0, 50, 0, 200), repeat = -1 → 한 번만</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> 진동 객체 분기는 <b>31(S)</b> 기준, VibrationEffect 분기는 <b>26(O)</b> 기준. 같은 실습 코드 안에 두 기준이 같이 나와요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 진동 객체 분기는 <b>31(S)</b> 기준, VibrationEffect 분기는 <b>26(O)</b> 기준. 같은 실습 코드 안에 두 기준이 같이 나옴.</div>
 
 <h3>10-5 알림 채널과 알림의 구조</h3>
-<p>상태 바에 앱 정보를 출력하는 것을 알림(notification)이라고 해요. <b>API 레벨 <span class="k">33</span></b>부터는 알림을 띄우려면 사용자에게 <b>퍼미션을 요청</b>해야 함.</p>
+<p>상태 바에 앱 정보를 출력하는 것을 알림(notification)이라고 해요. <b>API 레벨 <span class="k">33</span></b>부터는 알림을 띄우려면 사용자에게 <b>퍼미션을 요청</b>해야 해요.</p>
 <pre>&lt;uses-permission android:name=<span class="s">"android.permission.POST_NOTIFICATIONS"</span>/&gt;</pre>
 <p>매니페스트에 <span class="k">POST_NOTIFICATIONS</span> 퍼미션을 선언하고, 실행 중에 사용자 허용도 받아야 해요 (dangerous 퍼미션처럼 checkSelfPermission → launch).</p>
 <figure class="fig">
@@ -1986,7 +1986,7 @@ builder.setAutoCancel(<span class="kw">false</span>)   <span class="c">// ① �
 builder.setOngoing(<span class="kw">true</span>)       <span class="c">// ② 스와이프해도 사라지지 않음</span></pre>
 <ul>
   <li><span class="k">notify</span>(id, notification)의 첫 번째 숫자는 알림 <b>식별자</b>. 알림은 터치·스와이프로도 사라지지만 <b>코드에서 취소</b>할 땐 이 번호로 <span class="k">cancel</span>(id).</li>
-  <li><span class="k">setAutoCancel</span>(false) + <span class="k">setOngoing</span>(true)를 둘 다 하면 사용자가 지울 수 없어서 결국 코드에서 <code>cancel()</code>해야 해요.</li>
+  <li><span class="k">setAutoCancel</span>(false) + <span class="k">setOngoing</span>(true)를 둘 다 하면 사용자가 지울 수 없어서 결국 코드에서 <code>cancel()</code> 필요</li>
 </ul>
 <figure class="fig">
   <div class="flow">
@@ -2001,7 +2001,7 @@ builder.setOngoing(<span class="kw">true</span>)       <span class="c">// ② �
 </figure>
 
 <h3>10-5 알림 구성 ① 터치 이벤트 – PendingIntent</h3>
-<p>알림은 우리 앱이 아니라 <b>시스템</b>이 띄운 것이라, 터치 이벤트를 우리 코드에서 직접 받을 수 없어요. 그래서 <b>인텐트를 미리 준비해 Notification 객체에 담아 두고</b>, 이벤트가 생기면 그 인텐트를 실행해 달라고 <b>시스템에 의뢰</b>해요. 이때 쓰는 게 <span class="k">PendingIntent</span>.</p>
+<p>알림은 우리 앱이 아니라 <b>시스템</b>이 띄운 것이라, 터치 이벤트를 우리 코드에서 직접 받을 수 없어요. 그래서 <b>인텐트를 미리 준비해 Notification 객체에 담아 두고</b>, 이벤트가 생기면 그 인텐트를 실행해 달라고 <b>시스템에 의뢰</b>해요. 이때 쓰는 게 <span class="k">PendingIntent</span>예요.</p>
 <div class="tbl"><table>
 <tr><th>함수</th><th>의뢰할 컴포넌트</th></tr>
 <tr><td><code>PendingIntent.<span class="k">getActivity</span>(context, requestCode, intent, flags)</code></td><td>액티비티</td></tr>
@@ -2013,7 +2013,7 @@ builder.setOngoing(<span class="kw">true</span>)       <span class="c">// ② �
     PendingIntent.getActivity(<span class="kw">this</span>, 10, intent,
         PendingIntent.FLAG_IMMUTABLE)       <span class="c">// 생성된 PendingIntent는 수정될 수 없음</span>
 builder.setContentIntent(pendingIntent)     <span class="c">// 터치 이벤트 등록</span></pre>
-<p>터치 이벤트는 <span class="k">setContentIntent</span>()로 등록. 액티비티를 띄우니까 getActivity().</p>
+<p>터치 이벤트는 <span class="k">setContentIntent</span>()로 등록해요. 액티비티를 띄우니까 getActivity()를 써요.</p>
 <figure class="fig">
   <div class="flow">
     <div class="phone" style="width:150px"><div class="sb"><span>10:18</span><span>▮</span></div><div class="scr" style="background:var(--ink);padding:6px">
@@ -2027,7 +2027,7 @@ builder.setContentIntent(pendingIntent)     <span class="c">// 터치 이벤트 
 <div class="trap"><strong>헷갈림 주의</strong> 클래스 타입 레퍼런스: <code>::class</code> → <b>KClass&lt;*&gt;</b> (코틀린 API용), <code>::class.java</code> → <b>Class&lt;*&gt;</b> (자바 API용). Intent는 자바 API라서 <code>DetailActivity::class<b>.java</b></code>.</div>
 
 <h3>10-5 알림 구성 ② 액션</h3>
-<p>알림 아래쪽에 버튼처럼 붙는 <b>액션</b>은 <b>최대 3개</b>까지. <code>NotificationCompat.Action.Builder(아이콘, 타이틀, PendingIntent)</code>로 만들고 <code>builder.<span class="k">addAction</span>()</code>으로 등록.</p>
+<p>알림 아래쪽에 버튼처럼 붙는 <b>액션</b>은 <b>최대 3개</b>까지 붙일 수 있어요. <code>NotificationCompat.Action.Builder(아이콘, 타이틀, PendingIntent)</code>로 만들고 <code>builder.<span class="k">addAction</span>()</code>으로 등록해요.</p>
 <pre><span class="kw">val</span> actionIntent = Intent(<span class="kw">this</span>, OneReceiver::<span class="kw">class</span>.java)
 <span class="kw">val</span> actionPendingIntent = PendingIntent.getBroadcast(<span class="kw">this</span>, 20, actionIntent,
     PendingIntent.FLAG_IMMUTABLE)
@@ -2049,7 +2049,7 @@ builder.addAction(
 </figure>
 
 <h3>10-5 알림 구성 ③ 원격 입력 (RemoteInput)</h3>
-<p><span class="k">원격 입력</span> = 앱을 열지 않고 <b>알림에서 바로</b> 사용자 입력을 받는 기법 (카톡 알림에서 바로 답장).</p>
+<p><span class="k">원격 입력</span>은 앱을 열지 않고 <b>알림에서 바로</b> 사용자 입력을 받는 기법이에요 (카톡 알림에서 바로 답장).</p>
 <pre><span class="kw">val</span> KEY_TEXT_REPLY = <span class="s">"key_text_reply"</span>
 <span class="kw">var</span> replyLabel: String = <span class="s">"답장"</span>
 <span class="kw">var</span> remoteInput: RemoteInput = RemoteInput.Builder(KEY_TEXT_REPLY).run {
@@ -2092,7 +2092,7 @@ builder.addAction(
 </figure>
 <div class="trap"><strong>헷갈림 주의</strong>
 <ul>
-  <li>터치·액션 예제는 <span class="k">FLAG_IMMUTABLE</span>(수정 불가), 원격 입력은 <span class="k">FLAG_MUTABLE</span>(수정 가능) – 시스템이 사용자가 입력한 글을 인텐트에 <b>넣어야</b> 하니까 수정 가능해야 해요.</li>
+  <li>터치·액션 예제는 <span class="k">FLAG_IMMUTABLE</span>(수정 불가), 원격 입력은 <span class="k">FLAG_MUTABLE</span>(수정 가능) – 시스템이 사용자가 입력한 글을 인텐트에 <b>넣어야</b> 하니까 수정 가능해야 함.</li>
   <li>RemoteInput 생성 시 키(<code>"key_text_reply"</code>)와 받을 때 키가 <b>같아야</b> 함.</li>
   <li>RemoteInput은 API 20에서 추가 → minSdk가 20 아래라면 호환성 고려. <code>android.app.RemoteInput</code>이 아닌 androidx.core.app.RemoteInput을 쓰면 해결.</li>
 </ul></div>
@@ -2125,7 +2125,7 @@ thread {
   </div>
   <figcaption><b>그림 10-24</b> 스레드에서 0.1초마다 1씩 → 약 10초 동안 진행</figcaption>
 </figure>
-<p class="memo">세 번째 매개변수를 true로 바꾸면 진행값 없이 계속 움직이는 막대(진행 정도를 모를 때)로 표시돼요. 반복은 메인 스레드를 막지 않도록 <code>thread { }</code> 안에서 함.</p>
+<p class="memo">세 번째 매개변수를 true로 바꾸면 진행값 없이 계속 움직이는 막대(진행 정도를 모를 때)로 표시돼요. 반복은 메인 스레드를 막지 않도록 <code>thread { }</code> 안에서 해요.</p>
 
 <h3>10-5 알림 스타일</h3>
 <div class="tbl"><table>
@@ -2155,7 +2155,7 @@ style.addLine(<span class="s">"3코스 - 고덕.일자산코스"</span>)
 style.addLine(<span class="s">"4코스 - 대모.우면산코스"</span>)
 builder.setStyle(style)</pre>
 <h4>메시지 스타일</h4>
-<p>여러 사람이 주고받은 메시지를 구분해서 출력. Person = 알림에 출력될 <b>한 사람의 정보</b>를 담는 클래스 (API 28에서 추가 → 호환성을 위해 <code>androidx.core.app.Person</code> 사용).</p>
+<p>여러 사람이 주고받은 메시지를 구분해서 출력해요. Person은 알림에 출력될 <b>한 사람의 정보</b>를 담는 클래스예요 (API 28에서 추가 → 호환성을 위해 <code>androidx.core.app.Person</code> 사용).</p>
 <pre><span class="kw">val</span> sender1: Person = Person.Builder()
     .setName(<span class="s">"kkang"</span>)
     .setIcon(IconCompat.createWithResource(<span class="kw">this</span>, R.drawable.person1))
@@ -2188,7 +2188,7 @@ builder.setStyle(messageStyle)</pre>
   </div>
   <figcaption><b>그림 10-25</b> 네 가지 알림 스타일 (펼쳤을 때 모습)</figcaption>
 </figure>
-<p class="memo">실습 소스 주석: 큰 이미지 스타일은 IMPORTANCE_HIGH라도 헤드업으로 표시되지 않음.</p>
+<p class="memo">실습 소스 주석: 큰 이미지 스타일은 IMPORTANCE_HIGH라도 헤드업으로 표시되지 않아요.</p>
 
 <h3>Do it! 실습: 카카오톡 알림 만들기</h3>
 <ol>
@@ -2333,9 +2333,9 @@ builder.setStyle(messageStyle)</pre>
 <!-- ============ CH11 ============ -->
 <section id="ch11">
 <h2><span class="n">11</span>제트팩 라이브러리</h2>
-<div class="sum"><b class="t">한 줄 요약</b>제트팩은 <span class="k">androidx</span> 라이브러리 모음. appcompat으로 <span class="k">툴바</span>·메뉴·업 버튼을 버전 걱정 없이 쓰고, <span class="k">프래그먼트</span>는 onCreateView()가 돌려준 뷰를 액티비티 안에 띄우는 "액티비티처럼 동작하는 뷰"예요. 리사이클러 뷰는 <span class="k">ViewHolder</span>(그릇) + <span class="k">Adapter</span>(데이터 대입) + <span class="k">LayoutManager</span>(배치)로 목록을 만들고(꾸미기 ItemDecoration은 옵션), 뷰 페이저2는 한 화면에 항목 하나씩 스와이프(RecyclerView.Adapter 또는 FragmentStateAdapter), 드로어 레이아웃은 두 번째 자식이 옆에서 끌려 나오는 화면이다.</div>
+<div class="sum"><b class="t">한 줄 요약</b>제트팩은 <span class="k">androidx</span> 라이브러리 모음. appcompat으로 <span class="k">툴바</span>·메뉴·업 버튼을 버전 걱정 없이 사용. <span class="k">프래그먼트</span> = onCreateView()가 돌려준 뷰를 액티비티 안에 띄우는 "액티비티처럼 동작하는 뷰". 리사이클러 뷰는 <span class="k">ViewHolder</span>(그릇) + <span class="k">Adapter</span>(데이터 대입) + <span class="k">LayoutManager</span>(배치)로 목록 구성(꾸미기 ItemDecoration은 옵션). 뷰 페이저2는 한 화면에 항목 하나씩 스와이프(RecyclerView.Adapter 또는 FragmentStateAdapter), 드로어 레이아웃은 두 번째 자식이 옆에서 끌려 나오는 화면.</div>
 <h3>11-1 플랫폼 API</h3>
-<p><span class="k">플랫폼 API</span>는 <span class="k">ART</span>(Android Runtime)에서 제공하는 안드로이드 플랫폼의 <b>기본 라이브러리</b>예요. 패키지명은 대부분 <span class="k">android</span>나 <span class="k">java</span>로 시작해요. (예: android.widget.Toolbar)</p>
+<p><span class="k">플랫폼 API</span>는 <span class="k">ART</span>(Android Runtime)에서 제공하는 안드로이드 플랫폼의 <b>기본 라이브러리</b>예요. 패키지명은 대부분 <span class="k">android</span>나 <span class="k">java</span>로 시작해요. 예) android.widget.Toolbar</p>
 <figure class="fig">
   <div style="max-width:460px;margin:0 auto;border:2px solid var(--green);border-radius:8px;background:var(--green-soft);padding:8px">
     <div style="text-align:center;font-weight:700;color:var(--green);margin-bottom:6px">자바 API 프레임워크</div>
@@ -2376,7 +2376,7 @@ builder.setStyle(messageStyle)</pre>
 <tr><td><span class="k">androidx.fragment</span></td><td>액티비티처럼 동작하는 뷰를 제공</td><td>11-3</td></tr>
 <tr><td><span class="k">androidx.drawerlayout</span></td><td>옆에서 서랍처럼 열리는 화면을 구성</td><td>11-6</td></tr>
 </table></div>
-<div class="trap"><strong>헷갈림 주의</strong> 패키지 이름으로 구분! <code>android.</code>/<code>java.</code>로 시작 → 플랫폼 API(ART), <code>androidx.</code>로 시작 → 제트팩. 같은 Toolbar라도 <code>android.widget.Toolbar</code>는 플랫폼, <code>androidx.appcompat.widget.Toolbar</code>는 제트팩.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 패키지 이름으로 구분. <code>android.</code>/<code>java.</code>로 시작 → 플랫폼 API(ART), <code>androidx.</code>로 시작 → 제트팩. 같은 Toolbar라도 <code>android.widget.Toolbar</code>는 플랫폼, <code>androidx.appcompat.widget.Toolbar</code>는 제트팩.</div>
 
 <h3>11-2 appcompat 라이브러리</h3>
 <p><span class="k">appcompat</span> 라이브러리는 안드로이드 앱의 화면을 구성하는 <b>액티비티를 만들며</b> API 레벨의 호환성 문제를 해결해요. 프로젝트를 만들면 모듈 단위 그래들 파일의 <code>dependencies</code>에 <b>자동 추가</b>돼 있어요.</p>
@@ -2388,10 +2388,10 @@ implementation(libs.androidx.appcompat)
 (... 생략 ...)
 <span class="kw">class</span> MainActivity : AppCompatActivity() {
 }</pre>
-<p>우리가 지금까지 써 온 <span class="k">AppCompatActivity</span>가 바로 appcompat 라이브러리의 클래스예요. 그냥 <code>Activity</code>가 아니라 이걸 상속하는 이유 = 호환성 + 툴바·메뉴 같은 기능을 버전 걱정 없이 쓰려고.</p>
+<p>우리가 지금까지 써 온 <span class="k">AppCompatActivity</span>가 바로 appcompat 라이브러리의 클래스예요. 그냥 <code>Activity</code>가 아니라 이걸 상속하는 건 호환성을 챙기고 툴바·메뉴 같은 기능을 버전 걱정 없이 쓰기 위해서예요.</p>
 
 <h3>11-2 툴바 – 액션바와 툴바</h3>
-<p>타이틀 문자열이 나오는 윗부분을 구성하는 방법은 두 가지: 액티비티의 구성 요소인 <span class="k">액션바</span>를 쓰거나, <span class="k">툴바</span>를 쓰거나.</p>
+<p>타이틀 문자열이 나오는 윗부분을 구성하는 방법은 두 가지예요. 액티비티의 구성 요소인 <span class="k">액션바</span>를 쓰거나, <span class="k">툴바</span>를 쓰면 돼요.</p>
 <div class="tbl"><table>
 <tr><th>용어</th><th>뜻</th></tr>
 <tr><td><span class="k">창</span>(window)</td><td>액티비티가 출력되는 <b>전체 영역</b></td></tr>
@@ -2505,8 +2505,8 @@ setSupportActionBar(binding.toolbar) <span class="c">//이 액티비티 창의 �
   </div>
   <figcaption><b>그림 11-4</b> 높이 = 테마의 actionBarSize, 배경 = 테마의 colorPrimary, 제목 글자 = 흰색(#FFFFFF)</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> <code>@</code> vs <code>?</code> – <code>@style/…</code>, <code>@string/…</code>는 <b>특정 리소스</b>를 직접 가리키고, <code>?attr/colorPrimary</code>는 “<b>지금 테마</b>에서 colorPrimary로 정해진 값”을 가리켜요. 테마가 바뀌면 ?attr 쪽 값도 따라 바뀜.</div>
-<div class="exam"><strong>시험 포인트</strong> 툴바를 액션바처럼 쓰게 하는 함수 = <code>setSupportActionBar()</code> (Support가 붙음!). 툴바 클래스의 전체 이름 = <code>androidx.appcompat.widget.Toolbar</code>.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>@</code> vs <code>?</code> – <code>@style/…</code>, <code>@string/…</code>는 <b>특정 리소스</b>를 직접 가리키고, <code>?attr/colorPrimary</code>는 “<b>지금 테마</b>에서 colorPrimary로 정해진 값”을 가리킴. 테마가 바뀌면 ?attr 쪽 값도 따라 바뀜.</div>
+<div class="exam"><strong>시험 포인트</strong> 툴바를 액션바처럼 쓰게 하는 함수 = <code>setSupportActionBar()</code> (Support가 붙음). 툴바 클래스의 전체 이름 = <code>androidx.appcompat.widget.Toolbar</code>.</div>
 
 <h4>툴바에 나오는 요소</h4>
 <figure class="fig">
@@ -2541,10 +2541,10 @@ setSupportActionBar(binding.toolbar) <span class="c">//이 액티비티 창의 �
   </div>
   <figcaption><b>그림 11-6</b> 레이아웃에서 <code>background="?attr/colorPrimary"</code>로 참조했기 때문에 테마 값만 바꿔도 툴바가 빨개짐</figcaption>
 </figure>
-<div class="tip"><strong>팁</strong> onCreate()에서 타이틀 바꾸는 방법 3가지 (모두 같은 결과)<br><code>supportActionBar?.setTitle("title_11")</code> · <code>title = "title_11"</code> · <code>setTitle("title_11")</code></div>
+<div class="tip"><strong>팁</strong> onCreate()에서 타이틀을 바꾸는 방법은 3가지이고, 결과는 모두 같아요.<br><code>supportActionBar?.setTitle("title_11")</code> · <code>title = "title_11"</code> · <code>setTitle("title_11")</code></div>
 
 <h3>11-2 업 버튼</h3>
-<p>툴바 왼쪽에 이전 화면으로 되돌아가는 화살표(←) 모양의 <span class="k">업 버튼</span>을 넣을 수 있어요. 필요한 것 두 가지:</p>
+<p>툴바 왼쪽에 이전 화면으로 되돌아가는 화살표(←) 모양의 <span class="k">업 버튼</span>을 넣을 수 있어요. 필요한 건 두 가지예요.</p>
 <ol>
   <li>매니페스트에서 <b>돌아갈 부모 액티비티</b>를 지정 → <span class="k">parentActivityName</span></li>
   <li>코드에서 툴바에 업 버튼 표시 → <span class="k">setDisplayHomeAsUpEnabled</span>(true)</li>
@@ -2709,7 +2709,7 @@ binding.button.setOnClickListener {
 <div class="exam"><strong>시험 포인트</strong> 메뉴 디렉터리 이름 = <b>menu</b> (res/menu/), XML을 메뉴로 만드는 코드 = <code>menuInflater.inflate(R.menu.menu_main, menu)</code>, showAsAction의 기본값 = <b>never</b>.</div>
 
 <h3>11-2 액션 뷰 – SearchView</h3>
-<p><span class="k">액션 뷰</span>는 툴바(액션바)에서 특별한 기능을 제공하는 뷰예요. 대표가 검색 기능의 <span class="k">androidx.appcompat.widget.SearchView</span>. 메뉴 item에 <span class="k">actionViewClass</span> 속성으로 등록해요.</p>
+<p><span class="k">액션 뷰</span>는 툴바(액션바)에서 특별한 기능을 제공하는 뷰예요. 대표적인 게 검색 기능의 <span class="k">androidx.appcompat.widget.SearchView</span>예요. 메뉴 item에 <span class="k">actionViewClass</span> 속성으로 등록해요.</p>
 <pre><span class="c">&lt;!-- res/menu/menu_main.xml : 서치 뷰 사용 --&gt;</span>
 &lt;item android:id=<span class="s">"@+id/menu_search"</span>
     android:title=<span class="s">"search"</span>
@@ -2746,10 +2746,10 @@ binding.button.setOnClickListener {
     })
     <span class="kw">return super</span>.onCreateOptionsMenu(menu)
 }</pre>
-<div class="trap"><strong>헷갈림 주의</strong> import는 <code>androidx.appcompat.widget.SearchView</code>! <code>android.widget.SearchView</code>를 import하면 <b>에러</b> (메뉴 XML에 등록한 클래스와 달라서 형 변환이 실패). 또 <b>onQueryTextChange</b> = 글자가 바뀔 때마다, <b>onQueryTextSubmit</b> = 검색 버튼 누른 순간.</div>
+<div class="trap"><strong>헷갈림 주의</strong> import는 <code>androidx.appcompat.widget.SearchView</code>. <code>android.widget.SearchView</code>를 import하면 <b>에러</b> (메뉴 XML에 등록한 클래스와 달라서 형 변환이 실패). 또 <b>onQueryTextChange</b> = 글자가 바뀔 때마다, <b>onQueryTextSubmit</b> = 검색 버튼 누른 순간.</div>
 
 <h3>11-3 프래그먼트 소개</h3>
-<p><span class="k">프래그먼트</span>(Fragment)가 다른 뷰와 다른 점은 <b>액티비티처럼 동작</b>한다는 것. 액티비티에 구현되는 모든 내용은 프래그먼트 클래스에도 작성할 수 있어요. 그래서 한 액티비티 화면을 여러 “미니 액티비티” 조각으로 나눠 관리할 수 있어요.</p>
+<p><span class="k">프래그먼트</span>(Fragment)가 다른 뷰와 다른 점은 <b>액티비티처럼 동작</b>한다는 거예요. 액티비티에 구현되는 모든 내용은 프래그먼트 클래스에도 작성할 수 있어요. 그래서 한 액티비티 화면을 여러 “미니 액티비티” 조각으로 나눠 관리할 수 있어요.</p>
 <figure class="fig">
   <div class="figrow">
     <div class="figcol">
@@ -2828,7 +2828,7 @@ binding.button.setOnClickListener {
         <span class="kw">return</span> binding.root   <span class="c">// 화면에 출력되는 프래그먼트 뷰</span>
     }
 }</pre>
-<div class="trap"><strong>헷갈림 주의</strong> 액티비티는 <code>onCreate()</code>에서 <code>setContentView(binding.root)</code>로 화면을 정하지만, 프래그먼트는 <code>onCreateView()</code>에서 뷰를 <b>return</b>해서 정해요. inflater와 container는 매개변수로 <b>받아서</b> 씀 (<code>layoutInflater</code> 아님).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 액티비티는 <code>onCreate()</code>에서 <code>setContentView(binding.root)</code>로 화면을 정하지만, 프래그먼트는 <code>onCreateView()</code>에서 뷰를 <b>return</b>해서 정함. inflater와 container는 매개변수로 <b>받아서</b> 씀 (<code>layoutInflater</code> 아님).</div>
 
 <h3>11-3 프래그먼트 출력 방법 1 – 레이아웃 XML에 등록</h3>
 <p>액티비티 레이아웃 XML에 <span class="k">FragmentContainerView</span>를 등록하고, <span class="k">name</span> 속성에 출력할 프래그먼트 클래스를 지정해요. 코드는 한 줄도 필요 없어요.</p>
@@ -2884,7 +2884,7 @@ transaction.commit()</pre>
   </div>
   <figcaption><b>그림 11-15</b> 트랜잭션 = 여러 작업을 묶었다가 commit() 때 한꺼번에 반영. commit()을 빼먹으면 화면에 아무 변화 없음</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> add와 replace의 첫 번째 인자는 <b>컨테이너 뷰의 id</b>(R.id.fragment_content), remove는 <b>프래그먼트 객체만</b> 받음. 방법 1은 <code>name</code> 속성 O, 방법 2는 <code>name</code> 속성 X.</div>
+<div class="trap"><strong>헷갈림 주의</strong> add와 replace의 첫 번째 인자는 <b>컨테이너 뷰의 id</b>(R.id.fragment_content), remove는 <b>프래그먼트 객체만</b> 받음. 방법 1은 <code>name</code> 속성 ✔, 방법 2는 <code>name</code> 속성 ✘.</div>
 
 <h3>11-3 프래그먼트 생명주기</h3>
 <p>프래그먼트도 액티비티의 생명주기 함수 <code>onCreate()</code>, <code>onStart()</code>, <code>onResume()</code>, <code>onPause()</code>, <code>onStop()</code>, <code>onDestroy()</code>를 <b>그대로</b> 가지고 있고, <b>호출 시점도 액티비티와 같아요</b>. 즉 액티비티의 onStart()가 호출되는 순간, 그 액티비티가 출력하는 프래그먼트의 onStart()도 호출돼요.</p>
@@ -2953,9 +2953,9 @@ transaction.addToBackStack(<span class="kw">null</span>)</pre>
   </div>
   <figcaption><b>그림 11-17</b> 백 스택이 있으면 “뷰만 버리고 객체는 보관” → 돌아올 때 생성 단계(onCreateView)부터 다시</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> 백 스택 O: 안 보일 때 <b>onDestroyView</b>까지만, 다시 보일 때 <b>onCreateView</b>부터 (onAttach/onCreate는 다시 안 불림). 백 스택 X: 교체될 때 <b>onDestroy</b>까지 호출되어 제거.</div>
+<div class="exam"><strong>시험 포인트</strong> 백 스택 ✔: 안 보일 때 <b>onDestroyView</b>까지만, 다시 보일 때 <b>onCreateView</b>부터 (onAttach/onCreate는 다시 안 불림). 백 스택 ✘: 교체될 때 <b>onDestroy</b>까지 호출되어 제거.</div>
 <h3>11-4 리사이클러 뷰 – 기초 사용법</h3>
-<p><span class="k">RecyclerView</span>는 <b>목록 화면</b>을 만들 때 쓰는 뷰예요. 제트팩의 <span class="k">androidx.recyclerview</span> 라이브러리에서 제공해요. 카톡 채팅방 목록, 메일함처럼 항목이 쭉 나열되는 화면이 전부 이것.</p>
+<p><span class="k">RecyclerView</span>는 <b>목록 화면</b>을 만들 때 쓰는 뷰예요. 제트팩의 <span class="k">androidx.recyclerview</span> 라이브러리에서 제공해요. 카톡 채팅방 목록, 메일함처럼 항목이 쭉 나열되는 화면이 전부 이거예요.</p>
 <div class="tbl"><table>
 <tr><th>구성 요소</th><th>필수?</th><th>하는 일</th></tr>
 <tr><td><span class="k">ViewHolder</span></td><td>필수</td><td>항목을 구성하는 <b>뷰 객체</b>를 가짐</td></tr>
@@ -3006,7 +3006,7 @@ transaction.addToBackStack(<span class="kw">null</span>)</pre>
 <div class="eg">뷰 홀더 = 빈 도시락 통, 어댑터 = 통에 반찬(데이터)을 담는 사람, 레이아웃 매니저 = 완성된 도시락을 한 줄로 놓을지 바둑판으로 놓을지 정하는 사람.</div>
 
 <h3>리사이클러 뷰 만들기 ① 레이아웃 XML</h3>
-<p>모듈 Test11_4_RecyclerView, 액티비티 이름 RecyclerViewActivity, 레이아웃 activity_recycler_view. build.gradle.kts(Module :test11_4_recyclerview)에 <span class="k">viewBinding</span> 설정.</p>
+<p>모듈은 Test11_4_RecyclerView, 액티비티 이름은 RecyclerViewActivity, 레이아웃은 activity_recycler_view로 만들어요. build.gradle.kts(Module :test11_4_recyclerview)에는 <span class="k">viewBinding</span>을 설정해요.</p>
 <figure class="fig">
   <ul class="tree" style="max-width:380px;margin:0 auto">
     <li>📦 test11_4_recyclerview
@@ -3020,7 +3020,7 @@ transaction.addToBackStack(<span class="kw">null</span>)</pre>
           <ul><li>📁 drawable</li><li>📁 layout
             <ul><li>activity_recycler_view.xml</li></ul></li></ul></li></ul></li>
   </ul>
-  <figcaption><b>그림 11-19</b> 새 모듈 Test11_4_RecyclerView의 구조. 여기에 item_main.xml(항목 레이아웃), MyAdapter.kt, MyDecoration.kt를 차례로 추가해요</figcaption>
+  <figcaption><b>그림 11-19</b> 새 모듈 Test11_4_RecyclerView의 구조. 여기에 item_main.xml(항목 레이아웃), MyAdapter.kt, MyDecoration.kt를 차례로 추가</figcaption>
 </figure>
 <pre>&lt;?xml version=<span class="s">"1.0"</span> encoding=<span class="s">"utf-8"</span>?&gt;
 <span class="c">&lt;!-- res/layout/activity_recycler_view.xml : 리사이클러 뷰 등록 --&gt;</span>
@@ -3048,18 +3048,18 @@ transaction.addToBackStack(<span class="kw">null</span>)</pre>
         android:textSize=<span class="s">"16sp"</span>/&gt;
 &lt;/LinearLayout&gt;
 <span class="c">&lt;!-- 뷰 바인딩 후 코틀린 코드에서 item_root → itemRoot, item_data → itemData로 자동 변환되어 사용됨 --&gt;</span></pre>
-<div class="exam"><strong>시험 포인트</strong> 뷰 바인딩은 id의 <b>스네이크 표기를 카멜 표기로</b> 바꿔요: <code>item_root</code> → <span class="k">itemRoot</span>, <code>item_data</code> → <span class="k">itemData</span>. 파일 이름 item_main.xml → 바인딩 클래스 <span class="k">ItemMainBinding</span>.</div>
+<div class="exam"><strong>시험 포인트</strong> 뷰 바인딩은 id의 <b>스네이크 표기를 카멜 표기로</b> 바꿈: <code>item_root</code> → <span class="k">itemRoot</span>, <code>item_data</code> → <span class="k">itemData</span>. 파일 이름 item_main.xml → 바인딩 클래스 <span class="k">ItemMainBinding</span>.</div>
 
 <h3>리사이클러 뷰 만들기 ② 뷰 홀더와 어댑터</h3>
 <p>모듈 패키지 → New → Kotlin Class/File → <b>MyAdapter</b> 파일 하나에 뷰 홀더와 어댑터를 같이 작성해요.</p>
 <h4>뷰 홀더</h4>
-<p>각 항목의 뷰 객체를 가지는 뷰 홀더는 <span class="k">RecyclerView.ViewHolder</span>를 상속받아 작성.</p>
+<p>각 항목의 뷰 객체를 가지는 뷰 홀더는 <span class="k">RecyclerView.ViewHolder</span>를 상속받아 작성해요.</p>
 <pre><span class="kw">class</span> MyViewHolder(<span class="kw">val</span> binding: ItemMainBinding): RecyclerView.ViewHolder(binding.root)
 <span class="c">//                  ↑ val이라 프로퍼티 → 어댑터에서 holder.binding으로 꺼내 씀</span></pre>
-<p>상위 클래스 생성자에 <code>binding.root</code>(항목의 루트 뷰)를 넘겨주는 게 핵심.</p>
+<p>상위 클래스 생성자에 <code>binding.root</code>(항목의 루트 뷰)를 넘겨주는 게 핵심이에요.</p>
 
 <h4>어댑터</h4>
-<p>어댑터는 뷰 홀더의 뷰에 데이터를 출력해 각 항목을 만들어 주는 역할. <span class="k">RecyclerView.Adapter</span>(추상 클래스)를 상속받고 함수 3개를 재정의해요. 셋 다 개발자가 부르는 게 아니라 <b>자동으로 호출</b>돼요.</p>
+<p>어댑터는 뷰 홀더의 뷰에 데이터를 출력해 각 항목을 만들어 주는 역할을 해요. <span class="k">RecyclerView.Adapter</span>(추상 클래스)를 상속받고 함수 3개를 재정의해요. 셋 다 개발자가 부르는 게 아니라 <b>자동으로 호출</b>돼요.</p>
 <div class="tbl"><table>
 <tr><th>함수</th><th>언제 / 왜 자동 호출되나</th></tr>
 <tr><td><span class="k">getItemCount()</span></td><td><b>항목 개수</b>를 판단하려고</td></tr>
@@ -3101,7 +3101,7 @@ transaction.addToBackStack(<span class="kw">null</span>)</pre>
   </div>
   <figcaption><b>그림 11-20</b> 어댑터 함수 3개의 역할. position은 0부터 시작하는 항목 번호라서 datas[position]과 짝이 맞음</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> onCreateViewHolder의 매개변수는 <code>(parent: ViewGroup, viewType: Int)</code>, onBindViewHolder는 <code>(holder: RecyclerView.ViewHolder, position: Int)</code>. 바인딩할 때 holder 타입이 상위 타입(RecyclerView.ViewHolder)이라서 <code>holder <b>as</b> MyViewHolder</code>로 <b>형 변환</b>해야 binding 프로퍼티를 쓸 수 있어요. inflate의 세 번째 인자는 <code>false</code>(부모에 바로 붙이지 않음).</div>
+<div class="trap"><strong>헷갈림 주의</strong> onCreateViewHolder의 매개변수는 <code>(parent: ViewGroup, viewType: Int)</code>, onBindViewHolder는 <code>(holder: RecyclerView.ViewHolder, position: Int)</code>. 바인딩할 때 holder 타입이 상위 타입(RecyclerView.ViewHolder)이라서 <code>holder <b>as</b> MyViewHolder</code>로 <b>형 변환</b>해야 binding 프로퍼티 사용 가능. inflate의 세 번째 인자는 <code>false</code>(부모에 바로 붙이지 않음).</div>
 <p class="memo">참고: 자동 생성된 TODO("Not yet implemented")는 그대로 두면 실행 시 오류이므로 지우고 구현해요.</p>
 
 <h3>리사이클러 뷰 만들기 ③ 액티비티에서 출력</h3>
@@ -3121,7 +3121,7 @@ transaction.addToBackStack(<span class="kw">null</span>)</pre>
             LinearLayoutManager.VERTICAL))
     }
 }</pre>
-<p>리사이클러 뷰에 <span class="k">layoutManager</span>, <span class="k">adapter</span>를 대입하고 <span class="k">addItemDecoration()</span>으로 꾸미기 객체를 추가. 제공되는 <span class="k">DividerItemDecoration</span>은 항목 사이에 <b>구분선</b>을 그려 줘요.</p>
+<p>리사이클러 뷰에 <span class="k">layoutManager</span>, <span class="k">adapter</span>를 대입하고 <span class="k">addItemDecoration()</span>으로 꾸미기 객체를 추가해요. 제공되는 <span class="k">DividerItemDecoration</span>은 항목 사이에 <b>구분선</b>을 그려 줘요.</p>
 
 <h4>항목을 동적으로 추가 · 제거</h4>
 <p>데이터(리스트)에 추가/제거한 뒤 어댑터의 <span class="k">notifyDataSetChanged()</span>를 호출해야 화면이 갱신돼요. 리스트만 바꾸면 리사이클러 뷰는 바뀐 걸 몰라요.</p>
@@ -3204,7 +3204,7 @@ binding.recyclerView.layoutManager = layoutManager
 <div class="trap"><strong>헷갈림 주의</strong> GridLayoutManager 생성자의 숫자(spanCount)는 <b>VERTICAL일 때 열</b>의 개수, <b>HORIZONTAL일 때 행</b>의 개수. 네 번째 Boolean(reverseLayout)이 <code>true</code>면 <b>세로 방향일 때는 아래부터</b>, <b>가로 방향일 때는 오른쪽부터</b> 배치.</div>
 
 <h4>StaggeredGridLayoutManager – 높이가 불규칙한 그리드</h4>
-<p>뷰의 크기가 다르면 <b>지그재그</b> 형태로 배치해요. 핀터레스트 같은 사진 피드를 떠올리면 됨.</p>
+<p>뷰의 크기가 다르면 <b>지그재그</b> 형태로 배치해요. 핀터레스트 같은 사진 피드를 떠올리면 돼요.</p>
 <pre><span class="kw">val</span> layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
 binding.recyclerView.layoutManager = layoutManager</pre>
 <figure class="fig">
@@ -3219,7 +3219,7 @@ binding.recyclerView.layoutManager = layoutManager</pre>
 </figure>
 
 <h3>아이템 데커레이션</h3>
-<p>아이템 데커레이션은 리사이클러 뷰를 다양하게 <b>꾸밀 때</b> 사용. 구분선만 필요하면 라이브러리가 주는 <span class="k">DividerItemDecoration</span>을 쓰고, 그 이상은 <span class="k">RecyclerView.ItemDecoration</span>을 상속받은 개발자 클래스를 만들어요.</p>
+<p>아이템 데커레이션은 리사이클러 뷰를 다양하게 <b>꾸밀 때</b> 써요. 구분선만 필요하면 라이브러리가 주는 <span class="k">DividerItemDecoration</span>을 쓰고, 그 이상은 <span class="k">RecyclerView.ItemDecoration</span>을 상속받은 개발자 클래스를 만들어요.</p>
 <div class="tbl"><table>
 <tr><th>재정의 함수</th><th>호출 시점</th><th>예제에서 한 일</th></tr>
 <tr><td><span class="k">onDraw()</span></td><td>항목이 <b>배치되기 전</b>에 호출</td><td>배경 이미지(stadium) 그리기 → 항목 <b>뒤</b>에 깔림</td></tr>
@@ -3312,7 +3312,7 @@ binding.recyclerView.layoutManager = layoutManager</pre>
   </div>
   <figcaption><b>그림 11-26</b> 그려지는 층: onDraw(항목 뒤) → 항목 → onDrawOver(항목 위). 3번째·6번째 항목 아래 여백이 큼</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> “항목이 배치되기 <b>전</b>” = onDraw, “모두 배치된 <b>후</b>” = onDrawOver, “<b>개별 항목</b>” = getItemOffsets. 그래서 onDraw로 그린 이미지는 항목에 <b>가려지고</b>, onDrawOver로 그린 이미지는 항목을 <b>덮어요</b>.</div>
+<div class="exam"><strong>시험 포인트</strong> “항목이 배치되기 <b>전</b>” = onDraw, “모두 배치된 <b>후</b>” = onDrawOver, “<b>개별 항목</b>” = getItemOffsets. 그래서 onDraw로 그린 이미지는 항목에 <b>가려지고</b>, onDrawOver로 그린 이미지는 항목을 <b>덮음</b>.</div>
 
 <h3>11-5 뷰 페이저2 – 스와이프로 넘기는 화면</h3>
 <ul>
@@ -3392,10 +3392,10 @@ binding.viewpager.adapter = MyPagerAdapter(datas)</pre>
   <div class="flow" style="margin-top:6px"><span class="ar" style="color:var(--warn);font-size:15px">◀━━━━ 스와이프 ━━━━▶</span></div>
   <figcaption><b>그림 11-28</b> position % 3 이 0 → RED, 1 → BLUE, 2 → GREEN. item 4는 다시 빨강 (리사이클러 뷰와 달리 한 화면에 한 항목)</figcaption>
 </figure>
-<p>레이아웃 매니저를 지정하지 않는 것도 리사이클러 뷰와의 차이. 뷰 페이저2가 알아서 한 장씩 배치해요.</p>
+<p>레이아웃 매니저를 지정하지 않는 것도 리사이클러 뷰와의 차이예요. 뷰 페이저2가 알아서 한 장씩 배치해요.</p>
 
 <h4>방법 2: 프래그먼트 어댑터 이용 (Test11_5_ViewPager_Fragment)</h4>
-<p>각 페이지를 <b>프래그먼트</b>로 작성했으면 <span class="k">FragmentStateAdapter</span>로 구현해요. 모듈 패키지 → New → Fragment → Fragment (Blank)로 OneFragment, TwoFragment, ThreeFragment 3개를 추가.</p>
+<p>각 페이지를 <b>프래그먼트</b>로 작성했으면 <span class="k">FragmentStateAdapter</span>로 구현해요. 모듈 패키지 → New → Fragment → Fragment (Blank)로 OneFragment, TwoFragment, ThreeFragment 3개를 추가해요.</p>
 <figure class="fig">
   <ul class="tree" style="max-width:360px;margin:0 auto">
     <li>📁 kotlin+java
@@ -3448,7 +3448,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
 <tr><td>재정의 함수</td><td>getItemCount, onCreateViewHolder, onBindViewHolder</td><td><span class="k">getItemCount()</span>, <span class="k">createFragment()</span></td></tr>
 <tr><td>생성자 인자</td><td>데이터 (datas)</td><td><span class="k">FragmentActivity</span> (액티비티에서 <code>this</code>)</td></tr>
 </table></div>
-<p>기본은 가로 스와이프. 주석 처리된 줄처럼 orientation을 <span class="k">ViewPager2.ORIENTATION_VERTICAL</span>로 바꾸면 <b>세로</b>로 넘어가요.</p>
+<p>기본은 가로 스와이프예요. 주석 처리된 줄처럼 orientation을 <span class="k">ViewPager2.ORIENTATION_VERTICAL</span>로 바꾸면 <b>세로</b>로 넘어가요.</p>
 <figure class="fig">
   <div class="figrow" style="gap:8px">
     <div class="phone" style="width:100px"><div class="ch11b-tb"><span class="t">Title</span></div><div class="scr ch11b-pg" style="height:130px;background:var(--l2);font-size:9px">Hello<br>OneFragment!!</div><div class="nb"></div></div>
@@ -3510,7 +3510,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
   </div>
   <figcaption><b>그림 11-31</b> 프래그먼트에 값 전달: 생성자 대신 <b>arguments(Bundle)</b>에 담아 두고 onCreate()에서 꺼냄</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> <code>arguments = …</code>는 코틀린의 <b>합성 프로퍼티(synthetic property)</b>라서 실제로는 자바의 <span class="k">setArguments()</span>를 호출하고, 읽을 때 <code>arguments</code>는 <span class="k">getArguments()</span>를 호출해요. 클래스 이름으로 바로 부를 수 있는(<code>OneFragment.newInstance(...)</code>) 이유는 <b>companion object</b> 안에 있기 때문.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>arguments = …</code>는 코틀린의 <b>합성 프로퍼티(synthetic property)</b>라서 실제로는 자바의 <span class="k">setArguments()</span>를 호출하고, 읽을 때 <code>arguments</code>는 <span class="k">getArguments()</span>를 호출. 클래스 이름으로 바로 부를 수 있는(<code>OneFragment.newInstance(...)</code>) 이유는 <b>companion object</b> 안에 있기 때문.</div>
 
 <h3>11-6 드로어 레이아웃 – 옆에서 열리는 화면</h3>
 <ul>
@@ -3574,7 +3574,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
       <div style="flex:1;background:repeating-linear-gradient(35deg,var(--green-soft) 0 9px,var(--blue-soft) 9px 18px);opacity:.75;display:flex;align-items:center;justify-content:center;color:var(--warn);font-weight:900;font-size:14px">➡</div>
     </div><div class="nb"></div></div><span class="cap">카카오맵의 DrawerLayout<br>(메뉴 = 두 번째 자식, 지도 = 첫 번째 자식)</span></div>
   </div>
-  <figcaption><b>그림 11-32</b> DrawerLayout의 두 자식(왼쪽 구조 → 닫힘/열림 화면). 실제 앱 예: 카카오맵 왼쪽에서 끌려 나오는 메뉴</figcaption>
+  <figcaption><b>그림 11-32</b> DrawerLayout의 두 자식(왼쪽 구조 → 닫힘/열림 화면). 실제 앱 예) 카카오맵 왼쪽에서 끌려 나오는 메뉴</figcaption>
 </figure>
 <div class="tbl"><table>
 <tr><th>layout_gravity 값</th><th>드로어가 나오는 방향</th></tr>
@@ -3583,7 +3583,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
 </table></div>
 
 <h4>토글 버튼 – ActionBarDrawerToggle</h4>
-<p>드로어는 대부분 액션바가 아닌 <b>툴바</b>에 <b>토글(toggle) 버튼(≡)</b>을 함께 제공해요. 토글 버튼은 <span class="k">ActionBarDrawerToggle</span> 클래스에서 제공.</p>
+<p>드로어는 대부분 액션바가 아닌 <b>툴바</b>에 <b>토글(toggle) 버튼(≡)</b>을 함께 제공해요. 토글 버튼은 <span class="k">ActionBarDrawerToggle</span> 클래스에서 제공해요.</p>
 <pre><span class="kw">class</span> DrawerActivity : AppCompatActivity() {
     <span class="kw">lateinit var</span> toggle: ActionBarDrawerToggle
     <span class="kw">override fun</span> onCreate(savedInstanceState: Bundle?) {
@@ -3623,7 +3623,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
   </div>
   <figcaption><b>그림 11-33</b> 위: 구글 포토 툴바 왼쪽의 ≡가 토글 버튼. 아래: setDisplayHomeAsUpEnabled(true)는 ← 버튼, 여기에 toggle.syncState()로 상태를 맞추면 ≡ 토글 버튼으로 바뀜</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> 생성자 인자 4개: <code>(this, 드로어 객체, 열림 문자열 리소스, 닫힘 문자열 리소스)</code> – 문자열은 <b>strings.xml에 등록</b>해야 함. 토글 버튼도 툴바(액션바) 영역의 아이콘이라 내부적으로 <b>메뉴로 취급</b>돼요. 그래서 클릭 이벤트가 <span class="k">onOptionsItemSelected()</span>로 오고, 이걸 <code>toggle.onOptionsItemSelected(item)</code>에 넘겨 true면 토글이 처리한 것 → <code>return true</code>.</div>
+<div class="exam"><strong>시험 포인트</strong> 생성자 인자 4개: <code>(this, 드로어 객체, 열림 문자열 리소스, 닫힘 문자열 리소스)</code> – 문자열은 <b>strings.xml에 등록</b>해야 함. 토글 버튼도 툴바(액션바) 영역의 아이콘이라 내부적으로 <b>메뉴로 취급</b>됨. 그래서 클릭 이벤트가 <span class="k">onOptionsItemSelected()</span>로 오고, 이걸 <code>toggle.onOptionsItemSelected(item)</code>에 넘겨 true면 토글이 처리한 것 → <code>return true</code>.</div>
 
 <h3>Do it! 실습: 제트팩을 이용한 화면 구성하기</h3>
 <p>지금까지 배운 툴바 + 드로어 + 뷰 페이저2 + 리사이클러 뷰 + 검색 메뉴를 한 앱(Ch11_JetPack)에 모아요.</p>
@@ -3671,7 +3671,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
         &lt;item name=<span class="s">"colorControlNormal"</span>&gt;#FFFFFF&lt;/item&gt;
     &lt;/style&gt;
 &lt;/resources&gt;</pre>
-<p>툴바 아이콘(≡, 🔍) 색은 <span class="k">colorControlNormal</span> 항목으로 정해요. 이 스타일을 9단계 툴바의 <code>app:theme</code>에 지정.</p>
+<p>툴바 아이콘(≡, 🔍) 색은 <span class="k">colorControlNormal</span> 항목으로 정해요. 이 스타일을 9단계 툴바의 <code>app:theme</code>에 지정해요.</p>
 <pre><span class="c">&lt;!-- 7단계 fragment_one.xml --&gt;</span>
 &lt;androidx.recyclerview.widget.RecyclerView
     xmlns:android=<span class="s">"http://schemas.android.com/apk/res/android"</span>
@@ -3739,7 +3739,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
         <span class="kw">return</span> binding.root
     }
 }</pre>
-<div class="trap"><strong>헷갈림 주의</strong> 액티비티 안에서는 Context 자리에 <code>this</code>, <b>프래그먼트</b> 안에서는 <code>this</code>가 프래그먼트(Context 아님)라서 <span class="k">activity</span>를 넘겨요: <code>LinearLayoutManager(activity)</code>, <code>MyDecoration(activity as Context)</code>.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 액티비티 안에서는 Context 자리에 <code>this</code>, <b>프래그먼트</b> 안에서는 <code>this</code>가 프래그먼트(Context 아님)라서 <span class="k">activity</span>를 넘김: <code>LinearLayoutManager(activity)</code>, <code>MyDecoration(activity as Context)</code>.</div>
 <pre><span class="c">&lt;!-- 8단계 res/menu/menu_main.xml --&gt;</span>
 &lt;menu xmlns:android=<span class="s">"http://schemas.android.com/apk/res/android"</span>
     xmlns:app=<span class="s">"http://schemas.android.com/apk/res-auto"</span>&gt;
@@ -3872,15 +3872,15 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
 <!-- ============ CH12 ============ -->
 <section id="ch12">
 <h2><span class="n">12</span>머티리얼 라이브러리</h2>
-<div class="sum"><b class="t">한 줄 요약</b>머티리얼 라이브러리로 화면 위쪽을 꾸며요. <span class="k">AppBarLayout</span>·<span class="k">CollapsingToolbarLayout</span>을 쓰고, <span class="k">CoordinatorLayout</span>이 스크롤을 연동해요. <span class="k">TabLayout</span>(+ViewPager2), <span class="k">NavigationView</span>, <span class="k">ExtendedFloatingActionButton</span>으로 탭, 서랍, 떠 있는 버튼을 만들어요.</div>
+<div class="sum"><b class="t">한 줄 요약</b>화면 위쪽은 머티리얼 라이브러리의 <span class="k">AppBarLayout</span>·<span class="k">CollapsingToolbarLayout</span>으로 꾸미고, 스크롤 연동은 <span class="k">CoordinatorLayout</span>이 담당. <span class="k">TabLayout</span>(+ViewPager2) = 탭, <span class="k">NavigationView</span> = 서랍, <span class="k">ExtendedFloatingActionButton</span> = 떠 있는 버튼.</div>
 <h3>12-1 머티리얼 라이브러리란?</h3>
 <p>구글의 <span class="k">머티리얼 디자인</span>은 모바일, 데스크톱, 그 밖의 <b>다양한 장치를 아우르는 일관된 애플리케이션 디자인 지침</b>이에요. 이 지침에 맞는 다양한 뷰(앱바, 탭, 내비게이션 뷰, 플로팅 버튼 …)를 쉽게 쓰라고 제공하는 게 <span class="k">머티리얼 라이브러리</span>예요.</p>
 <pre><span class="c">// build.gradle.kts(Module: app) – 머티리얼 라이브러리 선언</span>
 implementation(libs.material)</pre>
-<p>그래서 이 장의 뷰들은 패키지명이 대부분 <span class="k">com.google.android.material</span>로 시작해요. (예: <code>com.google.android.material.appbar.AppBarLayout</code>) 11장의 제트팩(<code>androidx</code>)과 구분해 두세요.</p>
+<p>그래서 이 장의 뷰들은 패키지명이 대부분 <span class="k">com.google.android.material</span>로 시작해요. 예) <code>com.google.android.material.appbar.AppBarLayout</code>. 11장의 제트팩(<code>androidx</code>)과 구분해 두면 헷갈리지 않아요.</p>
 
 <h3>12-1 앱바 레이아웃 – 화면 위쪽 영역 꾸미기</h3>
-<p><span class="k">앱바</span>(AppBar)란 <b>화면 위쪽의 꾸밀 수 있는 영역</b>이에요. 여기에 툴바, 이미지, 문자열 등을 배치할 수 있어요. 머티리얼 라이브러리는 이런 앱바를 쉽게 구현하도록 <span class="k">AppBarLayout</span>(앱바 레이아웃)을 제공해요.</p>
+<p><span class="k">앱바</span>(AppBar)란 <b>화면 위쪽의 꾸밀 수 있는 영역</b>이에요. 여기에 툴바, 이미지, 문자열 등을 배치할 수 있어요. 머티리얼 라이브러리는 이런 앱바를 쉽게 구현하도록 앱바 레이아웃(<span class="k">AppBarLayout</span>)을 제공해요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <div class="figcol"><div class="phone"><div class="sb"><span>1:45</span><span>▮▮</span></div><div class="scr" style="padding:0;min-height:0">
@@ -3950,12 +3950,12 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
       <div class="ch12-tb"><span class="t">Test12</span><span>⌕</span><span>?</span><span>⋮</span></div><div class="ch12-img" style="height:76px"><span class="ttl" style="left:6px;top:4px;font-size:9px">baseball.png</span></div><div style="height:16px"></div>
     </div></div><div class="cap">ImageView 추가<br>(scaleType="centerCrop")</div></div>
   </div>
-  <figcaption><b>그림 12-3</b> 앱바는 높이를 키울 수 있고, 툴바 아래에 이미지 같은 다른 뷰도 넣을 수 있어요</figcaption>
+  <figcaption><b>그림 12-3</b> 앱바는 높이 확장 가능, 툴바 아래에 이미지 같은 다른 뷰도 배치 가능</figcaption>
 </figure>
 <p>앱바 영역이 실제로 얼마나 되는지 보려고 <code>android:background="?attr/colorPrimary"</code>로 색을 칠해서 확인해요. <span class="k">centerCrop</span>은 이미지 비율을 유지한 채 영역을 꽉 채우고 넘치는 부분을 잘라내는 scaleType이에요.</p>
 
 <h3>12-1 코디네이터 레이아웃 – 뷰끼리 상호 작용하기</h3>
-<p><span class="k">CoordinatorLayout</span>(코디네이터 레이아웃)은 <b>뷰끼리 상호 작용해야 할 때</b> 사용해요. 어떤 뷰에서 발생한 <b>스크롤 정보</b>를 코디네이터 레이아웃이 받아서 <b>다른 뷰에 전달</b>해 줘요. 예를 들어 아래 목록을 위로 올리면 위의 앱바가 같이 접히는 것!</p>
+<p>코디네이터 레이아웃(<span class="k">CoordinatorLayout</span>)은 <b>뷰끼리 상호 작용해야 할 때</b> 사용해요. 어떤 뷰에서 발생한 <b>스크롤 정보</b>를 코디네이터 레이아웃이 받아서 <b>다른 뷰에 전달</b>해 줘요. 예를 들어 아래 목록을 위로 올리면 위의 앱바가 같이 접혀요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <div style="display:flex;flex-direction:column;gap:4px;width:110px;border:2px solid var(--ink);padding:3px;background:var(--surface)">
@@ -3971,10 +3971,10 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
   </div>
   <figcaption><b>그림 12-4</b> 뷰 A의 스크롤 정보를 코디네이터 레이아웃이 받아서 뷰 B에 전달</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> 코디네이터 레이아웃은 <b>머티리얼이 아니라 제트팩의 androidx 라이브러리</b>에서 제공해요 (<code>androidx.coordinatorlayout.widget.CoordinatorLayout</code>). 앱바 레이아웃과 가장 많이 같이 쓰여서 이 장에서 함께 설명할 뿐이에요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 코디네이터 레이아웃은 <b>머티리얼이 아니라 제트팩의 androidx 라이브러리</b>에서 제공 (<code>androidx.coordinatorlayout.widget.CoordinatorLayout</code>). 앱바 레이아웃과 가장 많이 같이 쓰여서 이 장에서 함께 설명할 뿐.</div>
 
 <h4>중첩 스크롤 뷰 사용하기</h4>
-<p>코디네이터 레이아웃에 <span class="k">NestedScrollView</span>(중첩 스크롤 뷰)를 포함하고 여기에 텍스트 뷰나 이미지 뷰를 넣으면, 그 뷰에서 발생하는 스크롤 정보가 코디네이터 레이아웃에 전달돼요.</p>
+<p>코디네이터 레이아웃에 중첩 스크롤 뷰(<span class="k">NestedScrollView</span>)를 포함하고 여기에 텍스트 뷰나 이미지 뷰를 넣으면, 그 뷰에서 발생하는 스크롤 정보가 코디네이터 레이아웃에 전달돼요.</p>
 <pre>&lt;androidx.coordinatorlayout.widget.CoordinatorLayout ... 생략 ... &gt;
     &lt;com.google.android.material.appbar.AppBarLayout ... 생략 ... &gt;
         &lt;androidx.appcompat.widget.Toolbar ... 생략 ...
@@ -4010,7 +4010,7 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
 </figure>
 
 <h3>12-1 컬랩싱 툴바 레이아웃 – 앱바 접히는 형태 설정하기</h3>
-<p><span class="k">CollapsingToolbarLayout</span>(컬랩싱 툴바 레이아웃)은 <b>앱바 레이아웃 하위에 선언</b>해서 앱바가 접힐 때 다양한 설정을 할 수 있는 뷰예요. 이미지·툴바를 이 안에 넣고, 스크롤 정보 수신 설정(layout_scrollFlags)은 <b>컬랩싱 툴바 레이아웃에만</b> 해요.</p>
+<p>컬랩싱 툴바 레이아웃(<span class="k">CollapsingToolbarLayout</span>)은 <b>앱바 레이아웃 하위에 선언</b>해서 앱바가 접힐 때 다양한 설정을 할 수 있는 뷰예요. 이미지·툴바를 이 안에 넣고, 스크롤 정보 수신 설정(layout_scrollFlags)은 <b>컬랩싱 툴바 레이아웃에만</b> 해요.</p>
 <div class="tbl"><table>
 <tr><th>속성</th><th>의미</th></tr>
 <tr><td><span class="k">title</span></td><td>앱바의 제목</td></tr>
@@ -4035,7 +4035,7 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
     &lt;androidx.recyclerview.widget.RecyclerView ... 생략 ...
         app:layout_behavior=<span class="s">"@string/appbar_scrolling_view_behavior"</span> /&gt;
 &lt;/androidx.coordinatorlayout.widget.CoordinatorLayout&gt;</pre>
-<p class="memo">슬라이드 p.7 소스의 NestedScrollView를 RecyclerView로 교체한 버전이에요. 수업에서는 교체 없이 NestedScrollView 그대로 테스트. 실습 소스 주석: ImageView를 먼저, Toolbar를 나중에 선언해야 툴바의 메뉴가 제대로 보여요 (나중에 선언한 뷰가 위에 그려지니까).</p>
+<p class="memo">슬라이드 p.7 소스의 NestedScrollView를 RecyclerView로 교체한 버전이에요. 수업에서는 교체 없이 NestedScrollView 그대로 테스트했어요. 실습 소스 주석: ImageView를 먼저, Toolbar를 나중에 선언해야 툴바의 메뉴가 제대로 보여요 (나중에 선언한 뷰가 위에 그려지니까).</p>
 <figure class="fig">
   <div class="figrow" style="align-items:flex-start">
     <div class="figcol"><div class="phone" style="width:150px"><div class="sb"><span>1:08</span><span>▮▮</span></div><div class="scr" style="padding:0;min-height:0;height:180px;overflow:hidden">
@@ -4085,8 +4085,8 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
 <h4>개별 뷰의 스크롤 설정하기 – layout_collapseMode</h4>
 <p><span class="k">layout_collapseMode</span>는 컬랩싱 툴바 레이아웃 <b>하위 뷰</b>의 스크롤 설정 속성이에요.</p>
 <ul>
-  <li><span class="k">pin</span> : 고정되어 스크롤되지 않아요. → 툴바에 지정 (접혀도 툴바는 남음)</li>
-  <li><span class="k">parallax</span> : 함께 스크롤돼요. → 이미지 뷰에 지정</li>
+  <li><span class="k">pin</span>: 고정되어 스크롤되지 않음 → 툴바에 지정 (접혀도 툴바는 남음)</li>
+  <li><span class="k">parallax</span>: 함께 스크롤됨 → 이미지 뷰에 지정</li>
 </ul>
 <pre>&lt;com.google.android.material.appbar.CollapsingToolbarLayout ... 생략 ...
     app:layout_scrollFlags=<span class="s">"scroll|exitUntilCollapsed"</span>&gt;
@@ -4103,11 +4103,11 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
   </div>
   <figcaption><b>그림 12-8</b> parallax 이미지는 스크롤과 함께 사라지고, pin 툴바는 맨 위에 고정</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> ① 스크롤을 <b>발생</b>시키는 뷰 → <code>layout_behavior="@string/appbar_scrolling_view_behavior"</code> ② 앱바 쪽 <b>수신</b> 방식 → <code>layout_scrollFlags</code> (앱바 안의 툴바·이미지 뷰, 컬랩싱을 쓰면 컬랩싱 툴바 레이아웃에만 지정) ③ 컬랩싱 하위 뷰 각각 → <code>layout_collapseMode</code> (pin / parallax). 세 속성 모두 <b>app:</b> 접두사예요.</div>
-<div class="trap"><strong>헷갈림 주의</strong> <b>layout_scrollFlags</b>는 앱바 “전체”가 어떻게 스크롤될지(scroll|enterAlways …), <b>layout_collapseMode</b>는 컬랩싱 툴바 레이아웃 “안의 개별 뷰”가 접힐 때 어떻게 움직일지(pin / parallax)예요.</div>
+<div class="exam"><strong>시험 포인트</strong> ① 스크롤을 <b>발생</b>시키는 뷰 → <code>layout_behavior="@string/appbar_scrolling_view_behavior"</code> ② 앱바 쪽 <b>수신</b> 방식 → <code>layout_scrollFlags</code> (앱바 안의 툴바·이미지 뷰, 컬랩싱을 쓰면 컬랩싱 툴바 레이아웃에만 지정) ③ 컬랩싱 하위 뷰 각각 → <code>layout_collapseMode</code> (pin / parallax). 세 속성 모두 <b>app:</b> 접두사.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <b>layout_scrollFlags</b>는 앱바 “전체”가 어떻게 스크롤될지(scroll|enterAlways …), <b>layout_collapseMode</b>는 컬랩싱 툴바 레이아웃 “안의 개별 뷰”가 접힐 때 어떻게 움직일지(pin / parallax).</div>
 
 <h3>12-2 탭 레이아웃 – 탭 버튼 구성</h3>
-<p><span class="k">TabLayout</span>(탭 레이아웃)은 탭(tab)으로 구분하는 화면에서 <b>탭 버튼을 배치</b>하는 레이아웃이에요. 탭 버튼만 담당하고, 탭을 눌렀을 때 보여 줄 내용은 프래그먼트 등으로 따로 만들어요.</p>
+<p>탭 레이아웃(<span class="k">TabLayout</span>)은 탭(tab)으로 구분하는 화면에서 <b>탭 버튼을 배치</b>하는 레이아웃이에요. 탭 버튼만 담당하고, 탭을 눌렀을 때 보여 줄 내용은 프래그먼트 등으로 따로 만들어요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <div class="phone" style="width:170px"><div class="sb"><span>4:50</span><span>▮▮</span></div><div class="scr" style="padding:0;min-height:0">
@@ -4289,8 +4289,8 @@ TabLayoutMediator(binding.tabs, binding.viewpager) { tab, position -&gt;
     tab.text = <span class="s">"Tab${(position + 1)}"</span>
 }.attach()</pre>
 <ul>
-  <li><code>TabLayoutMediator(<b>탭 레이아웃</b>, <b>뷰 페이저</b>) { tab, position -&gt; … }</code> – 람다는 각 위치(position)의 탭을 어떻게 꾸밀지 정해요. position은 0부터라서 <code>position + 1</code> → "Tab1", "Tab2", "Tab3".</li>
-  <li>마지막에 <span class="k">attach()</span>를 호출해야 실제로 연동돼요.</li>
+  <li><code>TabLayoutMediator(<b>탭 레이아웃</b>, <b>뷰 페이저</b>) { tab, position -&gt; … }</code> – 람다는 각 위치(position)의 탭을 어떻게 꾸밀지 정함. position은 0부터라서 <code>position + 1</code> → "Tab1", "Tab2", "Tab3".</li>
+  <li>마지막에 <span class="k">attach()</span>를 호출해야 실제로 연동됨</li>
 </ul>
 <figure class="fig">
   <div class="figrow" style="gap:10px">
@@ -4300,10 +4300,10 @@ TabLayoutMediator(binding.tabs, binding.viewpager) { tab, position -&gt;
   </div>
   <figcaption><b>그림 12-13</b> 탭을 누르거나 화면을 옆으로 밀면 탭 선택과 페이지가 함께 바뀜 (배경색은 프래그먼트 구분용)</figcaption>
 </figure>
-<div class="trap"><strong>헷갈림 주의</strong> 탭 레이아웃 단독일 때는 <b>FrameLayout + 프래그먼트 트랜잭션(replace)</b>으로 화면을 바꾸고, 뷰 페이저 연동일 때는 <b>ViewPager2 + FragmentStateAdapter + TabLayoutMediator(…).attach()</b>로 바꿔요. 연동하면 탭 클릭 → 페이지 이동, 스와이프 → 탭 선택이 양방향으로 자동 처리돼요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 탭 레이아웃 단독일 때는 <b>FrameLayout + 프래그먼트 트랜잭션(replace)</b>으로 화면을 바꾸고, 뷰 페이저 연동일 때는 <b>ViewPager2 + FragmentStateAdapter + TabLayoutMediator(…).attach()</b>로 바꿈. 연동하면 탭 클릭 → 페이지 이동, 스와이프 → 탭 선택이 양방향으로 자동 처리됨.</div>
 
 <h3>12-3 내비게이션 뷰 – 드로어 화면 구성</h3>
-<p>11장에서 <span class="k">DrawerLayout</span>으로 옆에서 서랍처럼 열리는 화면을 만들었죠. 그 서랍 화면을 머티리얼 스타일로 쉽게 꾸며 주는 게 <span class="k">NavigationView</span>(내비게이션 뷰)예요. 서랍 화면의 <b>위쪽(헤더)</b>에는 아이콘과 문자열 등을 배치하고, <b>아래쪽</b>에는 메뉴 항목을 나열해요.</p>
+<p>11장에서 <span class="k">DrawerLayout</span>으로 옆에서 서랍처럼 열리는 화면을 만들었어요. 그 서랍 화면을 머티리얼 스타일로 쉽게 꾸며 주는 게 내비게이션 뷰(<span class="k">NavigationView</span>)예요. 서랍 화면의 <b>위쪽(헤더)</b>에는 아이콘과 문자열 등을 배치하고, <b>아래쪽</b>에는 메뉴 항목을 나열해요.</p>
 <figure class="fig">
   <div class="figrow" style="align-items:center">
     <div style="display:flex;flex-direction:column;gap:22px;align-items:flex-end"><span class="ch12-lbl">headerLayout</span><span class="ch12-lbl" style="color:var(--blue);border-color:var(--blue)">내비게이션 뷰</span><span class="ch12-lbl">menu</span></div>
@@ -4369,7 +4369,7 @@ TabLayoutMediator(binding.tabs, binding.viewpager) { tab, position -&gt;
 &lt;/androidx.drawerlayout.widget.DrawerLayout&gt;</pre>
 <ul>
   <li><span class="k">headerLayout</span> 속성 = 위쪽에 출력할 헤더 레이아웃 XML</li>
-  <li><span class="k">menu</span> 속성 = 아래쪽 항목을 구성한 메뉴 XML. <b>지정만 해도</b> 항목이 자동으로 출력돼요 (어댑터 같은 코드 불필요).</li>
+  <li><span class="k">menu</span> 속성 = 아래쪽 항목을 구성한 메뉴 XML. <b>지정만 해도</b> 항목이 자동으로 출력됨 (어댑터 같은 코드 불필요)</li>
   <li><code>layout_gravity="start"</code> = 서랍이 <b>왼쪽</b>에서 열림 (11장 드로어와 같음)</li>
 </ul>
 <figure class="fig">
@@ -4415,7 +4415,7 @@ navigation item click... 아이템3</div>
 <div class="exam"><strong>시험 포인트</strong> NavigationView의 두 속성 <b>app:headerLayout</b>(@layout/…) / <b>app:menu</b>(@menu/…), 항목 선택 함수 <b>setNavigationItemSelectedListener</b>, 람다의 it = <b>MenuItem</b>.</div>
 
 <h3>12-4 확장된 플로팅 액션 버튼</h3>
-<p><span class="k">플로팅 액션 버튼</span>(FAB)은 화면에 <b>떠 있는 듯한</b> 버튼이에요. <span class="k">ExtendedFloatingActionButton</span>(확장된 플로팅 액션 버튼)은 아이콘과 <b>문자열을 함께</b> 표시할 수 있고, 코드로 접었다(아이콘만) 폈다(아이콘+문자열) 할 수 있어요.</p>
+<p><span class="k">플로팅 액션 버튼</span>(FAB)은 화면에 <b>떠 있는 듯한</b> 버튼이에요. 확장된 플로팅 액션 버튼(<span class="k">ExtendedFloatingActionButton</span>)은 아이콘과 <b>문자열을 함께</b> 표시할 수 있고, 코드로 접었다(아이콘만) 폈다(아이콘+문자열) 할 수 있어요.</p>
 <pre>&lt;com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
     (... 생략 ...)
     android:id=<span class="s">"@+id/extendedFab"</span>
@@ -4442,7 +4442,7 @@ binding.extendedFab.setOnClickListener {
 <tr><td><span class="k">shrink()</span></td><td>문자열을 숨기고 <b>아이콘만</b> 표시 (줄이기)</td></tr>
 <tr><td><span class="k">extend()</span></td><td>아이콘과 문자열을 <b>함께</b> 표시 (늘리기)</td></tr>
 </table></div>
-<div class="trap"><strong>헷갈림 주의</strong> 아이콘은 <code>android:icon</code>이 아니라 <b>app:icon</b>, 문자열은 <b>android:text</b>예요. 그리고 함수 이름은 shrink(줄이다)/extend(늘리다), 속성은 isExtended — “isShrink” 같은 건 없어요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 아이콘은 <code>android:icon</code>이 아니라 <b>app:icon</b>, 문자열은 <b>android:text</b>. 그리고 함수 이름은 shrink(줄이다)/extend(늘리다), 속성은 isExtended – “isShrink” 같은 건 없음.</div>
 
 <h4>참고: 별도 테스트 환경 만들어 실행하기</h4>
 <p>기존 모듈에 테스트용 액티비티를 하나 더 만들어 따로 실행할 수 있어요.</p>
@@ -4581,10 +4581,10 @@ binding.extendedFab.setOnClickListener {
         app:menu=<span class="s">"@menu/menu_navigation"</span>/&gt;
 &lt;/androidx.drawerlayout.widget.DrawerLayout&gt;</pre>
 <ul>
-  <li>툴바·탭 배경을 <code>#00000000</code>(완전 투명)으로 해서 뒤의 야구장 이미지가 보이게 했어요.</li>
-  <li>탭 레이아웃도 컬랩싱 툴바 레이아웃 안에 넣고 <code>layout_gravity="bottom"</code> → 이미지 아래쪽에 겹쳐 표시되고, parallax라 접힐 때 함께 사라져요.</li>
-  <li>FAB는 <span class="k">layout_anchor</span>로 기준 뷰(viewpager)를 정하고 <span class="k">layout_anchorGravity</span>="bottom|right"로 그 뷰의 오른쪽 아래에 붙여요.</li>
-  <li>OneFragment는 RecyclerView(Item 1~20)이고 역시 <code>app:layout_behavior="@string/appbar_scrolling_view_behavior"</code>가 있어서, 목록을 올리면 앱바가 접혀요.</li>
+  <li>툴바·탭 배경을 <code>#00000000</code>(완전 투명)으로 해서 뒤의 야구장 이미지가 보이게 함</li>
+  <li>탭 레이아웃도 컬랩싱 툴바 레이아웃 안에 넣고 <code>layout_gravity="bottom"</code> → 이미지 아래쪽에 겹쳐 표시되고, parallax라 접힐 때 함께 사라짐</li>
+  <li>FAB는 <span class="k">layout_anchor</span>로 기준 뷰(viewpager)를 정하고 <span class="k">layout_anchorGravity</span>="bottom|right"로 그 뷰의 오른쪽 아래에 붙임</li>
+  <li>OneFragment는 RecyclerView(Item 1~20)이고 역시 <code>app:layout_behavior="@string/appbar_scrolling_view_behavior"</code>가 있어서, 목록을 올리면 앱바가 접힘</li>
 </ul>
 <pre><span class="c">// MainActivity.kt</span>
 <span class="kw">class</span> MainActivity : AppCompatActivity() {
@@ -4655,7 +4655,7 @@ binding.extendedFab.setOnClickListener {
   </div>
   <figcaption><b>그림 12-19</b> 실행 결과 – 앱바 접힘, 드로어, 탭 + 뷰 페이저, 확장된 FAB가 한 화면에서 동작 (Tab3은 “Three Fragment!!”)</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> 각 뷰가 어느 라이브러리에서 오는지 구분! 패키지명이 <b>com.google.android.material</b>로 시작하면 머티리얼, <b>androidx</b>로 시작하면 제트팩이에요.</div>
+<div class="exam"><strong>시험 포인트</strong> 각 뷰가 어느 라이브러리에서 오는지 구분. 패키지명이 <b>com.google.android.material</b>로 시작하면 머티리얼, <b>androidx</b>로 시작하면 제트팩.</div>
 <div class="tbl"><table>
 <tr><th>머티리얼 (com.google.android.material.…)</th><th>제트팩 (androidx.…)</th></tr>
 <tr><td>appbar.AppBarLayout<br>appbar.CollapsingToolbarLayout<br>tabs.TabLayout, tabs.TabItem<br>navigation.NavigationView<br>floatingactionbutton.<wbr>ExtendedFloatingActionButton</td><td>coordinatorlayout.widget.CoordinatorLayout<br>core.widget.NestedScrollView<br>drawerlayout.widget.DrawerLayout<br>viewpager2.widget.ViewPager2<br>appcompat.widget.Toolbar</td></tr>
@@ -4668,11 +4668,10 @@ binding.extendedFab.setOnClickListener {
 <p class="sub">질문을 누르면 정답이 나와요</p>
 <div class="qbar"><button class="toggle" type="button" id="openAll">답 모두 펼치기</button><button class="toggle" type="button" id="closeAll">답 모두 접기</button></div>
 <h3>9장 · 리소스 활용하기</h3>
-<h3>9장 리소스 활용하기</h3>
-<details class="q"><summary>빈칸 채우기: 앱 리소스 파일명은 자바 이름 규칙을 따르며 알파벳 (①)를 사용할 수 없다. 단, (②) 디렉터리에 추가하는 파일은 파일명을 자유롭게 정할 수 있고, 이때 R 파일에는 태그의 (③) 속성값이 식별자로 등록된다.</summary>
-<div class="a">① 대문자 ② values ③ name<br>일반 리소스는 파일명이 식별자가 되지만, values 리소스는 name 값이 식별자라서 파일명이 자유로워요.</div></details>
+<details class="q"><summary>앱 리소스 파일명은 자바 이름 규칙을 따르며 알파벳 (①) 사용 불가. 단, (②) 디렉터리에 추가하는 파일은 파일명 자유, 이때 R 파일에는 태그의 (③) 속성값이 식별자로 등록. 빈칸에 들어갈 말은?</summary>
+<div class="a">① 대문자 ② values ③ name<br>일반 리소스는 파일명이 식별자가 되지만, values 리소스는 name 값이 식별자라서 파일명 자유.</div></details>
 
-<details class="q"><summary>사지선다: 리소스 디렉터리와 리소스 종류의 연결이 <b>틀린</b> 것은?
+<details class="q"><summary>리소스 디렉터리와 리소스 종류의 연결이 <b>틀린</b> 것은?
 <ol class="opt"><li>mipmap – 앱 실행 아이콘</li><li>anim – 속성 애니메이션 XML</li><li>raw – 원시 형태로 이용되는 리소스 파일</li><li>color – 색상 상태 목록 정의 XML</li></ol></summary>
 <div class="a">② – anim은 <b>트윈</b> 애니메이션, 속성 애니메이션은 <b>animator</b>.</div></details>
 
@@ -4688,36 +4687,36 @@ binding.extendedFab.setOnClickListener {
 &lt;<span class="kw">TextView</span> style=<span class="s">"@style/MyTextStyleSub"</span> ... /&gt;</pre></summary>
 <div class="a">textColor = #0000FF(파랑), 속성 3개 (textSize 상속, textColor 재정의, background 추가).</div></details>
 
-<details class="q"><summary>빈칸 채우기: 뷰의 상태별 색상을 등록하는 res/color/button_text.xml의 루트 태그는 (①)이고, 눌렸을 때의 상태 속성은 android:(②)="true"이다.</summary>
+<details class="q"><summary>뷰의 상태별 색상을 등록하는 res/color/button_text.xml의 루트 태그 = (①), 눌렸을 때의 상태 속성 = android:(②)="true". 빈칸에 들어갈 말은?</summary>
 <div class="a">① &lt;selector&gt; ② state_pressed<br>(포커스는 state_focused – Button에는 적용 안 되고 EditText로 확인)</div></details>
 
-<details class="q"><summary>빈칸 채우기: 플랫폼 리소스를 코드에서는 <code>(①).drawable.alert_dark_frame</code>, XML에서는 <code>"@(②)drawable/alert_dark_frame"</code>으로 사용한다.</summary>
+<details class="q"><summary>플랫폼 리소스를 코드에서는 <code>(①).drawable.alert_dark_frame</code>, XML에서는 <code>"@(②)drawable/alert_dark_frame"</code>으로 사용. 빈칸에 들어갈 말은?</summary>
 <div class="a">① android.R ② android:</div></details>
 
 <details class="q"><summary>XML 이미지에서 둥근 모서리를 그리는 태그와, 그 태그가 적용되는 shape 값은?</summary>
 <div class="a">&lt;corners&gt;, shape값이 <b>rectangle</b>일 때만 적용. (shape 값은 rectangle, oval, line, ring 중 선택)</div></details>
 
-<details class="q"><summary>개념 서술: 실행 아이콘을 mipmap-mdpi, mipmap-hdpi, mipmap-xhdpi … 여러 디렉터리에 같은 이름(ic_launcher)으로 넣는다. R 파일에는 식별자가 몇 개 생기며, 어떤 이미지가 쓰일지는 누가 어떻게 결정하는가?</summary>
+<details class="q"><summary>실행 아이콘을 mipmap-mdpi, mipmap-hdpi, mipmap-xhdpi … 여러 디렉터리에 같은 이름(ic_launcher)으로 넣을 때, R 파일에 생기는 식별자 개수와 어떤 이미지를 쓸지 결정하는 주체·방법은?</summary>
 <div class="a">식별자는 <b>하나</b>(R.mipmap.ic_launcher). 디렉터리 이름의 붙임표(-) 뒤 조건을 보고 <b>플랫폼</b>이 실행 기기의 화면 밀도에 맞는 것을 자동 선택. 코드에서 알고리즘으로 구분할 필요 없음.</div></details>
 
-<details class="q"><summary>사지선다: 리소스 조건 디렉터리 이름으로 <b>올바른</b> 것은?
+<details class="q"><summary>리소스 조건 디렉터리 이름으로 <b>올바른</b> 것은?
 <ol class="opt"><li>drawable-xhdpi-ko-rKR</li><li>values-ko-KR</li><li>drawable-ko-rKR-xhdpi</li><li>layout-landscape</li></ol></summary>
 <div class="a">③ – 여러 조건은 표에 나열된 순서(언어 → … → 밀도)대로. ①은 순서 반대, ②는 지역 앞 소문자 r 누락, ④ 가로 방향 조건은 land.</div></details>
 
-<details class="q"><summary>빈칸 채우기: 기기를 가로로 돌렸을 때 다른 레이아웃을 쓰려면 같은 파일명의 XML을 res/(①) 디렉터리에 둔다. 이 디렉터리는 Android Studio의 (②) 보기에서는 보이지 않으므로 Project 보기에서 작업하기를 권장한다.</summary>
+<details class="q"><summary>기기를 가로로 돌렸을 때 다른 레이아웃을 쓰려면 같은 파일명의 XML을 res/(①) 디렉터리에 둠. 이 디렉터리는 Android Studio의 (②) 보기에서는 보이지 않으므로 Project 보기에서 작업 권장. 빈칸에 들어갈 말은?</summary>
 <div class="a">① layout-land ② Android</div></details>
 
-<details class="q"><summary>실행 결과: xhdpi(320dpi) 기기에서 아래 코드의 mGestureThreshold 값은?
+<details class="q"><summary>xhdpi(320dpi) 기기에서 아래 코드의 mGestureThreshold 값은?
 <pre><span class="kw">private const val</span> GESTURE_THRESHOLD_DP = 16.0f
 <span class="kw">val</span> scale: Float = resources.displayMetrics.density
 mGestureThreshold = (GESTURE_THRESHOLD_DP * scale + 0.5f).toInt()</pre></summary>
 <div class="a">32. density는 밀도 배율 = 320/160 = 2.0 → 16 × 2 + 0.5 = 32.5 → toInt() = 32. (px = dp × dpi/160)</div></details>
 
-<details class="q"><summary>사지선다: 단위에 대한 설명으로 <b>틀린</b> 것은?
-<ol class="opt"><li>1dp는 160dpi 화면의 1픽셀에 해당한다</li><li>sp는 사용자의 글꼴 크기 설정에도 영향을 받는다</li><li>pt는 인치의 1/72 크기이다</li><li>소스 코드에서 크기를 지정하면 기본 단위는 dp이다</li></ol></summary>
+<details class="q"><summary>단위에 대한 설명으로 <b>틀린</b> 것은?
+<ol class="opt"><li>1dp = 160dpi 화면의 1픽셀</li><li>sp는 사용자의 글꼴 크기 설정에도 영향을 받음</li><li>pt = 인치의 1/72 크기</li><li>소스 코드에서 크기를 지정하면 기본 단위는 dp</li></ol></summary>
 <div class="a">④ – 소스 코드의 단위는 무조건 <b>픽셀</b>이라 dp→px 변환이 필요.</div></details>
 
-<details class="q"><summary>빈칸 채우기: 기기의 가로·세로 크기 가져오기
+<details class="q"><summary>기기의 가로·세로 크기를 가져오는 코드에서 빈칸에 들어갈 말은?
 <pre><span class="kw">if</span> (Build.VERSION.(①) &gt;= Build.VERSION_CODES.(②)) {
     <span class="kw">val</span> windowMetrics: WindowMetrics = windowManager.currentWindowMetrics
     binding.textView.text = <span class="s">"width : ${windowMetrics.bounds.width()}"</span>
@@ -4728,27 +4727,27 @@ mGestureThreshold = (GESTURE_THRESHOLD_DP * scale + 0.5f).toInt()</pre></summary
 }</pre></summary>
 <div class="a">① SDK_INT ② R (안드로이드 11, API 30) ③ DisplayMetrics ④ widthPixels<br>API 30부터 DisplayMetrics 방식이 deprecated되어 WindowMetrics 사용.</div></details>
 
-<details class="q"><summary>개념 서술: 메신저 인트로 실습에서 layout-land/activity_main.xml은 layout/activity_main.xml을 복사한 뒤 무엇을 수정했고, 왜 그래야 하는가?</summary>
+<details class="q"><summary>메신저 인트로 실습에서 layout/activity_main.xml을 복사해 layout-land/activity_main.xml을 만들 때 수정한 부분과 그 이유는?</summary>
 <div class="a">ImageView 태그를 삭제하고 첫 번째 TextView(mainTextView)의 layout_below 속성을 삭제. 가로 화면은 높이가 작아 이미지를 빼고, 삭제된 imageView를 기준으로 배치(layout_below="@id/imageView")할 수 없기 때문.</div></details>
 
-<details class="q"><summary>실행 결과: values/strings.xml에 <code>intro=Hello</code>, values-ko-rKR/strings.xml에 <code>intro=안녕하세요</code>가 있고 TextView는 <code>@string/intro</code>를 쓴다. 기기 언어 목록 1순위를 한국어(대한민국)로 올리면 화면에 무엇이 나오는가?</summary>
+<details class="q"><summary>values/strings.xml에 <code>intro=Hello</code>, values-ko-rKR/strings.xml에 <code>intro=안녕하세요</code>가 있고 TextView는 <code>@string/intro</code> 사용. 기기 언어 목록 1순위를 한국어(대한민국)로 올리면 화면에 나오는 문자열은?</summary>
 <div class="a">안녕하세요. 코드 변경 없이 ko-rKR 조건 디렉터리의 문자열이 적용됨 (app_name도 테스트9로 바뀜).</div></details>
 <h3>10장 · 다이얼로그와 알림 이용하기</h3>
-<details class="q"><summary>빈칸: 앱이 지원해야 하는 최소 버전은 ( ① ), 컴파일에 쓰는 API 버전은 ( ② ), 런타임 동작과 테스트 버전을 나타내는 것은 ( ③ )이며, ( ③ ) &lt;= ( ② )이어야 한다.</summary>
+<details class="q"><summary>앱이 지원해야 하는 최소 버전 = ( ① ), 컴파일에 쓰는 API 버전 = ( ② ), 런타임 동작과 테스트 버전을 나타내는 것 = ( ③ ), 이때 ( ③ ) &lt;= ( ② ). 빈칸에 들어갈 말은?</summary>
 <div class="a">① minSdk ② compileSdk ③ targetSdk</div></details>
 
-<details class="q"><summary>minSdk = 24인 앱에서 API 31에 추가된 Notification.CallStyle을 쓸 때, 앱이 <b>실행될 때</b> 오류를 막는 코드의 빈칸은?
+<details class="q"><summary>minSdk = 24인 앱에서 API 31에 추가된 Notification.CallStyle을 쓸 때, 앱이 <b>실행될 때</b> 오류를 막는 코드에서 빈칸에 들어갈 말은?
 <pre><span class="kw">if</span> (Build.VERSION.( ① ) &gt;= Build.VERSION_CODES.( ② )) { ... }</pre></summary>
 <div class="a">① SDK_INT ② S (API 31). @RequiresApi는 스튜디오 오류 표시만 없앨 뿐 실행 오류는 못 막음</div></details>
 
-<details class="q"><summary>빈칸: 기능을 보호하려는 앱은 매니페스트에 ( ① ) 태그를, 보호된 기능을 사용하려는 앱은 ( ② ) 태그를 선언한다. 사용자에게 권한 허용을 요청해야 하는 보호 수준은 protectionLevel=( ③ )이다.</summary>
+<details class="q"><summary>기능을 보호하려는 앱은 매니페스트에 ( ① ) 태그, 보호된 기능을 사용하려는 앱은 ( ② ) 태그를 선언. 사용자에게 권한 허용을 요청해야 하는 보호 수준은 protectionLevel=( ③ ). 빈칸에 들어갈 말은?</summary>
 <div class="a">① &lt;permission&gt; ② &lt;uses-permission&gt; ③ "dangerous"</div></details>
 
 <details class="q"><summary>다음 중 protectionLevel이 <b>normal</b>인 시스템 퍼미션은?
 <ol class="opt"><li>ACCESS_FINE_LOCATION</li><li>ACCESS_COARSE_LOCATION</li><li>ACCESS_NETWORK_STATE</li><li>CAMERA</li></ol></summary>
 <div class="a">③ ACCESS_NETWORK_STATE – 그래서 앱 권한 화면에 나오지 않음 (권한 화면엔 dangerous만)</div></details>
 
-<details class="q"><summary>퍼미션 요청 코드의 빈칸은?
+<details class="q"><summary>퍼미션 요청 코드에서 빈칸에 들어갈 말은?
 <pre><span class="kw">val</span> launcher = ( ① )(
     ActivityResultContracts.( ② )()
 ) { isGranted -&gt; ... }
@@ -4757,7 +4756,7 @@ mGestureThreshold = (GESTURE_THRESHOLD_DP * scale + 0.5f).toInt()</pre></summary
     launcher.( ④ )(<span class="s">"android.permission.ACCESS_FINE_LOCATION"</span>)</pre></summary>
 <div class="a">① registerForActivityResult ② RequestPermission ③ checkSelfPermission ④ launch</div></details>
 
-<details class="q"><summary>실행 결과 버튼에 보이는 글자를 모두 쓰시오.
+<details class="q"><summary>실행했을 때 버튼에 보이는 글자는?
 <pre>AlertDialog.Builder(<span class="kw">this</span>).run {
     setTitle(<span class="s">"test dialog"</span>)
     setPositiveButton(<span class="s">"OK"</span>, <span class="kw">null</span>)
@@ -4796,7 +4795,7 @@ println(person)
 println(<span class="s">"returnObj: $returnObj"</span>)</pre></summary>
 <div class="a">Person(name=Dooly, skills=C#)<br>returnObj: success (run 블록의 마지막 표현식이 반환값, this 생략 가능)</div></details>
 
-<details class="q"><summary>다음 진동은 어떻게 울리나?
+<details class="q"><summary>다음 진동이 울리는 방식은?
 <pre>vibrator.vibrate(VibrationEffect.createWaveform(
     longArrayOf(500, 1000, 500, 2000), intArrayOf(0, 50, 0, 200), -1))</pre></summary>
 <div class="a">0.5초 쉼 → 1초간 세기 50으로 진동 → 0.5초 쉼 → 2초간 세기 200으로 진동, repeat가 -1이라 한 번만 (반복 안 함). 세기는 0~255</div></details>
@@ -4805,17 +4804,17 @@ println(<span class="s">"returnObj: $returnObj"</span>)</pre></summary>
 <ol class="opt"><li>IMPORTANCE_HIGH</li><li>IMPORTANCE_DEFAULT</li><li>IMPORTANCE_LOW</li><li>IMPORTANCE_MIN</li></ol></summary>
 <div class="a">④ IMPORTANCE_MIN (HIGH = 알림음 + 헤드업, DEFAULT = 알림음, LOW = 알림음 없음)</div></details>
 
-<details class="q"><summary>API 26 이상에서 NotificationCompat.Builder 생성자에 채널 id를 넘기는 이유는? 그리고 API 33부터 알림을 띄우려면 무엇이 더 필요한가?</summary>
+<details class="q"><summary>API 26 이상에서 NotificationCompat.Builder 생성자에 채널 id를 넘기는 이유와, API 33부터 알림을 띄우려면 추가로 필요한 것은?</summary>
 <div class="a">앱의 알림을 채널별로 구분해서 사용자가 받고 싶은 채널의 알림만 선택하게 하려고 (25 이전엔 앱 알림 전체를 켜고 끄는 것만 가능). 33부터는 POST_NOTIFICATIONS 퍼미션을 선언하고 사용자에게 허용을 요청해야 함</div></details>
 
 <details class="q"><summary>원격 입력(RemoteInput) 액션에 쓰는 PendingIntent 플래그로 알맞은 것과 그 이유는?
 <ol class="opt"><li>FLAG_IMMUTABLE – 수정되면 안 되니까</li><li>FLAG_MUTABLE – 사용자가 입력한 글이 인텐트에 담겨야 하니까</li><li>FLAG_ONGOING – 알림이 안 사라지게</li><li>FLAG_AUTO_CANCEL – 답장 후 자동 취소</li></ol></summary>
 <div class="a">② FLAG_MUTABLE (생성된 PendingIntent가 수정될 수 있음). 알림 터치·일반 액션 예제는 FLAG_IMMUTABLE</div></details>
 
-<details class="q"><summary>빈칸: 알림을 코드에서 취소하려면 manager.( ① )(11)을 호출한다. 터치해도 사라지지 않게 하려면 builder.( ② )(false), 스와이프해도 사라지지 않게 하려면 builder.( ③ )(true)를 쓴다.</summary>
+<details class="q"><summary>알림을 코드에서 취소하려면 manager.( ① )(11) 호출. 터치해도 사라지지 않게 하려면 builder.( ② )(false), 스와이프해도 사라지지 않게 하려면 builder.( ③ )(true). 빈칸에 들어갈 말은?</summary>
 <div class="a">① cancel ② setAutoCancel ③ setOngoing (11은 notify(11, …)에 준 식별 번호)</div></details>
 
-<details class="q"><summary>진동 객체를 얻는 코드의 빈칸은? (API 31 이상과 미만을 나눠서 처리)
+<details class="q"><summary>진동 객체를 얻는 코드(API 31 이상과 미만을 나눠서 처리)에서 빈칸에 들어갈 말은?
 <pre><span class="kw">val</span> vibrator = <span class="kw">if</span> (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.( ① )) {
     <span class="kw">val</span> vibratorManager = <span class="kw">this</span>.getSystemService(Context.( ② )) <span class="kw">as</span> VibratorManager
     vibratorManager.defaultVibrator
@@ -4824,7 +4823,7 @@ println(<span class="s">"returnObj: $returnObj"</span>)</pre></summary>
 }</pre></summary>
 <div class="a">① S ② VIBRATOR_MANAGER_SERVICE ③ VIBRATOR_SERVICE (진동 세기를 쓰는 VibrationEffect 분기는 O = 26 기준이라 헷갈리지 말 것)</div></details>
 <h3>11장 · 제트팩 라이브러리</h3>
-<details class="q"><summary>빈칸: 플랫폼 API는 ( ① )에서 제공하는 기본 라이브러리로 패키지명이 대부분 android나 java로 시작한다. 제트팩은 구글이 제공하는 라이브러리 모음으로 패키지명이 ( ② )로 시작한다.</summary>
+<details class="q"><summary>플랫폼 API = ( ① )에서 제공하는 기본 라이브러리, 패키지명은 대부분 android나 java로 시작. 제트팩 = 구글이 제공하는 라이브러리 모음, 패키지명은 ( ② )로 시작. 빈칸에 들어갈 말은?</summary>
 <div class="a">① ART (Android Runtime) ② androidx</div></details>
 
 <details class="q"><summary>다음 중 제트팩의 세 가지 목적에 해당하지 <b>않는</b> 것은?
@@ -4832,23 +4831,23 @@ println(<span class="s">"returnObj: $returnObj"</span>)</pre></summary>
 <div class="a">④ – 나머지 ①②③이 슬라이드의 세 가지 목적</div></details>
 
 <details class="q"><summary>액션바와 툴바에 대한 설명으로 <b>틀린</b> 것은?
-<ol class="opt"><li>액션바는 안드로이드 초창기부터 제공했고, 액티비티 창에서 기본 제공된다.</li><li>툴바는 안드로이드 21 버전부터 제공하며, 뷰를 직접 구성한다.</li><li>액션바를 쓸지 툴바를 쓸지는 액티비티에 적용되는 테마 설정으로 결정된다.</li><li>액션바를 쓰려면 Theme.Material3.DayNight.NoActionBar를 상속받아 테마를 선언한다.</li></ol></summary>
+<ol class="opt"><li>액션바는 안드로이드 초창기부터 제공, 액티비티 창에서 기본 제공</li><li>툴바는 안드로이드 21 버전부터 제공, 뷰를 직접 구성</li><li>액션바를 쓸지 툴바를 쓸지는 액티비티에 적용되는 테마 설정으로 결정</li><li>액션바를 쓰려면 Theme.Material3.DayNight.NoActionBar를 상속받아 테마 선언</li></ol></summary>
 <div class="a">④ – 액션바를 쓰려면 Theme.AppCompat.Light.DarkActionBar를 상속. NoActionBar는 액션바가 없는 테마라 툴바를 직접 배치할 때 씀</div></details>
 
-<details class="q"><summary>빈칸: 툴바를 사용하려면 레이아웃 XML에 ( ① ) 클래스를 선언하고, 코드에서 ( ② )(binding.toolbar)를 호출해 액션바의 내용이 툴바에 적용되게 한다. 또 액티비티 테마는 액션바가 없는 테마(예: Theme.Material3.DayNight.( ③ ))여야 한다.</summary>
+<details class="q"><summary>툴바를 사용하려면 레이아웃 XML에 ( ① ) 클래스를 선언하고, 코드에서 ( ② )(binding.toolbar)를 호출해 액션바의 내용이 툴바에 적용되게 함. 액티비티 테마는 액션바가 없는 테마여야 함. 예) Theme.Material3.DayNight.( ③ ). 빈칸에 들어갈 말은?</summary>
 <div class="a">① androidx.appcompat.widget.Toolbar ② setSupportActionBar ③ NoActionBar (액션바/툴바 사용 여부는 테마 설정으로 결정)</div></details>
 
-<details class="q"><summary>툴바 XML의 <code>android:background="?attr/colorPrimary"</code>에서 <code>?attr/</code>의 의미는? 그리고 themes.xml에서 colorPrimary와 colorAccent는 각각 무엇을 결정하는가?</summary>
+<details class="q"><summary>툴바 XML의 <code>android:background="?attr/colorPrimary"</code>에서 <code>?attr/</code>의 의미와, themes.xml에서 colorPrimary와 colorAccent가 각각 결정하는 것은?</summary>
 <div class="a">?attr/ = 테마 속성 참조. 현재 테마에 설정된 값을 동적으로 불러옴(라이트/다크 등 테마에 따라 값이 달라짐). colorPrimary = 툴바와 버튼의 배경색, colorAccent = 스위치 on 같은 활성 모드 상태 색</div></details>
 
-<details class="q"><summary>TwoActivity의 툴바에 업 버튼을 표시하려 한다. 빈칸을 채우시오.
+<details class="q"><summary>TwoActivity의 툴바에 업 버튼을 표시하는 코드에서 빈칸에 들어갈 말은?
 <pre>&lt;activity android:name=<span class="s">".TwoActivity"</span>
     android:( ① )=<span class="s">".MainActivity"</span> /&gt;
 
 supportActionBar?.( ② )(<span class="kw">true</span>)</pre></summary>
 <div class="a">① parentActivityName ② setDisplayHomeAsUpEnabled. 업 버튼을 누르면 onSupportNavigateUp()이 자동 호출됨</div></details>
 
-<details class="q"><summary>onCreateOptionsMenu()와 onPrepareOptionsMenu()의 호출 시점 차이를 쓰시오.</summary>
+<details class="q"><summary>onCreateOptionsMenu()와 onPrepareOptionsMenu()의 호출 시점 차이는?</summary>
 <div class="a">onCreateOptionsMenu()는 액티비티가 실행되면서 처음에 한 번만 호출. onPrepareOptionsMenu()는 한 번 호출된 후 오버플로 메뉴가 나타날 때마다 반복 호출</div></details>
 
 <details class="q"><summary>사용자가 menu2를 선택했을 때 Logcat 출력은?
@@ -4864,14 +4863,14 @@ supportActionBar?.( ② )(<span class="kw">true</span>)</pre></summary>
 }</pre></summary>
 <div class="a">menu2 click – add()의 두 번째 인자(itemId)가 1이므로 when의 1 분기</div></details>
 
-<details class="q"><summary>메뉴 XML에서 <code>app:showAsAction</code> 속성을 <b>지정하지 않은</b> item은 어디에 출력되는가?
+<details class="q"><summary>메뉴 XML에서 <code>app:showAsAction</code> 속성을 <b>지정하지 않은</b> item이 출력되는 위치는?
 <ol class="opt"><li>항상 툴바의 액션 아이템</li><li>공간이 있으면 액션 아이템, 없으면 오버플로 메뉴</li><li>항상 오버플로 메뉴</li><li>출력되지 않음</li></ol></summary>
 <div class="a">③ – 기본값이 never(항상 오버플로 메뉴). ①은 always, ②는 ifRoom</div></details>
 
-<details class="q"><summary>빈칸: 메뉴 XML 파일은 res 아래 ( ① ) 디렉터리에 만들고, 액티비티에서 <code>( ② ).inflate(R.menu.menu_main, menu)</code>로 적용한다. XML 메뉴의 클릭 처리에서 when 분기의 조건으로는 ( ③ ) 같은 리소스 id를 쓴다.</summary>
+<details class="q"><summary>메뉴 XML 파일은 res 아래 ( ① ) 디렉터리에 만들고, 액티비티에서 <code>( ② ).inflate(R.menu.menu_main, menu)</code>로 적용. XML 메뉴의 클릭 처리에서 when 분기의 조건으로는 ( ③ ) 같은 리소스 id 사용. 빈칸에 들어갈 말은?</summary>
 <div class="a">① menu ② menuInflater ③ R.id.menu1</div></details>
 
-<details class="q"><summary>툴바에 SearchView를 액션 뷰로 등록하려 한다. 빈칸을 채우시오.
+<details class="q"><summary>툴바에 SearchView를 액션 뷰로 등록하는 코드에서 빈칸에 들어갈 말은?
 <pre>&lt;item android:id=<span class="s">"@+id/menu_search"</span>
     app:showAsAction=<span class="s">"always"</span>
     app:( ① )=<span class="s">"androidx.appcompat.widget.SearchView"</span> /&gt;
@@ -4880,7 +4879,7 @@ supportActionBar?.( ② )(<span class="kw">true</span>)</pre></summary>
 <span class="kw">val</span> searchView = menuItem?.( ③ ) <span class="kw">as</span> SearchView</pre></summary>
 <div class="a">① actionViewClass ② findItem ③ actionView. 이때 import는 androidx.appcompat.widget.SearchView (android.widget.SearchView면 에러)</div></details>
 
-<details class="q"><summary>빈칸: 프래그먼트는 ( ① )를 상속받아 작성하며, 최소한 ( ② ) 함수를 재정의해야 한다. 이 함수가 반환한 View 객체가 화면에 출력된다.
+<details class="q"><summary>프래그먼트는 ( ① )를 상속받아 작성, 최소한 ( ② ) 함수를 재정의해야 함. 이 함수가 반환한 View 객체가 화면에 출력. 빈칸에 들어갈 말은?
 <pre><span class="kw">override fun</span> ( ② )(inflater: LayoutInflater, container: ViewGroup?,
                   savedInstanceState: Bundle?): View? {
     binding = FragmentOneBinding.inflate(inflater, container, <span class="kw">false</span>)
@@ -4888,14 +4887,14 @@ supportActionBar?.( ② )(<span class="kw">true</span>)</pre></summary>
 }</pre></summary>
 <div class="a">① Fragment (androidx.fragment.app.Fragment) ② onCreateView ③ binding.root</div></details>
 
-<details class="q"><summary>액티비티 코드에서 프래그먼트를 동적으로 추가하는 코드의 빈칸은? 이때 activity_main.xml의 FragmentContainerView에는 어떤 속성을 지정하지 않는가?
+<details class="q"><summary>액티비티 코드에서 프래그먼트를 동적으로 추가하는 코드의 빈칸과, 이때 activity_main.xml의 FragmentContainerView에 지정하지 않는 속성은?
 <pre><span class="kw">val</span> fragmentManager: FragmentManager = ( ① )
 <span class="kw">val</span> transaction = fragmentManager.( ② )()
 transaction.add(R.id.fragment_content, OneFragment())
 transaction.( ③ )()</pre></summary>
 <div class="a">① supportFragmentManager ② beginTransaction ③ commit. name 속성을 지정하지 않음 (name을 지정하는 것은 XML로 출력하는 방법 1)</div></details>
 
-<details class="q"><summary>프래그먼트 A를 B로 replace할 때 <code>transaction.addToBackStack(null)</code>을 호출했다. A가 화면에서 사라질 때 호출되는 함수와, 뒤로 가기로 A가 다시 보일 때 호출되는 함수를 순서대로 쓰시오. 백 스택을 쓰지 않았다면 A는?</summary>
+<details class="q"><summary>프래그먼트 A를 B로 replace할 때 <code>transaction.addToBackStack(null)</code> 호출. A가 화면에서 사라질 때와 뒤로 가기로 A가 다시 보일 때 호출되는 함수(순서대로)는? 백 스택을 쓰지 않았다면 A는?</summary>
 <div class="a">사라질 때: onPause → onStop → onDestroyView (여기까지만, 객체는 저장). 다시 보일 때: onCreateView → onViewCreated → onStart → onResume. 백 스택 미사용 시 onDestroy까지 호출되어 제거됨</div></details>
 
 <details class="q"><summary>프래그먼트 생명주기 단계 중 “포커스를 가지고 사용자의 이벤트를 처리할 수 있는” 단계와 “화면을 구성할 뷰를 준비하는” 단계는?
@@ -4905,7 +4904,7 @@ transaction.( ③ )()</pre></summary>
 <ol class="opt"><li>ViewHolder</li><li>Adapter</li><li>LayoutManager</li><li>ItemDecoration</li></ol></summary>
 <div class="a">④ ItemDecoration – 항목을 꾸미는 옵션. 나머지 셋(뷰 객체 보관, 데이터 대입, 배치)은 필수.</div></details>
 
-<details class="q"><summary>빈칸을 채우세요.
+<details class="q"><summary>빈칸에 들어갈 말은?
 <pre><span class="kw">class</span> MyViewHolder(<span class="kw">val</span> binding: ItemMainBinding): RecyclerView.<b>(①)</b>(binding.root)
 <span class="kw">class</span> MyAdapter(<span class="kw">val</span> datas: MutableList&lt;String&gt;):
     RecyclerView.<b>(②)</b>&lt;RecyclerView.ViewHolder&gt;() {
@@ -4922,10 +4921,10 @@ transaction.( ③ )()</pre></summary>
 <details class="q"><summary>item_main.xml의 LinearLayout id가 <code>item_root</code>, TextView id가 <code>item_data</code>일 때, 뷰 바인딩 클래스 이름과 코틀린 코드에서 쓰는 두 뷰의 프로퍼티 이름은?</summary>
 <div class="a">ItemMainBinding, itemRoot, itemData (스네이크 표기 → 카멜 표기로 자동 변환)</div></details>
 
-<details class="q"><summary>버튼을 누르면 <code>datas.add("new item")</code>만 하고 다른 코드는 없다. 화면의 목록은 어떻게 되나? 바르게 고치려면?</summary>
+<details class="q"><summary>버튼을 누르면 <code>datas.add("new item")</code>만 하고 다른 코드는 없을 때, 화면 목록의 변화와 바르게 고치는 방법은?</summary>
 <div class="a">리스트(데이터)에는 추가되지만 리사이클러 뷰는 바뀐 걸 몰라서 화면(목록)이 갱신되지 않음. 추가 후 <code>(binding.recyclerView.adapter as MyAdapter).notifyDataSetChanged()</code>를 호출해야 함.</div></details>
 
-<details class="q"><summary>항목을 <b>가로</b> 방향으로 한 줄로 배치하려고 한다. 빈칸을 채우세요.
+<details class="q"><summary>항목을 <b>가로</b> 방향으로 한 줄로 배치하는 코드에서 빈칸에 들어갈 말은?
 <pre><span class="kw">val</span> layoutManager = <b>(①)</b>(<span class="kw">this</span>)
 layoutManager.<b>(②)</b> = LinearLayoutManager.<b>(③)</b>
 binding.recyclerView.layoutManager = layoutManager</pre></summary>
@@ -4936,7 +4935,7 @@ binding.recyclerView.layoutManager = layoutManager</pre></summary>
 binding.recyclerView.layoutManager = layoutManager</pre></summary>
 <div class="a">Item 7, Item 4, Item 1. HORIZONTAL이므로 3은 <b>행</b>의 개수(위→아래로 1,2,3 채우고 다음 열), 네 번째 인자 true라서 <b>오른쪽부터</b> 배치. false였다면 1, 4, 7.</div></details>
 
-<details class="q"><summary>높이가 서로 다른 항목을 2열 지그재그 형태로 배치하는 코드의 빈칸은?
+<details class="q"><summary>높이가 서로 다른 항목을 2열 지그재그 형태로 배치하는 코드에서 빈칸에 들어갈 말은?
 <pre><span class="kw">val</span> layoutManager = <b>(①)</b>(2, <b>(①)</b>.VERTICAL)</pre></summary>
 <div class="a">StaggeredGridLayoutManager</div></details>
 
@@ -4944,13 +4943,13 @@ binding.recyclerView.layoutManager = layoutManager</pre></summary>
 <ol class="opt"><li>onDraw()</li><li>onDrawOver()</li><li>getItemOffsets()</li><li>onBindViewHolder()</li></ol></summary>
 <div class="a">② onDrawOver(). onDraw()는 배치 <b>전</b>(항목 뒤 배경), getItemOffsets()는 개별 항목 꾸미기.</div></details>
 
-<details class="q"><summary>아래 getItemOffsets()가 적용된 목록(Item 1~9)에서 아래쪽 여백이 60인 항목은 어느 것인가?
+<details class="q"><summary>아래 getItemOffsets()가 적용된 목록(Item 1~9)에서 아래쪽 여백이 60인 항목은?
 <pre><span class="kw">val</span> index = parent.getChildAdapterPosition(view) + 1
 <span class="kw">if</span> (index % 3 == 0) outRect.set(10, 10, 10, 60)
 <span class="kw">else</span> outRect.set(10, 10, 10, 0)</pre></summary>
 <div class="a">Item 3, Item 6, Item 9. getChildAdapterPosition은 0부터라서 +1 하면 1~9, 그중 3의 배수. set의 순서는 left, top, right, bottom.</div></details>
 
-<details class="q"><summary>MyPagerAdapter의 onBindViewHolder에 아래 코드가 있다. datas가 "item 1"~"item 10"일 때 <b>item 5</b> 페이지의 배경색은?
+<details class="q"><summary>MyPagerAdapter의 onBindViewHolder에 아래 코드가 있을 때, datas가 "item 1"~"item 10"이면 <b>item 5</b> 페이지의 배경색은?
 <pre><span class="kw">when</span> (position % 3) {
     0 -&gt; binding.itemPagerTextView.setBackgroundColor(Color.RED)
     1 -&gt; binding.itemPagerTextView.setBackgroundColor(Color.BLUE)
@@ -4958,7 +4957,7 @@ binding.recyclerView.layoutManager = layoutManager</pre></summary>
 }</pre></summary>
 <div class="a">BLUE (파랑). item 5의 position은 4 → 4 % 3 = 1.</div></details>
 
-<details class="q"><summary>뷰 페이저2를 프래그먼트로 구현할 때 빈칸을 채우세요.
+<details class="q"><summary>뷰 페이저2를 프래그먼트로 구현하는 코드에서 빈칸에 들어갈 말은?
 <pre><span class="kw">class</span> MyFragmentPagerAdapter(activity: FragmentActivity): <b>(①)</b>(activity) {
     <span class="kw">val</span> fragments: List&lt;Fragment&gt;
     <span class="kw">init</span> { fragments = listOf(OneFragment(), TwoFragment(), ThreeFragment()) }
@@ -4967,17 +4966,17 @@ binding.recyclerView.layoutManager = layoutManager</pre></summary>
 }</pre></summary>
 <div class="a">① FragmentStateAdapter ② createFragment</div></details>
 
-<details class="q"><summary>자동 생성된 프래그먼트의 <code>newInstance()</code> 안에서 <code>arguments = Bundle().apply { putString(ARG_PARAM1, param1) ... }</code>로 값을 넣는다. 이 대입문이 실제로 호출하는 Fragment의 함수와, newInstance()를 <code>OneFragment.newInstance("one", "frag")</code>처럼 클래스 이름으로 부를 수 있게 해 주는 블록은?</summary>
+<details class="q"><summary>자동 생성된 프래그먼트의 <code>newInstance()</code> 안에서 <code>arguments = Bundle().apply { putString(ARG_PARAM1, param1) ... }</code>로 값을 넣을 때, 이 대입문이 실제로 호출하는 Fragment의 함수와, newInstance()를 <code>OneFragment.newInstance("one", "frag")</code>처럼 클래스 이름으로 부를 수 있게 해 주는 블록은?</summary>
 <div class="a">setArguments() (arguments는 코틀린의 합성 프로퍼티 → 대입은 setArguments, 읽기는 getArguments), <b>companion object</b>(동반 객체). 값은 onCreate()에서 <code>arguments?.let { param1 = it.getString(ARG_PARAM1) }</code>로 꺼냄.</div></details>
 
 <details class="q"><summary>뷰 페이저2에 대한 설명으로 <b>틀린</b> 것은?
-<ol class="opt"><li>2019년에 기존 viewpager와 별개로 제공되었다.</li><li>한 화면에 항목 하나가 나온다는 개념이다.</li><li>어댑터로 RecyclerView.Adapter 또는 FragmentStateAdapter를 쓸 수 있다.</li><li>세로 방향으로는 넘길 수 없다.</li></ol></summary>
+<ol class="opt"><li>2019년에 기존 viewpager와 별개로 제공</li><li>한 화면에 항목 하나가 나온다는 개념</li><li>어댑터로 RecyclerView.Adapter 또는 FragmentStateAdapter 사용 가능</li><li>세로 방향으로는 넘길 수 없음</li></ol></summary>
 <div class="a">④ <code>binding.viewpager.orientation = ViewPager2.ORIENTATION_VERTICAL</code>로 세로 스와이프 가능.</div></details>
 
-<details class="q"><summary>DrawerLayout의 하위 태그 규칙과, 각 하위 태그가 화면에서 하는 역할을 쓰세요.</summary>
+<details class="q"><summary>DrawerLayout의 하위 태그 규칙과, 각 하위 태그가 화면에서 하는 역할은?</summary>
 <div class="a">하위 태그는 어떤 태그든 되지만 <b>반드시 2개</b>. 첫 번째 = 액티비티 화면에 출력되는 본문, 두 번째 = 안 보이다가 끌려 나오는 드로어. 드로어 태그의 <code>android:layout_gravity</code>(left/right/start)로 나오는 방향 지정, start는 언어 방향에 따라 자동 결정.</div></details>
 
-<details class="q"><summary>빈칸을 채우세요.
+<details class="q"><summary>빈칸에 들어갈 말은?
 <pre>toggle = <b>(①)</b>(<span class="kw">this</span>, binding.drawer, R.string.drawer_opened, R.string.drawer_closed)
 supportActionBar?.<b>(②)</b>(<span class="kw">true</span>)    <span class="c">// ← 버튼 표시</span>
 toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버튼으로</span></pre></summary>
@@ -4986,34 +4985,34 @@ toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버
 <details class="q"><summary>토글 버튼(≡)을 눌렀을 때 드로어가 열리고 닫히게 하려고 onOptionsItemSelected()를 재정의하는 이유는?</summary>
 <div class="a">토글 버튼도 툴바(액션바) 영역의 아이콘이라 내부적으로 <b>메뉴로 취급</b>되어 클릭 이벤트가 onOptionsItemSelected()로 옴. 여기서 <code>toggle.onOptionsItemSelected(item)</code>이 true면 토글 이벤트이므로 <code>return true</code>.</div></details>
 
-<details class="q"><summary>Do it 실습의 SearchView에서, 사용자가 키보드의 <b>검색 버튼을 누른 순간</b> 호출되는 콜백 함수는? 그리고 툴바 아이콘을 흰색으로 만들기 위해 ToolbarIconColor 스타일에 넣은 item 이름은?</summary>
+<details class="q"><summary>Do it 실습의 SearchView에서, 사용자가 키보드의 <b>검색 버튼을 누른 순간</b> 호출되는 콜백 함수와, 툴바 아이콘을 흰색으로 만들기 위해 ToolbarIconColor 스타일에 넣은 item 이름은?</summary>
 <div class="a">onQueryTextSubmit() (글자가 바뀔 때마다는 onQueryTextChange()). item 이름은 colorControlNormal (값 #FFFFFF, parent는 ThemeOverlay.AppCompat.ActionBar).</div></details>
 <h3>12장 · 머티리얼 라이브러리</h3>
-<details class="q"><summary>빈칸 채우기: 중첩 스크롤 뷰의 스크롤 정보를 앱바 레이아웃에 전달하려면?
+<details class="q"><summary>중첩 스크롤 뷰의 스크롤 정보를 앱바 레이아웃에 전달하는 코드에서 빈칸에 들어갈 말은?
 <pre>&lt;androidx.core.widget.NestedScrollView ...
     app:____①____=<span class="s">"@string/appbar_scrolling_view_behavior"</span>&gt;</pre></summary>
-<div class="a">① layout_behavior – 자신의 스크롤 정보를 수신할 Behavior 클래스(AppBarLayout$ScrollingViewBehavior)를 지정해요.</div></details>
+<div class="a">① layout_behavior – 자신의 스크롤 정보를 수신할 Behavior 클래스(AppBarLayout$ScrollingViewBehavior)를 지정.</div></details>
 
-<details class="q"><summary>빈칸 채우기: 앱바가 위로 스크롤될 때 모두 사라지지 않고 툴바 한 줄만 남게 하려면 CollapsingToolbarLayout에 <code>app:layout_scrollFlags="scroll|______"</code></summary>
+<details class="q"><summary>앱바가 위로 스크롤될 때 모두 사라지지 않고 툴바 한 줄만 남게 하려면 CollapsingToolbarLayout에 <code>app:layout_scrollFlags="scroll|______"</code>. 빈칸에 들어갈 말은?</summary>
 <div class="a">exitUntilCollapsed</div></details>
 
-<details class="q"><summary>사지선다: layout_scrollFlags 값에 대한 설명으로 <b>틀린</b> 것은?
-<ol class="opt"><li>scroll|enterAlways – 스크롤 시 완전히 사라졌다가, 거꾸로 스크롤하면 처음부터 앱바가 다시 나타난다</li><li>scroll|enterAlwaysCollapsed – 거꾸로 스크롤하면 메인 콘텐츠가 끝까지 스크롤된 다음에 앱바가 나타난다</li><li>scroll|exitUntilCollapsed – 툴바를 출력할 정도의 한 줄만 남을 때까지 스크롤된다</li><li>pin – 앱바가 고정되어 스크롤되지 않는다</li></ol></summary>
-<div class="a">4번. pin은 layout_scrollFlags 값이 아니라 컬랩싱 툴바 레이아웃 하위 뷰의 <b>layout_collapseMode</b> 값이에요.</div></details>
+<details class="q"><summary>layout_scrollFlags 값에 대한 설명으로 <b>틀린</b> 것은?
+<ol class="opt"><li>scroll|enterAlways – 스크롤 시 완전히 사라졌다가, 거꾸로 스크롤하면 처음부터 앱바가 다시 나타남</li><li>scroll|enterAlwaysCollapsed – 거꾸로 스크롤하면 메인 콘텐츠가 끝까지 스크롤된 다음에 앱바가 나타남</li><li>scroll|exitUntilCollapsed – 툴바를 출력할 정도의 한 줄만 남을 때까지 스크롤됨</li><li>pin – 앱바가 고정되어 스크롤되지 않음</li></ol></summary>
+<div class="a">④ – pin은 layout_scrollFlags 값이 아니라 컬랩싱 툴바 레이아웃 하위 뷰의 <b>layout_collapseMode</b> 값.</div></details>
 
-<details class="q"><summary>빈칸 채우기: CollapsingToolbarLayout 안에서 이미지는 함께 스크롤되고 툴바는 고정되게 하려면?
+<details class="q"><summary>CollapsingToolbarLayout 안에서 이미지는 함께 스크롤되고 툴바는 고정되게 하는 코드에서 빈칸에 들어갈 말은?
 <pre>&lt;ImageView ... app:layout_collapseMode=<span class="s">"__①__"</span> /&gt;
 &lt;androidx.appcompat.widget.Toolbar ... app:layout_collapseMode=<span class="s">"__②__"</span> /&gt;</pre></summary>
 <div class="a">① parallax (함께 스크롤) ② pin (고정)</div></details>
 
-<details class="q"><summary>개념 서술: CollapsingToolbarLayout의 <code>contentScrim</code> 속성은 무엇을 지정하나요?</summary>
-<div class="a">내용(이미지 등)이 정상 출력되지 못하는 상황, 즉 앱바가 접혔을 때 앱바에 출력할 색상. 예: <code>app:contentScrim="?attr/colorPrimary"</code></div></details>
+<details class="q"><summary>CollapsingToolbarLayout의 <code>contentScrim</code> 속성이 지정하는 것은?</summary>
+<div class="a">내용(이미지 등)이 정상 출력되지 못하는 상황, 즉 앱바가 접혔을 때 앱바에 출력할 색상. 예) <code>app:contentScrim="?attr/colorPrimary"</code></div></details>
 
-<details class="q"><summary>사지선다: 다음 중 머티리얼 라이브러리가 아니라 <b>제트팩(androidx)</b>에서 제공하는 것은?
+<details class="q"><summary>다음 중 머티리얼 라이브러리가 아니라 <b>제트팩(androidx)</b>에서 제공하는 것은?
 <ol class="opt"><li>AppBarLayout</li><li>CoordinatorLayout</li><li>TabLayout</li><li>NavigationView</li></ol></summary>
-<div class="a">2번. 코디네이터 레이아웃은 androidx 라이브러리 제공이지만 앱바 레이아웃과 많이 쓰여서 12장에서 함께 설명했어요.</div></details>
+<div class="a">② – 코디네이터 레이아웃은 androidx 라이브러리 제공이지만 앱바 레이아웃과 많이 쓰여서 12장에서 함께 설명함.</div></details>
 
-<details class="q"><summary>빈칸 채우기: 코드에서 탭 버튼을 만드는 코드
+<details class="q"><summary>코드에서 탭 버튼을 만들 때 빈칸에 들어갈 말은?
 <pre>binding.tabs.run {
     <span class="kw">val</span> tab1: TabLayout.Tab = ____①____()
     tab1.text = <span class="s">"Tab1"</span>
@@ -5021,7 +5020,7 @@ toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버
 }</pre></summary>
 <div class="a">① newTab ② addTab. (XML에서는 TabLayout 하위에 TabItem 태그로 정의)</div></details>
 
-<details class="q"><summary>빈칸 채우기: 탭 버튼 이벤트 처리
+<details class="q"><summary>탭 버튼 이벤트 처리 코드에서 빈칸에 들어갈 말은?
 <pre>binding.tabs.____①____(<span class="kw">object</span>: TabLayout.OnTabSelectedListener {
     <span class="kw">override fun</span> ____②____(tab: TabLayout.Tab?) { ... }   <span class="c">// 탭 선택</span>
     <span class="kw">override fun</span> onTabReselected(tab: TabLayout.Tab?) { }
@@ -5029,31 +5028,31 @@ toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버
 })</pre></summary>
 <div class="a">① addOnTabSelectedListener ② onTabSelected ③ onTabUnselected</div></details>
 
-<details class="q"><summary>개념 서술: TabLayout의 <code>tabGravity</code>와 <code>tabMode</code> 속성의 값과 기본값을 쓰세요.</summary>
+<details class="q"><summary>TabLayout의 <code>tabGravity</code>와 <code>tabMode</code> 속성의 값과 기본값은?</summary>
 <div class="a">tabGravity: fill(기본값, 가로로 등분 배치) / center(가운데 정렬)<br>tabMode: fixed(기본값, 스크롤 미지원) / scrollable(왼쪽부터 나열, 다 못 보이면 가로 스크롤)</div></details>
 
-<details class="q"><summary>실행 결과 쓰기: 뷰 페이저의 페이지가 3개일 때 탭 버튼에 표시되는 문자열은?
+<details class="q"><summary>뷰 페이저의 페이지가 3개일 때 탭 버튼에 표시되는 문자열은?
 <pre>TabLayoutMediator(binding.tabs, binding.viewpager) { tab, position -&gt;
     tab.text = <span class="s">"Tab${(position + 1)}"</span>
 }.attach()</pre></summary>
-<div class="a">Tab1, Tab2, Tab3 (position은 0부터 시작). attach()를 호출해야 실제로 연동돼요.</div></details>
+<div class="a">Tab1, Tab2, Tab3 (position은 0부터 시작). attach()를 호출해야 실제로 연동됨.</div></details>
 
-<details class="q"><summary>빈칸 채우기: 내비게이션 뷰 등록
+<details class="q"><summary>내비게이션 뷰 등록 코드에서 빈칸에 들어갈 말은?
 <pre>&lt;com.google.android.material.navigation.NavigationView
     android:id=<span class="s">"@+id/main_drawer_view"</span>
     android:layout_gravity=<span class="s">"start"</span>
     app:____①____=<span class="s">"@layout/navigation_header"</span>
     app:____②____=<span class="s">"@menu/menu_navigation"</span> /&gt;</pre></summary>
-<div class="a">① headerLayout ② menu – menu 속성에 메뉴 XML을 지정만 해도 항목이 자동으로 출력돼요.</div></details>
+<div class="a">① headerLayout ② menu – menu 속성에 메뉴 XML을 지정만 해도 항목이 자동으로 출력됨.</div></details>
 
-<details class="q"><summary>실행 결과 쓰기: 드로어에서 “아이템2”를 누르면 Logcat 출력은?
+<details class="q"><summary>드로어에서 “아이템2”를 누르면 Logcat 출력은?
 <pre>binding.mainDrawerView.setNavigationItemSelectedListener {
     Log.d(<span class="s">"kkang"</span>,<span class="s">"navigation item click... ${it.title}"</span>)
     <span class="kw">true</span>
 }</pre></summary>
 <div class="a">navigation item click... 아이템2 (it은 선택된 MenuItem)</div></details>
 
-<details class="q"><summary>실행 결과 쓰기: 화면에 “+ EXTENDED FAB”가 보이는 상태에서 버튼을 한 번 누르면? 한 번 더 누르면?
+<details class="q"><summary>화면에 “+ EXTENDED FAB”가 보이는 상태에서 버튼을 한 번 누르면? 한 번 더 누르면?
 <pre>binding.extendedFab.setOnClickListener {
     <span class="kw">when</span> (binding.extendedFab.isExtended) {
         <span class="kw">true</span> -&gt; binding.extendedFab.shrink()
@@ -5062,19 +5061,19 @@ toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버
 }</pre></summary>
 <div class="a">한 번: isExtended가 true → shrink() → 아이콘(+)만 표시<br>두 번: isExtended가 false → extend() → 다시 아이콘 + 문자열</div></details>
 
-<details class="q"><summary>개념 서술: 탭 레이아웃 예제에서 처음 실행하면 Tab1이 선택돼 있는데도 OneFragment 내용이 안 보이는 이유와 해결 방법은?</summary>
-<div class="a">addTab()으로 탭을 추가할 때 첫 탭이 이미 선택되는데, addOnTabSelectedListener는 그 뒤에 등록되므로 Tab1에 대한 onTabSelected()가 호출되지 않아 FrameLayout이 비어 있어요. 해결: onCreate()에서 <code>supportFragmentManager.beginTransaction().add(R.id.tabContent, OneFragment()).commit()</code>처럼 초기 프래그먼트를 직접 넣어 줘요.</div></details>
+<details class="q"><summary>탭 레이아웃 예제에서 처음 실행하면 Tab1이 선택돼 있는데도 OneFragment 내용이 안 보이는 이유와 해결 방법은?</summary>
+<div class="a">addTab()으로 탭을 추가할 때 첫 탭이 이미 선택되는데, addOnTabSelectedListener는 그 뒤에 등록되므로 Tab1에 대한 onTabSelected()가 호출되지 않아 FrameLayout이 비어 있음. 해결: onCreate()에서 <code>supportFragmentManager.beginTransaction().add(R.id.tabContent, OneFragment()).commit()</code>처럼 초기 프래그먼트를 직접 넣기.</div></details>
 
-<details class="q"><summary>빈칸 채우기: CollapsingToolbarLayout에서 앱바가 <b>접히지 않았을 때</b> 제목의 위치를 정하는 두 속성은?
+<details class="q"><summary>CollapsingToolbarLayout에서 앱바가 <b>접히지 않았을 때</b> 제목의 위치를 정하는 두 속성은?
 <pre>&lt;com.google.android.material.appbar.CollapsingToolbarLayout ...
     app:____①____=<span class="s">"50dp"</span>
     app:____②____=<span class="s">"48dp"</span>
     app:title=<span class="s">"AppBar Title"</span>&gt;</pre></summary>
 <div class="a">① expandedTitleMarginBottom ② expandedTitleMarginStart. (제목 글자색은 collapsedTitleTextColor / expandedTitleTextColor)</div></details>
 
-<details class="q"><summary>사지선다: 내비게이션 뷰로 드로어 화면을 만들 때 설명으로 <b>틀린</b> 것은?
-<ol class="opt"><li>NavigationView는 DrawerLayout의 두 번째 자식으로 둔다</li><li>app:menu에 메뉴 XML을 지정만 해도 항목이 자동으로 출력된다</li><li>위쪽 헤더 화면은 app:headerLayout에 레이아웃 XML로 지정한다</li><li>항목 선택 이벤트는 addOnTabSelectedListener()로 처리한다</li></ol></summary>
-<div class="a">4번. 항목 선택 이벤트는 <b>setNavigationItemSelectedListener()</b>로 처리하고, 람다의 it은 선택된 MenuItem이에요. addOnTabSelectedListener()는 TabLayout의 탭 선택 리스너예요.</div></details>
+<details class="q"><summary>내비게이션 뷰로 드로어 화면을 만들 때 설명으로 <b>틀린</b> 것은?
+<ol class="opt"><li>NavigationView는 DrawerLayout의 두 번째 자식으로 둠</li><li>app:menu에 메뉴 XML을 지정만 해도 항목이 자동으로 출력됨</li><li>위쪽 헤더 화면은 app:headerLayout에 레이아웃 XML로 지정</li><li>항목 선택 이벤트는 addOnTabSelectedListener()로 처리</li></ol></summary>
+<div class="a">④ – 항목 선택 이벤트는 <b>setNavigationItemSelectedListener()</b>로 처리, 람다의 it = 선택된 MenuItem. addOnTabSelectedListener()는 TabLayout의 탭 선택 리스너.</div></details>
 </section>
 
 <section id="traps">
@@ -5092,7 +5091,7 @@ toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버
 <tr><td>drawable-ko-rKR-xhdpi ✔ (표 순서)</td><td>drawable-xhdpi-ko-rKR ✘ / values-ko-KR ✘ (r 누락)</td><td>9장</td></tr>
 <tr><td>@RequiresApi / @TargetApi (스튜디오 오류 표시만 없앰)</td><td>if (Build.VERSION.SDK_INT >= ...) (실행 중 오류를 실제로 막음)</td><td>10장</td></tr>
 <tr><td>&lt;permission> 태그 (보호하는 앱이 퍼미션을 정의)</td><td>&lt;uses-permission> 태그 (사용하는 앱이 선언) / android:permission 속성 (컴포넌트에 적용)</td><td>10장</td></tr>
-<tr><td>setCancelable() — 뒤로 가기, Builder의 함수</td><td>setCanceledOnTouchOutside() — 바깥 터치, Dialog의 함수 (show() 반환값에 호출)</td><td>10장</td></tr>
+<tr><td>setCancelable() – 뒤로 가기, Builder의 함수</td><td>setCanceledOnTouchOutside() – 바깥 터치, Dialog의 함수 (show() 반환값에 호출)</td><td>10장</td></tr>
 <tr><td>setMultiChoiceItems (체크박스, BooleanArray, OnMultiChoiceClickListener)</td><td>setSingleChoiceItems (라디오, Int 인덱스, OnClickListener)</td><td>10장</td></tr>
 <tr><td>DatePickerDialog 월 값 4 (슬라이드) / 8 (실습)</td><td>실제로는 5월 / 9월 (0이 1월이므로 로그에서 +1)</td><td>10장</td></tr>
 <tr><td>진동 객체 분기: VERSION_CODES.S (31) → VIBRATOR_MANAGER_SERVICE / VibratorManager</td><td>VibrationEffect 분기: VERSION_CODES.O (26) → createOneShot / createWaveform</td><td>10장</td></tr>
@@ -5104,8 +5103,8 @@ toggle.<b>(③)</b>()                          <span class="c">// ≡ 토글 버
 <tr><td>showAsAction never(기본) / ifRoom</td><td>showAsAction always (항상 액션 아이템)</td><td>11장</td></tr>
 <tr><td>업 버튼 ← (onSupportNavigateUp, parentActivityName)</td><td>뒤로 가기 버튼 (시스템, onBackPressedDispatcher)</td><td>11장</td></tr>
 <tr><td>androidx.appcompat.widget.SearchView (정답)</td><td>android.widget.SearchView (import하면 에러)</td><td>11장</td></tr>
-<tr><td>방법1: FragmentContainerView에 name 속성 지정</td><td>방법2: name 없이 FragmentTransaction add()+commit()</td><td>11장</td></tr>
-<tr><td>백 스택 O: onDestroyView까지만 → 다시 onCreateView부터</td><td>백 스택 X: onDestroy까지 호출되어 제거</td><td>11장</td></tr>
+<tr><td>방법 1: FragmentContainerView에 name 속성 지정</td><td>방법 2: name 없이 FragmentTransaction add()+commit()</td><td>11장</td></tr>
+<tr><td>백 스택 ✔: onDestroyView까지만 → 다시 onCreateView부터</td><td>백 스택 ✘: onDestroy까지 호출되어 제거</td><td>11장</td></tr>
 <tr><td>onDraw() – 항목 배치 전 호출, 항목 뒤에 그림</td><td>onDrawOver() – 항목 모두 배치 후 호출, 항목 위에 덮어 그림 (getItemOffsets()는 개별 항목 꾸미기)</td><td>11장</td></tr>
 <tr><td>onCreateViewHolder(parent, viewType) – 뷰 홀더 준비</td><td>onBindViewHolder(holder, position) – 뷰에 데이터 출력</td><td>11장</td></tr>
 <tr><td>GridLayoutManager 숫자: VERTICAL(기본)이면 열 개수</td><td>HORIZONTAL이면 행 개수</td><td>11장</td></tr>
