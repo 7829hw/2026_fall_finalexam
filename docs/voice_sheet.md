@@ -63,23 +63,23 @@ Calibrated again on midterm ch6–ch8: short concept-named h3, one idea per h3, 
 
 Everything in voice_sheet_mobile.md applies (해요체 prose / 개조식 summaries / "?" quiz questions / 서술 방식 template). This file lists only the mapping for this page.
 
-## Unit mapping
+### Unit mapping
 - One `<section>` (h2 "14.5 …") = one mobile chapter. Order inside a section:
   `.lec` (if any) → `h2` → `p.sub` → `.sum` 한 줄 요약 → (`.tip` 먼저 짚고 가기, 14.5 only) → content h3s → "NN.N 확인 문제" h3 → quiz details.
 - `.sum`: 2–3 개조식 sentences, ~120–200 characters, same shape as mobile: ① what the section is about ② the key formula/mechanism ③ the one thing to remember.
 - **핵심 정리 box (decision):** the long opening `.exam 핵심 정리` is moved, not deleted. It becomes the closing `.exam` of the **last content h3** of the section (right before the 확인 문제 h3), label kept as `<strong>핵심 정리</strong>` so students can still find it, bullets rewritten in 개조식. If that h3 also has a `.trap`, order is `.exam` (핵심 정리) then `.trap`. No other `.exam` boxes are added, so each h3 still has at most one `.exam` and one `.trap`.
 - Trap label: mobile uses `헷갈림 주의`; this page's `시험 함정` is renamed to `헷갈림 주의` everywhere (one label per box type on both pages).
 
-## h3 titles (one rule)
+### h3 titles (one rule)
 - `NN.N 주제` on every h3, NN.N = the section number (mirrors mobile `NN-N 주제`). Short Korean noun title.
 - English textbook term in parentheses only when it is a technical term the textbook uses (Square Root Law, Regression Effect, Residual, Heteroscedasticity, Least Squares, RMSE, Bootstrap, Prediction Interval …). Generic headings lose the English (Endnote, Example, Words of caution, Motivation).
 - No leading "1. 2. 3." enumerators and no "?" titles. Quiz h3 = `NN.N 확인 문제`, opened by a one-line `<p>`.
 
-## Figures and formulas
+### Figures and formulas
 - Caption = `<b>그림 14.5-1</b>` + space + 개조식 description (no colon), number unchanged.
 - Every figure, code block and `.formula` box gets a one-sentence lead-in `<p>` ("아래 공식은 …", "그림 15.2-3처럼 …").
 - Quoted English textbook sentences and code/plot/formula contents stay untouched.
 
-## Terms
+### Terms
 - 한글(English) on first mention per section; keep the page's existing abbreviations (모SD, SD, r, n, CLT) after that.
 - Parenthetical notes "(책에서는 …)" stay as asides inside the sentence or as `p.memo`.
