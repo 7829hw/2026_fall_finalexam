@@ -4,6 +4,7 @@
 
 - 문체·서술 기준: [`docs/voice_sheet.md`](voice_sheet.md) (반드시 함께 읽기)
 - 보조 도구: [`tools/`](../tools)
+- 저장된 워크플로우: [`.claude/workflows/`](../.claude/workflows) — 새 과목·큰 수정·전체 검증은 워크플로우로 함(5장)
 
 ---
 
@@ -75,6 +76,9 @@
 - `node tools/render_check.js <저장소 안 page.html 절대경로> <스크린숏 폴더>`: 콘솔 오류 0, 390px에서 scrollWidth 390, 다크 모드 스크린숏 확인. 페이지는 반드시 저장소 안에서 검사(`assets/` 경로).
 - 그림이 많으면 그림마다 `figure.screenshot()`을 찍어 PIL로 모아(3열) 한 번에 훑어봅니다.
 
+- `tools/lint_page.py <page.html>`: 디자인 규칙 정적 검사(태그 짝, 중복 id, 깨진 `#`링크, `<img>`·외부 그림, 인라인 hex 색, SVG 클래스 충돌, 예상 문제 h3 중복, 표 셀의 날것 태그). `LINT: OK` 필수, WARN은 직접 확인.
+- `node tools/ui_check.js <page 절대경로> <폴더> [--figs]`: 빈칸 모드·정답 펼치기·목차 이동·SVG 크기·390px 넘침 요소·다크 모드를 실제로 눌러 봄. `UI: OK` 필수. `--figs`는 그림마다 모바일 다크 스크린숏.
+
 ### 3-5. 커밋
 - 작업 브랜치 지정이 없으면 사용자 요청에 따라 `main`에 커밋·푸시합니다.
 - 커밋 메시지는 한국어로 무엇을 바꿨는지 적습니다.
@@ -87,4 +91,73 @@
 - 구조화 출력 문자열에 `\"`나 `&lt;span`처럼 이스케이프가 섞여 올 수 있으니 합치기 전에 정리합니다.
 - 슬라이드 오타(예: `onDestory`, `nonight`)는 올바른 이름으로 쓰고, 필요하면 `p.memo`로 짧게 밝힙니다. 슬라이드와 실습소스가 다르면 둘 다 싣고 어느 쪽인지 밝힙니다.
 - 셸에서 `rm -rf $VAR/*` 꼴은 안전 검사에 막힙니다. 덮어쓰기로 충분하면 삭제하지 말고, 꼭 지워야 하면 절대 경로를 씁니다.
-- 사용량 한도로 에이전트가 멈추면 새로 띄우지 말고 같은 에이전트에 이어서 하라고 메시지를 보냅니다(말투 유지).
+- 사용량 한도로 에이전트가 멈추면 새로 띄우지 말고 같은 에이전트에 이어서 하라고 메시지를 보냅니다(말투 유지). 워크플로우 안에서는 메시지를 보낼 수 없으므로, 통합 에이전트가 `voice_notes.md`·`progress.json`을 남기고 다음 에이전트가 그것을 읽고 **순차로** 이어 합니다(동시에 두 명이 고치지 않음).
+
+## 5. 워크플로우 (Dynamic Workflow)
+
+3장의 절차를 Claude Code의 Workflow 도구로 옮긴 것입니다. 스크립트는 `.claude/workflows/*.js`(`meta.name`이 이름)에 있고, 같은 원칙(초안 → 대조 검증 → **한 에이전트가 전체 통합** → 독립 검증 → 수정)을 그대로 따릅니다. 품질 기준은 3장·voice_sheet와 같습니다.
+
+### 5-1. 언제 쓰나
+| 작업 | 방법 |
+|---|---|
+| 새 과목 노트 제작 | `exam-build` |
+| 범위 추가(새 장), 새 자료 반영, 장 재작성 같은 큰 수정 | `exam-update` |
+| 기존 노트 전체 검증 | `exam-audit` (기본은 보고만, `fix:true`면 수정까지) |
+| 노트 전체 문체·서술 방식 통일 | `exam-polish` |
+| 오타, 문장 몇 개, 퀴즈 하나 같은 작은 수정 | 워크플로우 없이 직접(3-3의 split/view/Edit/guard, 3-4 검증 도구는 그대로) |
+
+### 5-2. 실행 방법
+세션에서 Workflow 도구를 이름과 인자로 부릅니다(대화에서 "exam-audit 워크플로우를 이 인자로 실행해 줘"라고 요청하면 됨).
+```
+Workflow({ name: "exam-build", args: { subject: "회계와사회생활", scope: "5~10장",
+  data_dir: "/home/user/2026_fall_finalexam_data/회계와사회생활", target_html: "accounting_finalexam.html" } })
+Workflow({ name: "exam-update", args: { subject: "모바일앱프로그래밍", target_html: "mobileappprogramming_finalexam.html",
+  update_note: "13장 추가", scope: "13장" } })
+Workflow({ name: "exam-audit", args: { subject: "모바일앱프로그래밍", target_html: "mobileappprogramming_finalexam.html",
+  sections: ["ch12"], fix: false } })
+Workflow({ name: "exam-polish", args: { target_html: "datascience_finalexam.html" } })
+```
+- 시작 전에 원자료 저장소가 있어야 합니다(비공개라 세션에 붙여야 함: `add_repo 7829hw/2026_fall_finalexam_data` 후 클론). 중간고사 저장소는 공개라 에이전트가 없으면 클론합니다.
+- 공통 인자: `subject`(data 저장소 폴더명), `target_html`(저장소 안 경로), `data_dir`(기본 `../2026_fall_finalexam_data/<subject>`), `workdir`(기본 `.work/<slug>`), `midterm_html`(기본: 과목별 중간고사 노트, 없으면 모바일).
+- `exam-build`: `scope`, `title`, `max_pages`(기본 40), `max_rounds`(기본 3), `add_index_card`(기본 true), `update_voice_sheet`(기본 true), `dry_run`(계획만), `allow_uncertain_scope`(기본 false).
+- `exam-update`: `update_note`(필수, 무엇을 바꾸는지), `tag`(작업 폴더 `.work/<slug>-<tag>`), `scope`, `dry_run`.
+- `exam-audit`: `sections`(범위 제한), `fix`(기본 false), `max_rounds`, `dims`(기본 content·quiz·style·html).
+- `exam-polish`: `focus_sections`, `polish_dir`, `note`(추가 지시), `update_voice_sheet`.
+- 계획만 먼저 보려면 `exam-units`를 `dry_run:true`로 부르거나 `exam-build`/`exam-update`에 `dry_run:true`를 줍니다.
+
+### 5-3. 단계와 모델
+| 단계 | 워크플로우 | 모델 | 병렬 | 하는 일 |
+|---|---|---|---|---|
+| 1 조사·분할 | exam-units | Haiku | — | 범위 확인(`기말고사_일정.md`·사용자 지정·녹취록), `pdf_outline.py`로 쪽·절 파악, 40쪽 이하 단위로 나눠 `plan.json` |
+| 2 초안 | exam-units | Sonnet | 단위마다 1명 | PDF를 이미지까지 보고, 실습·녹취록 종합. `units/<uid>/`에만 씀 |
+| 3 대조 검증 | exam-units | Sonnet | 단위마다 1명(작성자와 다름) | 쪽 단위 대조, 근거 확인 후 그 단위 파일만 수정. 통과 못 하면 다른 검증자가 2차 |
+| 게이트 | exam-units | Haiku | — | `wf_state.py`로 **파일 상태**를 보고 모든 단위 `verify=pass`일 때만 다음 단계 |
+| 조립 | exam-build / exam-update | Haiku | — | `assemble.py`(새 페이지) / `assemble.py --splice`(기존 페이지에 끼우기) |
+| 4 통합 | exam-polish | **Opus 1명** | 없음 | split → view → Edit → 섹션마다 `GUARD: OK` → `progress.json`. join은 검사 단계가 모든 guard OK일 때만 |
+| 5 독립 검증 | exam-audit | Sonnet | 내용·퀴즈는 단위마다, 문체·HTML 각 1명 | 읽기 전용. 결과는 `audit/round<N>/<dim>.json` |
+| 6 수정·재검증 | exam-audit | Opus 1명 | 없음 | 확인된 문제만 수정, 충돌은 원자료로 판정, 바뀐 섹션만 재검증. 최대 3회 |
+| 보고 | exam-audit | Haiku | — | 보고서 마크다운을 반환값 `report_markdown`으로 돌려줌 → 메인 세션이 `report_path`(`audit/report.md`)에 저장 |
+
+### 5-4. 실패 처리와 재개
+- 범위를 확정할 근거가 없으면 `needs_scope`로 멈추고 질문을 돌려줍니다(임의로 정하지 않음).
+- 단위가 40쪽을 넘거나 장·단위 대응이 틀리면 계획을 한 번 다시 만들게 하고, 그래도 틀리면 멈춥니다.
+- 초안 에이전트가 실패하거나 null이면 한 번 다시 시도합니다. 검증이 `fail`/`incomplete`면 다른 검증자가 2차 검증합니다. 그래도 남으면 게이트에서 멈추고 단위별 미해결·미확인 항목을 돌려줍니다.
+- 검증자가 두 번 다 결과를 못 내면 "검증되지 않음"으로 보고서에 남깁니다(성공으로 치지 않음).
+- 결과 `status`: `ok`(남은 문제·미확인 없음) / `unverified_items`(문제는 없지만 원자료로 확인 못 한 항목 있음 — 성공으로 치지 않고 보고서 맨 위에) / `issues`(남은 문제, 검증 못 한 범위, 원자료와 대응 못 한 섹션) / `needs_scope` / `stopped`(어느 단계에서 왜 멈췄는지 `stage`·`reason`).
+- 하위 에이전트는 보고서용 `.md` 파일을 직접 쓸 수 없습니다(하네스 정책: 결과는 텍스트로 돌려줘야 함). 그래서 보고서는 반환값으로 받고 메인 세션이 저장합니다. `plan.json`·`verify.json`·`audit/round*/…json` 같은 작업 데이터와 노트 HTML은 에이전트가 직접 씁니다.
+- 재개: 같은 인자로 다시 실행하면 `plan.json`과 `units/*/draft.json·verify.json`, `polish/progress.json`을 보고 끝난 일은 건너뜁니다. 같은 세션이면 `resumeFromRunId`로도 이어집니다. 처음부터 다시 나누려면 `replan:true`, 초안을 다시 쓰려면 `redraft:true`.
+- 통합이 시작된 뒤(`polish/skeleton.html` 있음)에는 조립을 다시 하지 않습니다(통합 결과 보호).
+
+### 5-5. 작업 폴더 (`.work/`, 커밋하지 않음)
+```
+.work/<slug>/
+  plan.json                      1단계 계획 (chapters, units, update)
+  units/<uid>/body.html quiz.html meta.json [style.css] draft.json verify.json
+  shots/                         단위 미리보기 렌더 결과
+  existing/                      (update) 기존 페이지를 나눈 것
+  polish/  skeleton.html orig/ <section>.html before.html progress.json voice_notes.md profile_before.txt
+  audit/   units.json head.html round<N>/{view/, <dim>-<aid>.json, shots/, ui/} report.md(메인 세션이 저장)
+  fix/     round<N>/ round<N>.before.html round<N>.json
+```
+- 단위 미리보기는 저장소 루트의 `_preview_<slug>_<uid>.html`(assets 경로 때문). `.gitignore`에 있습니다.
+- 보조 도구: `tools/assemble.py`(조립·미리보기·끼우기), `tools/pdf_outline.py`(쪽별 절 제목), `tools/wf_state.py`(진행 상태 JSON), `tools/lint_page.py`, `tools/ui_check.js`.
