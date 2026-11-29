@@ -25,7 +25,7 @@ const MID = A.midterm_html || `${MID_DIR}/${MIDTERM[A.subject] || 'mobileappprog
 const MAXP = A.max_pages || 40
 const COMMON = `작업 위치: 저장소 루트(CLAUDE.md가 있는 현재 작업 디렉터리). 파이썬 도구는 항상 \`python3 -I tools/...\`로 실행.
 원자료 폴더: ${DATA}  (없으면 즉시 실패로 보고. 임의로 만들지 말 것)
-중간고사 기준 노트: ${MID} (없으면 \`GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/7829hw/2026_fall_midterm ${MID_DIR}\`)
+중간고사 참고 노트(디자인·서술 구조·예시 구성): ${MID} (없으면 \`GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/7829hw/2026_fall_midterm ${MID_DIR}\`)
 작업 폴더: ${WD}   대상 페이지: ${A.target_html}`
 
 // ---------------- schemas ----------------
@@ -89,7 +89,7 @@ ${feedback ? `\n이전 계획이 거부됨. 이유: ${feedback}\n이번에는 pl
 4. 작업 단위 분할: 한 단위 = PDF ${MAXP}쪽 이하(30~40쪽 권장). 짧은 장은 한 단위, 긴 장은 절 경계에서 나눔. 한 단위는 한 장에만 속함.
    uid = u01, u02 … (순서대로), pages = "시작-끝"(PDF 쪽 번호), page_count = 쪽 수(정확히). 실습소스·녹취록 중 그 단위와 관련된 경로를 practice/transcripts에 넣음(녹취록은 날짜·내용 grep으로 대응).
    chapters: 장마다 id(ch07처럼 영문 소문자+숫자), num("07"), title(강의자료 장 제목), nav("7장"), nav_small(2~5자 요약), fig_prefix("7"), hero_dd(한 줄 소개), units(uid 목록).
-   subject="${A.subject}", page_title="${A.title || A.subject}", data_page=영문 슬러그("${SLUG}"), hero{d: 범위를 한 줄로 요약한 문구, line: 시험 형식·자료 한 줄, scope: 범위 표기}.
+   subject="${A.subject}", page_title="${A.title || A.subject}", data_page=영문 슬러그("${SLUG}"), hero{d: 범위를 한 줄로 요약한 문구, line: 시험 형식·자료 한 줄, scope: 범위 표기}. hero에 설명 문장을 쓰면 docs/voice_sheet.md의 한다체 기준을 따름.
 ${MODE === 'update' ? `   업데이트 모드: 대상 페이지 ${A.target_html}의 section id와 h2를 grep으로 확인. 페이지에 없는 장 = 새 장(kind="new", update.new_chapters에 id). 이미 있는 장을 고쳐야 하면 kind="replace", existing_section=그 section id, update.replace_sections에 추가. update.insert_before = 새 장이 들어갈 자리 뒤 section id(기본 "quiz"). 고칠 필요가 없는 장은 units에 넣지 않음. 대상 페이지를 \`python3 -I tools/split_sections.py ${A.target_html} ${WD}/existing\`로 나눠 둠(이미 있으면 그대로 둠).` : '   모든 단위 kind="new".'}
 5. 위 내용을 ${WD}/plan.json 에 JSON으로 저장(반환할 객체에서 state_json, inventory를 뺀 것과 같은 내용). 폴더가 없으면 만듦.
 6. 데이터 폴더가 없거나 범위 안 자료가 없으면 ok=false, error에 이유.
@@ -135,11 +135,11 @@ ${u.kind === 'replace' ? `기존 내용: ${WD}/existing/${u.existing_section}.ht
 ${u.notes ? `메모: ${u.notes}` : ''}
 
 반드시 지킬 것
-- 먼저 docs/MANUAL.md(2장 디자인, 3-2 초안, 4장)와 docs/voice_sheet.md 전체를 읽고, 중간고사 노트 ${MID}에서 비슷한 장 하나(h3 2~3개 분량)를 읽어 형식·말투를 익힘. 그림용 클래스는 assets/common.css와 mobileappprogramming_finalexam.html의 <style>에 있는 것을 씀.
+- 먼저 docs/MANUAL.md(2장 디자인, 3-2 초안, 4장)와 docs/voice_sheet.md 전체를 읽음. 블록별 문체(설명형 한다체)는 voice sheet를 따름. 중간고사 노트 ${MID}의 비슷한 장(h3 2~3개)은 디자인·서술 구조·예시 구성만 참고. 그림용 클래스는 assets/common.css와 mobileappprogramming_finalexam.html의 <style>에 있는 것을 씀.
 - PDF는 Read 도구(pages 지정, 한 번에 최대 20쪽)로 이미지까지 직접 봄. 텍스트 추출(pdftotext)만으로 쓰지 말 것. 모든 쪽을 빠짐없이 봄.
 - 실습소스는 실제 파일을 열어 코드·파일명·식별자를 확인. 슬라이드와 다르면 둘 다 싣고 어느 쪽인지 밝힘(매뉴얼 4장). 녹취록에서 교수가 강조한 것("시험", "중요", "꼭")은 .exam으로 반영.
 - 의미 있는 그림(화면, 도식, 표, 흐름도, 그래프, 재무제표 양식 등)은 모두 HTML/CSS 또는 인라인 SVG로 다시 그림. <img>·외부 URL·base64 금지, 색은 var(--…)만, 폰 목업 300px 이하. 새 CSS가 필요하면 ${unitDir(u)}/style.css에 쓰고 클래스 이름은 ${u.uid}- 로 시작.
-- 캡션 <figcaption><b>그림 N-k</b> 개조식 설명</figcaption>. h3 = "NN-N 주제"(슬라이드 절 번호 기준, 예: 제7장 제1절 → 07-1). 시험 용어는 <span class="k">(1~4단어).
+- 캡션 <figcaption><b>그림 N-k</b> 설명</figcaption> (문체는 voice sheet의 캡션 기준). h3 = "NN-N 주제"(슬라이드 절 번호 기준, 예: 제7장 제1절 → 07-1). 시험 용어는 <span class="k">(1~4단어).
 
 산출물(이 폴더에만 씀: ${unitDir(u)}/)
 - body.html: 첫 h3부터 이 단위 본문 전체(section·h2·.sum 없이). voice_sheet의 서술 방식(h3 여는 문단, 그림·코드 앞 안내 문장, 절 끝 .exam/.trap 각 최대 1개, 실습 형식).
@@ -148,7 +148,7 @@ ${u.notes ? `메모: ${u.notes}` : ''}
 - draft.json: 반환값과 같은 내용(status "done")
 점검(통과할 때까지 고침)
 - python3 -I tools/lint_page.py ${unitDir(u)}/body.html --fragment  그리고 quiz.html도 → LINT: OK
-- python3 -I tools/tonelint.py ${unitDir(u)}/body.html → 남은 건은 오탐인지 확인
+- python3 -I tools/tonelint.py ${unitDir(u)}/body.html (quiz.html도 실행) → 후보는 문맥으로 판단하고 실제 위반만 수정
 - python3 -I tools/assemble.py ${WD} ${preview(u)} --only ${u.uid}  → node tools/ui_check.js $PWD/${preview(u)} ${WD}/shots/${u.uid} → UI: OK (390px 넘침·다크 모드·콘솔 오류)
 반환: 실제로 읽은 쪽 범위(pages_read), h3·그림·퀴즈·헷갈림 수, 점검 결과 마지막 줄, 원자료로 판단이 안 된 점(open_questions).`
 
@@ -161,6 +161,7 @@ ${prev ? `이전 검증 결과: ${unitDir(u)}/verify.json — 거기 남은 unre
 
 규칙
 - 작성자의 보고(draft.json)와 설명은 읽지도 믿지도 말 것. 원자료를 직접 읽어 판단.
+- docs/voice_sheet.md를 먼저 읽고 검증과 수정에 같은 블록별 문체 기준을 적용.
 - PDF의 ${u.pages}쪽을 Read 도구(pages 지정, 20쪽씩)로 이미지까지 보며 한 쪽씩 대조. 쪽마다 pages_checked에 {page, covered, where(대응 h3), note}. 표지·목차·장식 쪽은 covered=true, note="장식"처럼 이유를 적음.
 - 검증 항목: 강의 내용 누락 / 개념 설명 오류 / 숫자·공식·식별자 / 코드·API 사용 / 그림·도식 누락 / 실습자료와 설명 불일치(실습 파일을 직접 열어 봄) / 예상 문제와 정답 / 강의자료 표기법과 다름 / docs/MANUAL.md·voice_sheet.md 형식.
 - 문제를 찾으면 원자료에서 근거(경로+쪽, 또는 파일:줄)를 확인한 뒤 초안 파일을 Edit으로 직접 고침(fixed=true, fix에 무엇을 바꿨는지). 근거가 불확실하면 고치지 말고 unresolved에 적음.

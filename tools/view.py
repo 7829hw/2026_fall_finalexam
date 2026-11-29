@@ -10,7 +10,7 @@ def svg(m):
     n['svg'] += 1; return '[[SVG #%d - 수정 금지]]' % n['svg']
 def fig(m):
     n['fig'] += 1
-    cap = re.search(r'<figcaption>.*?</figcaption>', m.group(0), flags=re.S)
+    cap = re.search(r'<figcaption\b[^>]*>.*?</figcaption>', m.group(0), flags=re.S)
     return '[[FIGURE #%d 본문 - 수정 금지]]\n%s' % (n['fig'], cap.group(0) if cap else '')
 t = re.sub(r'<pre.*?</pre>', pre, t, flags=re.S)
 t = re.sub(r'<svg.*?</svg>', svg, t, flags=re.S)

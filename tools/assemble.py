@@ -6,7 +6,7 @@ usage:
   공통 옵션: --template <page.html>  head(<style>)를 가져올 페이지 (기본 mobileappprogramming_finalexam.html)
 
 <workdir>/plan.json 필요한 키 (docs/MANUAL.md 5장)
-  subject, page_title, data_page, hero{d, line, scope, how?}
+  subject, page_title, data_page, hero{d, line, scope, how?} (설명 문장은 docs/voice_sheet.md 참조)
   chapters[{id, num, title, nav, nav_small, fig_prefix, hero_dd, units[uid...]}]
   update{new_chapters[id...], replace_sections[id...], insert_before?}   (--splice 때만)
 <workdir>/units/<uid>/
@@ -119,7 +119,7 @@ head = re.sub(r'<title>.*?</title>', '<title>%s 기말고사 총정리</title>' 
 bar = T[T.index('<header class="bar">'):T.index('</header>') + len('</header>')]
 bar = re.sub(r'<h1>.*?<span class="post">', '<h1>%s<span class="post">' % plan.get('page_title', plan['subject']), bar, count=1, flags=re.S)
 hero = plan['hero']
-how = hero.get('how', '형광펜 친 단어가 시험 빈칸으로 나올 만한 것들이에요. 위의 <b>빈칸 모드</b>를 켜면 전부 가려지고, 가려진 칸을 누르면 정답이 보여요. 그림은 강의자료 슬라이드의 화면과 도식을 직접 다시 그린 것이에요.')
+how = hero.get('how', '시험의 빈칸 문제에 나올 만한 용어를 형광펜으로 표시했다. 위의 <b>빈칸 모드</b>를 켜면 표시한 용어가 모두 가려지고, 가려진 칸을 누르면 정답이 보인다. 그림은 강의자료 슬라이드의 화면과 도식을 직접 다시 그린 것이다.')
 traps = [t for b in built for t in b['traps']]
 out = [head, '<body data-page="%s">\n' % (plan['data_page'] + ('-preview-' + only if only else '')), bar,
        '\n\n<div class="wrap">\n<nav class="nav" aria-label="목차">\n  <ol>\n', '\n'.join(b['nav'] for b in built),
@@ -127,7 +127,7 @@ out = [head, '<body data-page="%s">\n' % (plan['data_page'] + ('-preview-' + onl
        '<div class="hero">\n  <p class="d">%s</p>\n  <p>%s</p>\n  <dl>\n    <dt>범위</dt><dd>%s</dd>\n%s\n' % (hero['d'], hero['line'], hero['scope'], '\n'.join(b['dl'] for b in built)),
        '    <dt>공부법</dt><dd>① 각 장의 “한 줄 요약” → ② 그림과 예시로 이해 → ③ 형광펜 단어 외우기 → ④ 빈칸 모드로 셀프 테스트 → ⑤ 예상 문제</dd>\n  </dl>\n',
        '  <p class="how">%s</p>\n</div>\n\n' % how, '\n'.join(b['sec'] for b in built),
-       '\n<section id="quiz">\n<h2><span class="n">Q</span>예상 문제</h2>\n<p class="sub">질문을 누르면 정답이 나와요</p>\n',
+        '\n<section id="quiz">\n<h2><span class="n">Q</span>예상 문제</h2>\n<p class="sub">질문을 누르면 정답이 나온다.</p>\n',
        '<div class="qbar"><button class="toggle" type="button" id="openAll">답 모두 펼치기</button><button class="toggle" type="button" id="closeAll">답 모두 접기</button></div>\n',
        '\n\n'.join(b['quiz'] for b in built if b['quiz']),
        '\n</section>\n\n<section id="traps">\n<h2><span class="n">!</span>헷갈리는 것 모음</h2>\n<p class="sub">시험 직전 5분용</p>\n<div class="tbl"><table>\n<tr><th>이거랑</th><th>이거</th><th>장</th></tr>\n',

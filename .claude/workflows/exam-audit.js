@@ -90,13 +90,13 @@ ${src}
     quiz: `임무: 예상 문제와 정답 검증 (독립 검증자).
 ${src}
 - 퀴즈 위치: ${map.quiz_layout}. 이 범위의 장에 속한 details.q 를 모두 찾음(스냅숏 quiz.html 또는 각 섹션 안).
-- 문제마다: 정답이 원자료로 맞는지(PDF 쪽·실습 파일로 확인, 출력 문제는 코드를 직접 따라가거나 실행 가능하면 실행), 보기 중 정답이 정확히 하나인지, 질문이 모호하지 않은지, 원자료 범위 밖 내용인지, voice_sheet 8~9번 형식(질문 "?", 정답 먼저 + 개조식 해설, ④ – 이유).
+- 문제마다: 정답이 원자료로 맞는지(PDF 쪽·실습 파일로 확인, 출력 문제는 코드를 직접 따라가거나 실행 가능하면 실행), 보기 중 정답이 정확히 하나인지, 질문이 모호하지 않은지, 원자료 범위 밖 내용인지, voice sheet의 블록별 문체와 Rule D 8~9번을 따르는지 확인.
 - 본문의 헷갈리는 것 모음(traps)에서 이 범위 장 행도 원자료로 확인.`,
     style: `임무: 문체·서술 방식 일관성 검증 (독립 검증자). 범위: ${SCOPE ? SCOPE.join(', ') + ' (앞뒤 섹션도 비교용으로 읽음)' : '페이지 전체'}
 - docs/voice_sheet.md 전체, docs/MANUAL.md 3-3을 먼저 읽음.
-- \`python3 -I tools/tonelint.py ${A.target_html}\` 실행(출력 전체를 checks_run에). 잡힌 줄마다 오탐인지 판단해 실제 위반만 finding.
-- 섹션 순서대로 \`python3 -I tools/view.py ${view}/<id>.html\` 로 처음부터 끝까지 읽음. \`python3 -I tools/guard.py ${view} <id>\` 의 PROFILE로 장별 시작 요소·문단 길이·상자 수 비교.
-- 확인: 블록별 어미(해요체/개조식/질문), Rule D(상자 라벨, 화살표·기호, 영어 첫 표기, 예), 객관식 정답 형식), h3 형식·크기, 여는 문단, 그림·코드 안내 문장, .exam/.trap 위치·개수, .sum 길이·모양, 그림 캡션 형식, 퀴즈 질문 형식, 장마다 설명 깊이·예시 빈도 차이. 장 앞부분(.sum + 처음 두 h3)을 장끼리 이어 읽어 다른 사람이 쓴 것처럼 읽히는 곳을 찾음.`,
+- \`python3 -I tools/tonelint.py ${A.target_html}\` 실행(출력 전체를 checks_run에). 후보를 문맥으로 판단하고 도구가 잡지 못한 문장도 직접 읽어 실제 위반만 finding.
+- 섹션 순서대로 \`python3 -I tools/view.py ${view}/<id>.html\` 로 처음부터 끝까지 읽고, skeleton.html의 안내 문장도 확인. \`python3 -I tools/guard.py ${view} <id>\` 의 PROFILE로 장별 시작 요소·문단 길이·상자 수 비교.
+- 확인: voice sheet의 블록별 어미(설명형 한다체), Rule D(상자 라벨, 화살표·기호, 영어 첫 표기, 예, 객관식 정답 형식), h3 형식·크기, 여는 문단, 그림·코드 안내 문장, .exam/.trap 위치·개수, .sum 길이·모양, 그림 캡션 형식, 퀴즈 질문 형식, 장마다 설명 깊이·예시 빈도 차이. 장 앞부분(.sum + 처음 두 h3)을 장끼리 이어 읽어 다른 사람이 쓴 것처럼 읽히는 곳을 찾음.`,
     html: `임무: HTML 구조·브라우저 렌더링 검증 (독립 검증자). 도구를 실제로 실행하고 종료 코드와 출력 내용을 모두 확인해 checks_run에 기록.
 - \`python3 -I tools/lint_page.py ${A.target_html}\`
 - \`node tools/render_check.js $PWD/${A.target_html} ${AW}/round${r}/shots\` (폴더 먼저 만듦) → 콘솔 오류 0, 390px scrollWidth 390
@@ -147,7 +147,7 @@ for (let r = 1; ; r++) {
 절차
 1. 같은 문제를 가리키는 finding은 묶음. 서로 충돌하는 finding은 원자료(PDF 쪽을 Read로 직접 봄, 실습 파일)를 기준으로 판단. 문체 finding은 docs/voice_sheet.md 기준.
 2. 근거를 직접 확인한 것만 고침. 근거가 틀렸거나 부족하면 rejected(이유), 원자료로도 판단이 안 되거나 고치면 다른 규칙이 깨지면 unresolved(이유).
-3. 고치는 법(docs/MANUAL.md 3-3): \`cp ${A.target_html} ${WD}/fix/round${r}.before.html\` → \`python3 -I tools/split_sections.py ${A.target_html} ${WD}/fix/round${r}\` → \`python3 -I tools/view.py\` 로 읽고 Edit으로 작게 고침(Write로 덮어쓰기 금지, 큰 파일 통째로 읽기 금지).
+3. 고치는 법(docs/MANUAL.md 3-3): \`cp ${A.target_html} ${WD}/fix/round${r}.before.html\` → \`python3 -I tools/split_sections.py ${A.target_html} ${WD}/fix/round${r}\` → \`python3 -I tools/view.py\` 로 읽고 Edit으로 작게 고침. 섹션 밖 안내 문장은 skeleton.html에서 수정하고 guard 대상에도 넣음(Write로 덮어쓰기 금지, 큰 파일 통째로 읽기 금지).
 4. 고친 섹션마다 \`python3 -I tools/guard.py ${WD}/fix/round${r} <id>\`. 태그 짝 오류는 0이어야 함. 코드·그림·공식·.k·퀴즈 개수 차이는 finding 때문에 일부러 바꾼 것만 허용하고 checks.guard에 "섹션: 차이 → finding id"로 적음. 의도하지 않은 차이는 되돌림.
 5. \`python3 -I tools/join_sections.py ${WD}/fix/round${r} ${A.target_html}\` → \`python3 -I tools/lint_page.py ${A.target_html}\` → \`python3 -I tools/factdiff.py ${WD}/fix/round${r}.before.html ${A.target_html}\` (사라진 토큰이 모두 의도된 것인지 확인) → html finding을 고쳤으면 \`node tools/ui_check.js $PWD/${A.target_html} ${WD}/fix/round${r}-ui\`.
 6. 결과를 ${WD}/fix/round${r}.json 에 저장(반환값과 같은 내용). changed_sections = 실제로 바뀐 섹션 id.`, { label: `fixer#${r}`, phase: 'Fix', model: 'opus', schema: FIXR })

@@ -13,7 +13,7 @@ def same(name, f):
     a, b = f(old), f(new)
     if a != b: errs.append('%s 변경됨 (%d -> %d)' % (name, len(a), len(b)))
 same('코드 <pre>', lambda t: re.findall(r'<pre.*?</pre>', t, flags=re.S))
-same('그림 본문', lambda t: [re.sub(r'<figcaption>.*?</figcaption>', '', f, flags=re.S) for f in re.findall(r'<figure.*?</figure>', t, flags=re.S)])
+same('그림 본문', lambda t: [re.sub(r'<figcaption\b[^>]*>.*?</figcaption>', '', f, flags=re.S) for f in re.findall(r'<figure.*?</figure>', t, flags=re.S)])
 same('.formula', lambda t: re.findall(r'<div class="formula">(.*?)</div>', t, flags=re.S))
 K = lambda t: collections.Counter(re.findall(r'<span class="k">(.*?)</span>', t, flags=re.S))
 if K(new) != K(old): errs.append('.k 빠짐 %s / 추가 %s' % (dict(K(old) - K(new)), dict(K(new) - K(old))))

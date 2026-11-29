@@ -53,9 +53,9 @@ let idx = null
 if (A.add_index_card !== false && V && (V.status === 'ok' || V.status === 'unverified_items')) {
   phase('Index')
   const p = U.plan
-  idx = await agent(`작업 위치: 저장소 루트. index.html 에 과목 카드를 추가(docs/MANUAL.md 2장). 이미 href="${A.target_html}" 카드가 있으면 아무것도 하지 말 것.
+  idx = await agent(`작업 위치: 저장소 루트. index.html 에 과목 카드를 추가(docs/MANUAL.md 2장). 표시 문구는 docs/voice_sheet.md를 따름. 이미 href="${A.target_html}" 카드가 있으면 아무것도 하지 말 것.
 기존 카드(li > a.subj)와 같은 구조로 맨 뒤에 추가: 번호(.n)는 기존 마지막 다음 두 자리, 제목 "${p.page_title || A.subject}", 소개 "${p.hero.d}", 칩(ul li) = ${JSON.stringify([p.hero.scope, ...p.chapters.map(c => c.nav_small)].slice(0, 5))}.
-Edit으로 그 부분만 추가하고, 끝나면 \`python3 -I tools/lint_page.py index.html --fragment\` 결과를 반환.`, { label: 'index-card', phase: 'Index', model: 'haiku' })
+Edit으로 그 부분만 추가하고, 끝나면 \`python3 -I tools/lint_page.py index.html --fragment\`와 \`python3 -I tools/tonelint.py index.html\` 결과를 반환.`, { label: 'index-card', phase: 'Index', model: 'haiku' })
 }
 return { status: V ? V.status : 'stopped', target: A.target_html, workdir: WD, report_path: V ? V.report_path : null, report_markdown: V ? V.report_markdown : null,
   units: U.units, polish: { sections: P.sections, check: P.check }, audit: V, index: idx }

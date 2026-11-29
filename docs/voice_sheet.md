@@ -1,21 +1,24 @@
-# Voice sheet – 기말고사 정리 노트 공통 (모바일앱프로그래밍1 · 데이터과학기초)
+# Voice sheet – 기말고사 정리 노트 공통
 
-Calibrated on midterm ch6–ch8. One author, one voice.
+모든 과목의 문체는 이 문서를 기준으로 한다. 중간고사 노트 ch6–ch8은 디자인, 서술 구조, 예시 구성만 참고한다.
 
-## Register by container
-| Container | Register | Endings |
+## 블록별 문체
+| 대상 | 문체 | 적용 방식 |
 |---|---|---|
-| `<p>` (incl. `p.memo`), `.eg`, `.ex`, `.tip` | 해요체 | ~해요 / ~돼요 / ~예요·이에요 / ~있어요 / ~없어요. Short, explains *why*. |
-| `<li>`, `<td>/<th>`, `<figcaption>`, `.cap`, `.sum`, `.exam`, `.trap`, `div.a`, traps.html | 개조식 | noun / ~함 / ~됨 / ~있음·없음 / ~필요 / ~가능, or `=`, `→`, `✔`, `✘` |
-| quiz `<summary>` | short question | always ends in `?` |
+| 일반 `<p>`·`p.memo`, `.eg`, `.ex`, `.tip`, 그림·코드 안내, 페이지 이용 안내 등 설명형 문장 | 한다체 | `~한다`, `~된다`, `~이다`, `~있다`, `~줄어든다` 등 서술어에 맞는 종결형을 쓴다. |
+| `<li>`, `<td>`·`<th>`, `<figcaption>`·`.cap`, `.sum`, `.exam`, `.trap`, 퀴즈 정답·해설(`.a`) | 개조식 | 명사형, `~함`, `~됨`, `~있음·없음`, `~필요`, `~가능`, `=`, `→`, `✔`, `✘`를 기본으로 한다. 완전한 설명 문장이 필요하면 한다체로 쓴다. |
+| 제목·라벨 | 명사형 | 장·절 제목, 버튼 라벨, 그림 제목 등에는 문장형 어미를 붙이지 않는다. |
+| 퀴즈 질문(`<summary>`) | 간결한 의문형 | `빈칸에 들어갈 말은?`, `이유는?`처럼 `?`로 끝낸다. |
 
-- Pure label/rule lines stay as-is in prose too: `규칙: A = B`, `예) …`, `목표: …`, `해결: …`, `만드는 법: …`.
-- No 한다체 (~한다/~이다/~된다) anywhere. No ~합니다/~줍니다. No imperative ~하세요/~하시오/~답하라/~쓰시오/~채우시오.
-- "~죠" → "~어요" (one ending family).
+- 해요체, 합니다체, 해체, 명령조는 쓰지 않는다. `~할 수 있다`, `~하면 된다`, `~해야 한다`처럼 가능성·조건·필요를 문장으로 설명한다.
+- 어미와 함께 조사·어휘·문장 구조를 살핀다. `표본의 크기가 커지면 오차가 줄어든다.`처럼 쉽게 읽히는 표현을 쓴다. 필요한 이유를 짧게 설명하고 불필요한 논문투는 피한다.
+- 일반 `<p>`가 목록·표·정리 상자·퀴즈 해설 안에 있으면 해당 정리 블록의 문체를 따른다. `p.memo`·`.eg`·`.ex`·`.tip`은 명시적인 설명 블록이며, 그 안에 목록이나 표가 있으면 목록·표에 개조식을 적용한다.
+- `<p>` 안에서도 소제목이나 `규칙: A = B`, `예) …`, `목표: …`, `해결: …`, `만드는 법: …` 같은 짧은 라벨·규칙 표기는 그대로 둔다. 직접 인용문, 코드, 수식, 식별자, 기술 용어, UI 출력 문자열의 원래 표기도 보존한다.
+- `tools/tonelint.py`는 어미 후보만 찾는다. 지적한 문장은 문맥을 읽어 판단하고, 도구가 잡지 못한 문장도 직접 확인한다.
 
 ## Rule D decisions
-1. **Box opening**: `<strong>라벨</strong>` + one space + the point itself. No colon after the label, no lead-in like "참고로". `.eg`/`.ex` start straight with the content (no label added).
-2. **Exclamation marks**: none in 개조식 boxes (`구분!` → `구분.`, `그대로!` → `그대로.`). In 해요체 prose, avoid too; end with a normal period.
+1. **Box opening**: `<strong>라벨</strong>` + one space + the point itself. No colon after the label, no lead-in like "참고로". `.eg`/`.ex` start straight with the content (no label added). `.sum` uses its existing `<b class="t">한 줄 요약</b>` label.
+2. **Exclamation marks**: none in 개조식 boxes (`구분!` → `구분.`, `그대로!` → `그대로.`). 설명 문장도 보통 마침표로 끝낸다.
 3. **Arrows / equals**:
    - `=` definition or equivalence ("R = 안드로이드 11 = API 30").
    - `→` result / next step / flow ("대문자 사용 → 리소스로 인식 안 됨").
@@ -23,8 +26,8 @@ Calibrated on midterm ch6–ch8. One author, one voice.
    - `≠` for "not the same".
    - yes/no marks: `✔` / `✘` (midterm). `O` / `X` → `✔` / `✘`.
 4. **English terms, first mention**: `한글(English)` – e.g. 퍼미션(permission), 코디네이터 레이아웃(CoordinatorLayout), 탭 레이아웃(TabLayout). For abbreviations: `ART(Android Runtime)`, `dp(density-independent pixels)`. Later mentions: whichever form the code uses.
-5. **Examples**: `예)` (midterm style). Not `예:`, not `(예: …)`. In a parenthesis: `(예) …)` is avoided → put `예) …` as its own clause. In 해요체 prose sentences, "예를 들어 …" is fine.
-6. **Reader address**: no 합니다체, no commands. Advice in prose = "~하면 돼요", "~해야 해요", "~하는 게 안전해요". In 개조식 = "~필요", "~하기".
+5. **Examples**: `예)` (midterm style). Not `예:`, not `(예: …)`. In a parenthesis: `(예) …)` is avoided → put `예) …` as its own clause. 설명 문장에서는 `예를 들어 …`를 쓸 수 있다.
+6. **Reader address**: 방법과 주의점은 `~하면 된다`, `~해야 한다`, `~하는 편이 안전하다`처럼 설명한다. 개조식에서는 `~필요`, `~하기`처럼 적는다.
 7. **Multiple-choice answers**: circled number first – `④ – 이유` (not `4번.`).
 8. **Quiz question forms** (no category prefix like "빈칸 채우기:", "사지선다:", "개념 서술:", "실행 결과 쓰기:"):
    - fill-in: statement in 개조식 with (①)(②)… then `빈칸에 들어갈 말은?`
@@ -33,18 +36,18 @@ Calibrated on midterm ch6–ch8. One author, one voice.
    - choice: `~(으)로 틀린 것은?` / `~ 올바른 것은?`
    - explain: `~ 이유는?` / `~ 차이는?` / `~ 해결 방법은?`
    - options `<li>` inside quizzes are 개조식 (noun / ~함 / =).
-9. **Quiz answers**: answer first, then explanation in 개조식 after `. ` or in parentheses. No 해요체.
+9. **Quiz answers**: 정답을 먼저 쓰고 `. ` 뒤나 괄호 안에 개조식으로 해설한다. 완전한 설명 문장은 한다체로 쓴다.
 10. **Cross-references**: "N장", "N-M절" as is.
 
 ## 서술 방식 (narration, second pass)
-Calibrated again on midterm ch6–ch8: short concept-named h3, one idea per h3, figure/code shown right after a one-line pointer, `.ex` analogies roughly every 2–4 sections, `.trap` at the end of the section it belongs to.
+Structure reference: midterm ch6–ch8 (short concept-named h3, one idea per h3, figure/code right after a one-line pointer, `.ex` analogies roughly every 2–4 sections, `.trap` at the end of its section).
 
 1. **h3 = one concept**, always titled `NN-N 주제` (NN-N = the slide sub-section). Short noun title; a `①②③` suffix only for a numbered series (리사이클러 뷰 만들기 ①②③, 뷰 페이저2 ①②). No "–" subtitles. Practice = `NN-N Do it! 실습: 제목` (09-4, 10-6, 11-7, 12-5).
    - Granularity: roughly 300–1,200 characters, 1–3 screens. Sections under ~200 chars are merged with a neighbour on the same topic (font + color, toast-like fragments, action + remote input, progress + style). Sections over ~1,300 chars or with more than ~5 code/figure blocks are split at a natural seam (값 리소스 / 스타일, 탭 버튼 / 이벤트 / 정렬 / 뷰 페이저 연동 …).
    - `h4` = sub-step inside one concept, at most ~3 per h3 (실습 excepted).
-2. **Opener**: every h3 starts with a plain `<p>` of 1–3 해요체 sentences: what it is + why you need it. Never a list, table, code, figure, box or `p.memo` first.
+2. **Opener**: every h3 starts with a plain `<p>` of 1–3 한다체 sentences: what it is + why you need it. Never a list, table, code, figure, box or `p.memo` first.
 3. **Body**:
-   - Every code block / figure (or a code+result-figure pair) gets a one-sentence lead-in `<p>` that says what to look at ("아래 코드에서 … 부분을 보세요" is NOT used; style = "아래 코드는 …예요 / 그림 9-x처럼 …돼요").
+   - Every code block / figure (or a code+result-figure pair) gets a one-sentence lead-in `<p>` that says what it shows. 예) `아래 코드는 알림을 만드는 예이다.`, `그림 9-x처럼 버튼을 누르면 색이 바뀐다.`
    - Enumerable facts (attributes, constants, options, steps, rules) → 개조식 `<ul>` or table.
    - Reasoning / cause-effect → short `<p>`, max ~3 sentences, ~150 characters; longer ones are split.
    - `p.memo` = side note (slide typo, 참고) only, placed after the thing it comments on.
@@ -59,9 +62,7 @@ Calibrated again on midterm ch6–ch8: short concept-named h3, one idea per h3, 
 ---
 
 ## 부록: 데이터과학기초 페이지에서 다른 점
-
-
-Everything in voice_sheet_mobile.md applies (해요체 prose / 개조식 summaries / "?" quiz questions / 서술 방식 template). This file lists only the mapping for this page.
+공통 문체와 서술 방식을 적용하며, 아래는 이 페이지에만 해당하는 구성이다.
 
 ### Unit mapping
 - One `<section>` (h2 "14.5 …") = one mobile chapter. Order inside a section:
@@ -86,12 +87,12 @@ Everything in voice_sheet_mobile.md applies (해요체 prose / 개조식 summari
 
 ## 부록: 회계와사회생활 페이지에서 다른 점
 
-본문 규칙(해요체 설명 / 개조식 정리 / "?" 퀴즈 질문 / 서술 방식 틀)은 그대로 적용하고, 이 페이지에서 정한 것만 적음.
+공통 문체와 서술 방식을 적용하며, 아래는 이 페이지에만 해당하는 구성이다.
 
 - 코드·실습 없음. h3 = `NN-N 주제`(슬라이드 절 번호). 그림(SVG)·표·`.u02-fm` 공식 상자 앞에는 안내 문장 한 줄.
 - 그림 캡션 = `<b>그림 N-M</b>` + 공백 + 개조식(`=`, `,`, `→`). " – " 부제식 표기는 쓰지 않음. 출처·교재 번호(교재 표 10-1, 강의자료 그림 5-1)는 캡션 끝 괄호.
 - 슬라이드 그림 번호가 노트 그림 번호와 겹치면 "슬라이드 그림 N-M"으로 구분.
-- `.ex` 안의 지어낸 숫자 예시는 끝에 "숫자는 이해를 돕는 예시예요."를 붙여 슬라이드 수치와 구분.
+- `.ex` 안의 지어낸 숫자 예시는 끝에 "숫자는 이해를 돕기 위한 예시이다."를 붙여 슬라이드 수치와 구분.
 - 강의자 호칭 = "교수님"(교수가 ✘). 수업 일화·강조는 `.ex`나 `.exam`에 "교수님이 …라고 강조함" 형태.
 - 예시는 `(예: …)`·`(예) …)` 괄호 대신 `예) …`를 별도 목록 항목이나 문장 끝에 둠.
 - 퀴즈 질문은 "?" 하나로 끝냄. 두 가지를 물을 때는 "(①)과 (②)는?"으로 한 문장에 합침. "~인가?/~하는가?" ✘. 정답 끝에는 마침표를 찍지 않음.
