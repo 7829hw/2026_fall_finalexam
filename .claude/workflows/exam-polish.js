@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Prepare', detail: 'split_sections로 섹션 파일 분리, 원본 사본·프로필 저장(재개 시 그대로 사용)', model: 'haiku' },
     { title: 'Integrate', detail: '통합 에이전트 하나가 전체 섹션을 순서대로 말투 → 서술 방식 두 단계로 통일', model: 'opus' },
-    { title: 'Check', detail: '모든 섹션 guard 재실행, OK일 때만 join, tonelint·factdiff·lint', model: 'haiku' },
+    { title: 'Check', detail: '모든 섹션 guard 재실행(Haiku), OK일 때만 join, tonelint·factdiff·lint. guard 실패 섹션은 Opus가 복구 — 혼합이라 model 미지정' },
   ],
 }
 

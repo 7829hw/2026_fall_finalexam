@@ -18,8 +18,17 @@ usage:
   - 같은 장의 여러 단위: 본문·퀴즈를 순서대로 잇고 .sum은 이어 붙임(통합 단계에서 2~3문장으로 다듬음)
   - 그림 번호: 장 안에서 '그림 <fig_prefix>-k'를 단위 순서대로 다시 매기고, 같은 단위 본문의 참조도 같은 표로 바꿈
   - meta 문자열: \\" 정리, 허용 인라인 태그 밖의 날것 '<'는 &lt; 로(매뉴얼 4장)
-  - 퀴즈 조각에 섞여 들어온 h3는 지움(매뉴얼 4장)"""
+  - 퀴즈 조각에 섞여 들어온 h3는 지움(매뉴얼 4장)
+그림 조각 (units/<uid>/figures/, tools/check_figures.py · 매뉴얼 5-6)
+  - body.html의 <!-- FIGURE: <fid> --> 를 figures/<fid>.html 로 치환, figures/<fid>.css 를 페이지 <style>에 병합
+  - 캡션·본문·퀴즈의 {{fig:<fid>}} 는 장 안 문서 순서대로 '그림 <fig_prefix>-k'로 번호를 매김(기존 인라인 그림과 섞여도 순서대로)
+  - 조각 안 id가 '<fid>-'로 시작하지 않으면 접두를 붙이고 url(#…)/href="#…" 참조도 같이 바꿈. 조립 결과에 중복 id가 있으면 실패
+  - 실패: 잘못된 그림 ID, 조각 없음, 검증 안 된 그림(상태 verified/omitted가 아님), manifest 그림이 본문에 없음, 미해결 참조
+  - --only(미리보기)는 검증 전 그림도 허용: 조각이 있으면 넣고, 없으면 '그림 작성 중' 자리 표시. 마지막 줄에 FIG PENDING 개수
+  - manifest가 없는 단위(기존 방식 초안)는 예전처럼 본문 안 그림을 그대로 씀"""
 import json, os, re, sys, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I 실행에서도 같은 폴더의 check_figures 사용
+import check_figures as CF
 
 argv = sys.argv[1:]
 def opt(name, has_val):
@@ -50,19 +59,49 @@ if splice:
     up = plan.get('update', {}); want = set(up.get('new_chapters', [])) | set(up.get('replace_sections', []))
     chapters = [c for c in chapters if c['id'] in want]
 
-missing, built, css = [], [], []
+ns_ids = CF.ns_ids
+
+missing, built, css, figerr, pending = [], [], [], [], []
 for ch in chapters:
     pre = ch.get('fig_prefix', ch['num'].lstrip('0'))
     bodies, qz, sums, traps, k = [], [], [], [], 0
+    tokmap = {}
     for uid in ch['units']:
         d = os.path.join(W, 'units', uid)
         body, quiz = rd(os.path.join(d, 'body.html')), rd(os.path.join(d, 'quiz.html'))
         if not body: missing.append(uid + '/body.html')
         meta = json.load(open(os.path.join(d, 'meta.json'), encoding='utf-8')) if os.path.exists(os.path.join(d, 'meta.json')) else {}
         if rd(os.path.join(d, 'style.css')): css.append('/* %s */\n%s' % (uid, rd(os.path.join(d, 'style.css'))))
+        # ---- 그림 조각 치환 ----
+        st = CF.unit_state(d)
+        if st['manifest']:
+            figs = st['figures']
+            for e in st['errors']:
+                if only and '배치되지 않음' in e: pending.append('%s: %s' % (uid, e)); continue
+                figerr.append('%s: %s' % (uid, e))
+            if st['pending_requests']: (pending if only else figerr).append('%s: 반영 안 된 그림 요청 %d건(merge-requests 필요)' % (uid, st['pending_requests']))
+            def put(m, d=d, figs=figs, uid=uid):
+                fid = m.group(1); s = figs.get(fid)
+                if not s: return m.group(0)  # unit_state가 이미 오류로 보고
+                frag = rd(os.path.join(d, 'figures', fid + '.html'))
+                if s['status'] not in ('verified',):
+                    if not only:
+                        figerr.append('%s: 그림 %s 상태 %s (검증 통과 전에는 조립 불가)' % (uid, fid, s['status'])); return m.group(0)
+                    pending.append('%s %s' % (fid, s['status']))
+                    if not frag:
+                        return '<figure class="fig" data-fig="%s" data-pending="1"><div class="cap">그림 작성 중: %s</div><figcaption><b>{{fig:%s}}</b> (작성 중)</figcaption></figure>' % (fid, fid, fid)
+                fcss = rd(os.path.join(d, 'figures', fid + '.css'))
+                if fcss: css.append('/* %s */\n%s' % (fid, fcss))
+                return ns_ids(frag, fid)
+            body = CF.PLACEHOLDER.sub(put, body)
+        elif CF.PLACEHOLDER.search(body):
+            figerr.append('%s: manifest.json 없이 그림 placeholder 사용' % uid)
+        # ---- 그림 번호: 문서 순서대로 ({{fig:ID}} 와 기존 '그림 pre-n' 캡션 모두) ----
         mp = {}
-        for o in re.findall(r'<figcaption><b>그림 %s-(\d+)</b>' % re.escape(pre), body):
-            if o not in mp: k += 1; mp[o] = str(k)
+        for m in re.finditer(r'<figcaption><b>(?:\{\{fig:([\w-]+)\}\}|그림 %s-(\d+))</b>' % re.escape(pre), body):
+            if m.group(1):
+                if m.group(1) not in tokmap: k += 1; tokmap[m.group(1)] = str(k)
+            elif m.group(2) not in mp: k += 1; mp[m.group(2)] = str(k)
         if mp:
             body = re.sub(r'그림 %s-(\d+)(?!\d)' % re.escape(pre), lambda m: '\0%s\0' % mp.get(m.group(1), m.group(1)), body)
             body = re.sub(r'\0(\d+)\0', lambda m: '그림 %s-%s' % (pre, m.group(1)), body)
@@ -71,6 +110,10 @@ for ch in chapters:
         if meta.get('sum'): sums.append(clean(meta['sum']))
         for row in meta.get('traps', []):
             if len(row) >= 2: traps.append((clean(row[0]), clean(row[1]), ch.get('trap_label', ch['nav'])))
+    def tok(m):
+        if m.group(1) in tokmap: return '그림 %s-%s' % (pre, tokmap[m.group(1)])
+        figerr.append('%s: 그림 참조 {{fig:%s}}의 그림이 이 장 본문에 없음' % (ch['id'], m.group(1))); return m.group(0)
+    bodies = [CF.TOKEN.sub(tok, x) for x in bodies]; qz = [CF.TOKEN.sub(tok, x) for x in qz]
     sec = '<!-- ============ %s ============ -->\n\n<section id="%s">\n<h2><span class="n">%s</span>%s</h2>\n' % (ch['id'].upper(), ch['id'], ch['num'], ch['title'])
     sec += '<div class="sum"><b class="t">한 줄 요약</b>%s</div>\n' % ' '.join(sums)
     sec += '\n\n'.join(bodies) + '\n</section>\n'
@@ -79,6 +122,11 @@ for ch in chapters:
                       nav='    <li><a href="#%s">%s<small>%s</small></a></li>' % (ch['id'], ch['nav'], ch.get('nav_small', '')),
                       dl='    <dt>%s</dt><dd><a href="#%s">%s</a>%s</dd>' % (ch['nav'], ch['id'], ch['title'], (' · ' + ch['hero_dd']) if ch.get('hero_dd') else '')))
 if missing: sys.exit('ASSEMBLE: 조각 없음 %s' % missing)
+if figerr: sys.exit('ASSEMBLE: 그림 오류\n  - ' + '\n  - '.join(figerr))
+def dup_ids(s):
+    ids = re.findall(r'\sid="([^"]+)"', s); return sorted({i for i in ids if ids.count(i) > 1})
+def figtail():
+    return (' | FIG PENDING %d: %s' % (len(pending), ', '.join(pending[:12]))) if pending else ''
 TR = lambda rows: '\n'.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % t for t in rows)
 def add_css(head):
     if not css: return head
@@ -111,8 +159,9 @@ if splice:
         if b['traps'] and '<section id="traps">' in P:
             ts = P.index('<section id="traps">'); te = P.index('</table>', ts)
             P = P[:te] + TR(b['traps']) + '\n' + P[te:]
+    if dup_ids(P): sys.exit('ASSEMBLE: 중복 id %s (그림 조각 id 충돌 — 기존 페이지는 바꾸지 않음)' % dup_ids(P)[:10])
     open(page, 'w', encoding='utf-8').write(P)
-    print('ASSEMBLE: OK (splice)', page, n0, '->', len(P), 'chapters=%s' % [b['ch']['id'] for b in built]); sys.exit(0)
+    print('ASSEMBLE: OK (splice)', page, n0, '->', len(P), 'chapters=%s' % [b['ch']['id'] for b in built] + figtail()); sys.exit(0)
 
 T = open(tpl, encoding='utf-8').read()
 head = re.sub(r'<title>.*?</title>', '<title>%s 기말고사 총정리</title>' % plan['subject'], add_css(T[:T.index('<body')]), count=1)
@@ -133,5 +182,6 @@ out = [head, '<body data-page="%s">\n' % (plan['data_page'] + ('-preview-' + onl
        '\n</section>\n\n<section id="traps">\n<h2><span class="n">!</span>헷갈리는 것 모음</h2>\n<p class="sub">시험 직전 5분용</p>\n<div class="tbl"><table>\n<tr><th>이거랑</th><th>이거</th><th>장</th></tr>\n',
        TR(traps), '\n</table></div>\n</section>\n<footer>\n<p><a href="index.html">← 과목 목록으로 돌아가기</a></p>\n</footer>\n</main>\n\n</div>\n\n<script src="assets/common.js"></script>\n</body>\n</html>\n']
 r = ''.join(out)
+if dup_ids(r): sys.exit('ASSEMBLE: 중복 id %s (그림 조각 id 충돌)' % dup_ids(r)[:10])
 open(page, 'w', encoding='utf-8').write(r)
-print('ASSEMBLE: OK', page, len(r), 'chapters=%d quiz=%d traps=%d' % (len(built), r.count('class="q"'), len(traps)))
+print('ASSEMBLE: OK', page, len(r), 'chapters=%d quiz=%d traps=%d figures=%d' % (len(built), r.count('class="q"'), len(traps), r.count('data-fig="')) + figtail())

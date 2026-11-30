@@ -1,3 +1,4 @@
 # 워크플로우 중간 산출물·미리보기 (docs/MANUAL.md 5장)
 .work/
 _preview_*.html
+__pycache__/
