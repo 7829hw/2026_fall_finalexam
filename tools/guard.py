@@ -18,7 +18,7 @@ same('.formula', lambda t: re.findall(r'<div class="formula">(.*?)</div>', t, fl
 K = lambda t: collections.Counter(re.findall(r'<span class="k">(.*?)</span>', t, flags=re.S))
 if K(new) != K(old): errs.append('.k 빠짐 %s / 추가 %s' % (dict(K(old) - K(new)), dict(K(new) - K(old))))
 if new.count('class="q"') != old.count('class="q"'): errs.append('퀴즈 개수 변경')
-VOID = {'br', 'hr', 'img', 'meta', 'link', 'input', 'wbr'}
+VOID = {'br', 'hr', 'img', 'meta', 'link', 'input', 'wbr', 'source', 'col', 'area', 'base', 'embed', 'param', 'track'}
 class B(HTMLParser):
     def __init__(s): super().__init__(); s.st = []; s.bad = []
     def handle_starttag(s, t, a):
