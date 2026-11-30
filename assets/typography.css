@@ -1,0 +1,94 @@
+/* 기말고사 사이트의 읽기용 글자 크기. 그림 속 라벨은 도식별 스타일을 따른다. */
+:root {
+  --text-reading: 1.125rem;
+  --text-interface: 1rem;
+  --text-secondary: .9375rem;
+}
+
+body,
+.sum, .eg, .ex, .trap, .tip, .exam {
+  font-size: var(--text-reading);
+}
+
+.bar h1,
+.toggle,
+.nav,
+.hero dl,
+.how, .sub, .memo, .lec,
+table:where(:not(figure *)),
+.reading-table,
+.subj p, .subj .go {
+  font-size: var(--text-interface);
+}
+
+.nav li a small,
+.sum b.t, .eg::before, .ex::before, .lec b,
+pre:where(:not(figure *)), .out, .out::before, .formula,
+details.q summary::before, details.q .a::before,
+figure.dg figcaption, figure.fig figcaption, figcaption,
+footer, .subj .t .n, .subj ul li {
+  font-size: var(--text-secondary);
+}
+
+.hero .d {
+  font-size: clamp(1.875rem, 5vw, 2.625rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
+}
+
+h3, h4, .subj .t {
+  font-size: 1.25rem;
+}
+
+details.q summary::before {
+  width: 1.5em;
+  height: 1.5em;
+  line-height: 1.5;
+}
+
+main,
+main figcaption,
+.reading-table {
+  overflow-wrap: anywhere;
+}
+
+.out {
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+figure {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.bar h1 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  min-height: 56px;
+}
+
+@media (max-width: 600px) {
+  .bar {
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bar:has(#blankBtn) {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .bar:has(#blankBtn) h1 {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
