@@ -1,12 +1,13 @@
-"""그림 재구성 파이프라인 도구 (exam-units 워크플로우의 그림 단계, docs/MANUAL.md 5-6).
+"""그림 재구성 도구 (exam-units 워크플로우의 그림 단계, docs/MANUAL.md 5-6).
 usage:
-  python3 -I tools/check_figures.py validate <unitdir> [--refresh]    manifest.json 검증·정규화 → MANIFEST: OK. 쪽 해시는 처음 또는 --refresh(그림 탐색이 명세를 다시 확인함)일 때만 기록
-  python3 -I tools/check_figures.py merge-requests <unitdir>          figures/requests/*.json(본문 작성자·원자료 검증자·감사의 요청)을 manifest에 반영
-  python3 -I tools/check_figures.py state <workdir|unitdir> [--write] [--uid u01] [--json | --compact]   (--compact: 워크플로우용 짧은 형식)
-                                                                      그림별 상태·승격 등급·작업 묶음(batches). --write면 figures/progress.json 저장
-  python3 -I tools/check_figures.py stamp <unitdir> <fid> build|verify|review [--model m] [--note 글]
-                                                                      작성·검증·상위 검토 기록에 명세/원자료 쪽/조각 해시를 찍음(재사용 판단 근거)
-  python3 -I tools/check_figures.py extract <unitdir> <fid>           method=reuse 그림을 기존 섹션에서 조각으로 옮김(번호→{{fig:ID}}, id 접두). 검증은 따로
+  python3 -I tools/check_figures.py validate <unitdir> [--refresh]    manifest.json 검증·정규화 → MANIFEST: OK. 쪽 해시는 처음 또는 --refresh(그림 명세를 다시 확인함)일 때만 기록
+  python3 -I tools/check_figures.py merge-requests <unitdir>          figures/requests/*.json(본문 작성자의 new/fix/omit 요청)을 manifest에 반영
+  python3 -I tools/check_figures.py state <workdir|unitdir> [--write] [--uid u01] [--json | --compact]
+                                                                      그림별 상태와 작업 묶음(batches). --compact: 워크플로우용 짧은 형식
+  python3 -I tools/check_figures.py stamp <unitdir> <fid> [--model m] [--note 글] [--no-render]
+                                                                      자체 확인 기록: 정적 검사(check)와 렌더 검사(fig_render.js)를 직접 실행하고
+                                                                      결과·해시를 <fid>.build.json에 찍음. 둘 다 통과해야 verified
+  python3 -I tools/check_figures.py extract <unitdir> <fid>           method=reuse 그림을 기존 섹션에서 조각으로 옮김(번호→{{fig:ID}}, id 접두)
   python3 -I tools/check_figures.py check <unitdir> [fid ...]         그림 조각 정적 검사 → FIGCHECK: OK / N errors
   python3 -I tools/check_figures.py check --page <page.html>          조립된 페이지 검사(미해결 placeholder, 그림 ID 중복, 깨진 SVG 참조)
 
@@ -14,28 +15,23 @@ usage:
   manifest.json        {"uid", "chapter_id", "figures": [spec...]}  — 그림 명세. 본문 작성자와 그림 작성자가 함께 참조
   <fid>.html           <figure class="fig" data-fig="<fid>"> … <figcaption><b>{{fig:<fid>}}</b> 설명</figcaption></figure>
   <fid>.css            (선택) 이 그림 전용 CSS. 클래스 이름은 <fid>- 로 시작
-  <fid>.build.json     작성 기록 {spec_hash, page_hash, frag_hash, attempts, history[], escalated}
-  <fid>.verify.json    독립 검증 {status: pass|fail|unsure, checks{}, issues[{kind, detail}], must_checked[], ...} + 해시
-  <fid>.review.json    상위 모델(Opus) 의미 검토 {status, notes, ...} + 해시 (tier=opus 그림만)
+  <fid>.build.json     자체 확인 기록 {ok, errors, render, spec_hash, page_hash, frag_hash, attempts, history[]}
   requests/<who>.json  {"requests": [{kind: new|fix|omit, ...}]}  → merge-requests 후 requests/done/ 로 이동
   progress.json        state --write 결과(사람·재개용 요약, 판단은 항상 다시 계산)
-상태: omitted / todo(조각 없음) / stale(명세·원자료 쪽이 작성 뒤 바뀜) / built(검증 기록 없음 또는 조각이 검증 뒤 바뀜) /
-      failed / unsure / needs_review(tier=opus인데 상위 검토 없음) / review_failed / verified"""
+상태: omitted / todo(조각 없음) / stale(명세·원자료 쪽·조각이 기록 뒤 바뀜, 또는 기록 없음) / failed(자체 확인 실패) / verified
+  (예전 작업 폴더의 <fid>.verify.json이 pass이고 해시가 지금과 같으면 verified로 읽음)"""
 import hashlib, html, json, os, re, subprocess, sys, xml.etree.ElementTree as ET
 
-ID_RE = re.compile(r'^[a-z][a-z0-9]*-u\d{2,3}-fig\d{2,3}[a-z]?$')  # 01~ 탐색, 51~ 본문 작성자, 8r1~ 검증자 요청
+ID_RE = re.compile(r'^[a-z][a-z0-9]*-u\d{2,3}-fig\d{2,3}[a-z]?$')  # 01~ 명세, 51~ 본문 작성자 요청, 8x~ 검증자 추가
 TYPES = ['flowchart', 'architecture', 'class-diagram', 'directory-tree', 'lifecycle', 'state-diagram', 'mobile-screen',
          'ui-component', 'math', 'stat-graph', 'table', 'financial-statement', 'code-output', 'other']
 METHODS = ['svg', 'html-mockup', 'html-table', 'python-svg', 'python-graph', 'reuse']
 DIFF = ['low', 'mid', 'high']
 WEIGHT = {'low': 1, 'mid': 2, 'high': 4}
-BATCH_CAP, BATCH_MAX = 6, 6          # 한 Haiku 작성자 묶음: 난이도 가중치 합 6, 최대 6개
+BATCH_CAP, BATCH_MAX = 6, 6          # 한 그림 작성자 묶음: 난이도 가중치 합 6, 최대 6개
 REQUIRED = ['id', 'page', 'locator', 'type', 'title', 'purpose', 'method', 'difficulty']
 SPEC_KEYS = ['id', 'pdf', 'page', 'locator', 'type', 'title', 'purpose', 'must_text', 'must_numbers', 'elements', 'relations',
-             'arrows', 'axes', 'legend', 'data', 'method', 'difficulty', 'exam_critical', 'computed', 'reuse_from', 'feedback', 'placement']
-LAYOUT_KINDS = {'layout', 'overflow', 'clip', 'overlap', 'contrast', 'syntax', 'style', 'caption'}
-SEMANTIC_KINDS = {'semantic', 'data', 'relation', 'arrow', 'axis'}   # 의미 관계·데이터 오류 → Opus
-MINOR_KINDS = LAYOUT_KINDS | {'missing', 'text'}                      # 구성 요소·글자 누락: 첫 수리는 Haiku
+             'arrows', 'axes', 'legend', 'data', 'method', 'difficulty', 'reuse_from', 'feedback', 'placement']
 
 
 def jload(p, default=None):
@@ -95,19 +91,6 @@ def page_hash(ud, pdf, page):
     try: jsave(cp, cache)
     except Exception: pass
     return h
-
-
-# ---------- policy ----------
-def tier(f):
-    """상위 모델(Opus) 의미 검토가 필요한지 난이도·유형으로 미리 결정(이상 보고 여부와 무관)."""
-    why = []
-    if f.get('difficulty') == 'high': why.append('난이도 high')
-    if f.get('exam_critical') and f.get('difficulty') != 'low': why.append('그림 정확성이 시험 정답에 직접 영향(고난도)')  # 단순 그림은 Sonnet 원자료 대조가 의미를 확인
-    if f.get('type') in ('math', 'stat-graph', 'financial-statement') and f.get('difficulty') != 'low':
-        why.append('수학·통계·재무 도식(%s)' % f.get('type'))
-    if f.get('computed'): why.append('원자료 수치로 계산한 데이터')
-    if any(x.get('semantic') for x in f.get('feedback', []) or []): why.append('검증자가 의미 오류를 지적')
-    return ('opus', why) if why else ('haiku', [])
 
 
 def manifest(ud):
@@ -359,10 +342,7 @@ def unit_state(ud):
     out, src_changed = {}, []
     for f in figs:
         fid = f['id']; fd = figdir(ud)
-        tr, why = tier(f)
         b = jload(os.path.join(fd, fid + '.build.json'), {}) or {}
-        v = jload(os.path.join(fd, fid + '.verify.json'))
-        rv = jload(os.path.join(fd, fid + '.review.json'))
         sh, phh = spec_hash(f), page_hash(ud, f.get('pdf'), f.get('page'))  # 항상 현재 원자료로 다시 계산(캐시 키 = 크기·수정 시각)
         if f.get('page_hash') and f['page_hash'] != phh: src_changed.append(fid)
         exists = os.path.exists(os.path.join(fd, fid + '.html'))
@@ -370,32 +350,23 @@ def unit_state(ud):
         cur = lambda r: bool(r) and r.get('spec_hash') == sh and r.get('page_hash') == phh and r.get('frag_hash') == fh
         if f.get('placement') == 'omitted': st = 'omitted'
         elif not exists: st = 'todo'
-        elif b.get('spec_hash') != sh or b.get('page_hash') != phh or b.get('frag_hash') != fh: st = 'stale'  # 명세·원자료 변경 또는 작성 기록 없는 수정
-        elif not cur(v): st = 'built'
-        elif v.get('status') == 'fail': st = 'failed'
-        elif v.get('status') != 'pass': st = 'unsure'
-        elif tr == 'opus' and not cur(rv): st = 'needs_review'
-        elif tr == 'opus' and rv.get('status') != 'pass': st = 'review_failed'
-        else: st = 'verified'
-        issues = []
-        if st in ('failed', 'unsure') and v: issues = v.get('issues', [])
-        if st == 'review_failed' and rv: issues = rv.get('issues', []) or [{'kind': 'semantic', 'detail': rv.get('notes', '')}]
-        kinds = sorted({str(i.get('kind', '')).lower() for i in issues})
-        out[fid] = {'status': st, 'tier': tr, 'tier_reason': why, 'difficulty': f.get('difficulty'), 'type': f.get('type'),
-                    'method': f.get('method'), 'placement': f.get('placement'), 'placed': fid in ph,
+        elif 'ok' in b: st = ('verified' if b['ok'] else 'failed') if cur(b) else 'stale'
+        else:  # 예전 작업 폴더: 독립 검증 기록이 지금 조각과 맞으면 그대로 재사용
+            v = jload(os.path.join(fd, fid + '.verify.json'))
+            st = 'verified' if cur(v) and v.get('status') == 'pass' else 'stale'
+        out[fid] = {'status': st, 'difficulty': f.get('difficulty'), 'type': f.get('type'), 'method': f.get('method'),
+                    'placement': f.get('placement'), 'placed': fid in ph,
                     'attempts': b.get('attempts', 0) if b.get('basis', sh + phh) == sh + phh else 0, 'attempts_total': b.get('attempts_total', b.get('attempts', 0)),
-                    'escalated': bool(b.get('escalated')), 'issue_kinds': kinds,
-                    'semantic_issue': bool(set(kinds) & SEMANTIC_KINDS), 'layout_only': bool(kinds) and set(kinds) <= LAYOUT_KINDS, 'minor_only': bool(kinds) and set(kinds) <= MINOR_KINDS,
-                    'feedback_semantic': any(x.get('semantic') for x in f.get('feedback', []) or []), 'issues': issues[:8], 'requested_by': f.get('requested_by'),
-                    'page': f.get('page'), 'pdf': f.get('pdf')}
+                    'errors': (b.get('errors') or [])[:8] if st == 'failed' else [], 'feedback': [x.get('problem', '') for x in f.get('feedback', []) or []][-3:],
+                    'requested_by': f.get('requested_by'), 'page': f.get('page'), 'pdf': f.get('pdf')}
     if drafted:
         for fid, s in out.items():
             if s['placement'] != 'omitted' and not s['placed']:
                 errors.append('manifest 그림 %s가 본문에 배치되지 않음(배치하거나 omit 요청 필요)' % fid)
     counts = {}
     for s in out.values(): counts[s['status']] = counts.get(s['status'], 0) + 1
-    # 작성 묶음: todo/stale 그림을 가중치 기준으로 묶음(같은 단위·같은 PDF, 쪽 순서)
-    need = sorted([f for f in figs if out[f['id']]['status'] in ('todo', 'stale')], key=lambda f: (str(f.get('pdf')), pint(f.get('page'))))
+    # 작성 묶음: todo/stale/failed 그림을 가중치 기준으로 묶음(같은 단위·같은 PDF, 쪽 순서)
+    need = sorted([f for f in figs if out[f['id']]['status'] in ('todo', 'stale', 'failed')], key=lambda f: (str(f.get('pdf')), pint(f.get('page'))))
     batches, cur_b, w = [], [], 0
     for f in need:
         wt = WEIGHT.get(f.get('difficulty'), 2)
@@ -405,6 +376,50 @@ def unit_state(ud):
     done = all(s['status'] in ('verified', 'omitted') for s in out.values())
     return {'uid': uid, 'manifest': True, 'legacy': False, 'figures': out, 'errors': errors, 'pending_requests': len(pend),
             'counts': counts, 'batches': batches, 'source_changed': src_changed, 'ready': done and not errors and not pend}
+
+
+def render(ud, fid):
+    """fig_render.js로 390px 밝게·어둡게, 1280px 밝게 렌더 검사. (ok, 요약 줄, 스크린숏 폴더)"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    uid = os.path.basename(os.path.normpath(ud))
+    out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(ud))), 'shots', 'fig', uid)
+    try:
+        r = subprocess.run(['node', os.path.join(here, 'fig_render.js'), ud, out, fid], capture_output=True, text=True, timeout=180)
+    except Exception as e:
+        return None, 'FIGRENDER: 실행 못 함(%s)' % e, out
+    lines = [l for l in r.stdout.splitlines() if l.strip()]
+    bad = [l for l in lines if 'FAIL' in l][:6]
+    return r.returncode == 0, ' / '.join(bad + lines[-1:]) if lines else (r.stderr.strip()[-300:] or 'FIGRENDER: 출력 없음'), out
+
+
+def stamp(ud, f, model='', note='', render=True):
+    """자체 확인 기록. 정적 검사 + 렌더 검사를 직접 실행해 결과를 찍음(작성자의 보고를 믿지 않음)."""
+    fid = f['id']; fd = figdir(ud)
+    if not os.path.exists(os.path.join(fd, fid + '.html')): return False, 'STAMP: 조각 없음'
+    E, W = check_fragment(ud, f)
+    if not E:
+        l = run_lint(ud, fid)
+        if not l.startswith('LINT: OK'): E.append('%s: %s' % (fid, l))
+    rline, shots = 'skipped', None
+    if render and not E:
+        rok, rline, shots = render_fn(ud, fid)
+        if rok is False: E.append('렌더: ' + rline)
+    hs = {'spec_hash': spec_hash(f), 'page_hash': page_hash(ud, f.get('pdf'), f.get('page')), 'frag_hash': frag_hash(ud, fid)}
+    p = os.path.join(fd, fid + '.build.json'); b = jload(p, {}) or {}
+    basis = hs['spec_hash'] + hs['page_hash']
+    if b.get('basis') != basis: b['basis'] = basis; b['attempts'] = 0  # 명세·원자료가 바뀌면 시도 수를 새로 셈
+    b.update(hs); b['ok'] = not E; b['errors'] = E; b['warns'] = W[:10]; b['render'] = rline
+    b['attempts'] = b.get('attempts', 0) + 1; b['attempts_total'] = b.get('attempts_total', 0) + 1
+    b.setdefault('history', []).append({'model': model, 'note': note, 'attempt': b['attempts'], 'ok': not E})
+    jsave(p, b)
+    head = 'STAMP: OK %s' % fid if not E else 'STAMP: FAIL %s' % fid
+    tail = ('\nERROR ' + '\nERROR '.join(E)) if E else ''
+    tail += ('\nWARN  ' + '\nWARN  '.join(W)) if W else ''
+    tail += ('\n스크린숏: %s/%s-{m-light,m-dark,d-light}.png' % (shots, fid)) if shots else ''
+    return not E, head + ' (render: %s)' % rline + tail
+
+
+render_fn = render
 
 
 def main():
@@ -437,54 +452,21 @@ def main():
             for u, s in res.items():
                 base = W if len(res) == 1 and os.path.basename(os.path.normpath(W)) == u else os.path.join(W, 'units', u)
                 if s['manifest']: jsave(os.path.join(base, 'figures', 'progress.json'), s)
-        if '--compact' in a:  # 워크플로우가 에이전트를 거쳐 받는 짧은 형식(긴 JSON을 옮겨 적다 깨지는 것 방지)
-            # figures: fid → [status, tier, difficulty, attempts, flags] (flags: L=레이아웃 문제만, M=레이아웃·누락 문제만, S=의미 문제, F=검증자 의미 지적)
+        if '--compact' in a:  # 워크플로우가 에이전트를 거쳐 받는 짧은 형식: fid → [status, difficulty, attempts]
             res = {u: {'manifest': s['manifest'], 'ready': s['ready'], 'errors': s['errors'], 'pending_requests': s['pending_requests'],
-                       'figures': {k: [v['status'], v['tier'], v['difficulty'], v['attempts'],
-                                       ('L' if v['layout_only'] else '') + ('M' if v['minor_only'] else '') + ('S' if v['semantic_issue'] else '') + ('F' if v['feedback_semantic'] else '')]
-                                   for k, v in s['figures'].items()}} for u, s in res.items()}
+                       'batches': s['batches'], 'figures': {k: [v['status'], v['difficulty'], v['attempts']] for k, v in s['figures'].items()}}
+                   for u, s in res.items()}
             print(json.dumps(res, ensure_ascii=False, separators=(',', ':'))); sys.exit(0)
         print(json.dumps(res, ensure_ascii=False, indent=None if '--json' in a else 1)); sys.exit(0)
     if cmd == 'stamp':
-        ud, fid, kind = a[1], a[2], a[3]
+        ud, fid = a[1], a[2]
         model = a[a.index('--model') + 1] if '--model' in a else ''
         note = a[a.index('--note') + 1] if '--note' in a else ''
         m = manifest(ud) or {}
         f = next((x for x in m.get('figures', []) if x['id'] == fid), None)
         if not f: print('STAMP: manifest에 %s 없음' % fid); sys.exit(1)
-        fd = figdir(ud)
-        if not os.path.exists(os.path.join(fd, fid + '.html')): print('STAMP: 조각 없음'); sys.exit(1)
-        hs = {'spec_hash': spec_hash(f), 'page_hash': page_hash(ud, f.get('pdf'), f.get('page')), 'frag_hash': frag_hash(ud, fid)}
-        if kind == 'build':
-            p = os.path.join(fd, fid + '.build.json'); b = jload(p, {}) or {}
-            basis = hs['spec_hash'] + hs['page_hash']
-            if b.get('basis') != basis: b['basis'] = basis; b['attempts'] = 0  # 명세·원자료·검증자 지적이 바뀌면 시도 수를 새로 셈
-            b.update(hs); b['attempts'] = b.get('attempts', 0) + 1; b['attempts_total'] = b.get('attempts_total', 0) + 1
-            b.setdefault('history', []).append({'model': model, 'note': note, 'attempt': b['attempts']})
-            if model == 'opus': b['escalated'] = True
-            jsave(p, b)
-        elif kind in ('verify', 'review'):
-            p = os.path.join(fd, fid + ('.verify.json' if kind == 'verify' else '.review.json')); v = jload(p)
-            if not v or v.get('status') not in ('pass', 'fail', 'unsure'):
-                print('STAMP: %s 에 status(pass|fail|unsure)가 있는 검증 기록을 먼저 써야 함' % p); sys.exit(1)
-            if v['status'] == 'pass':
-                ck = v.get('checks') or {}
-                falses = [k for k, x in ck.items() if x is False]
-                miss = [str(x.get('item')) for x in (v.get('must_checked') or []) if isinstance(x, dict) and x.get('found') is False]
-                if kind == 'verify' and not ck: print('STAMP: pass에는 항목별 checks가 필요함'); sys.exit(1)
-                if falses or miss:
-                    print('STAMP: pass인데 false 항목 %s / 누락 %s — status를 fail로 고쳐야 함' % (falses, miss)); sys.exit(1)
-            b = jload(os.path.join(fd, fid + '.build.json'), {}) or {}
-            if b.get('frag_hash') != hs['frag_hash']:
-                print('STAMP: 조각이 작성 기록 뒤에 바뀜 — 작성자가 stamp build를 다시 해야 함'); sys.exit(1)
-            v.update(hs); v['model'] = model or v.get('model', '')
-            if note: v['note'] = note
-            jsave(p, v)
-            b.setdefault('history', []).append({'model': model, 'note': '%s %s %s' % (kind, v['status'], note), 'attempt': b.get('attempts', 0)})
-            jsave(os.path.join(fd, fid + '.build.json'), b)
-        else:
-            print('STAMP: kind는 build|verify|review'); sys.exit(2)
-        print('STAMP: OK', fid, kind, json.dumps(hs)); sys.exit(0)
+        ok, msg = stamp(ud, f, model, note, render='--no-render' not in a)
+        print(msg); sys.exit(0 if ok else 1)
     if cmd == 'check':
         if a[1] == '--page':
             t = read(a[2]); E = []

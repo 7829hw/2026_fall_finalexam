@@ -23,7 +23,8 @@ usage:
   - body.html의 <!-- FIGURE: <fid> --> 를 figures/<fid>.html 로 치환, figures/<fid>.css 를 페이지 <style>에 병합
   - 캡션·본문·퀴즈의 {{fig:<fid>}} 는 장 안 문서 순서대로 '그림 <fig_prefix>-k'로 번호를 매김(기존 인라인 그림과 섞여도 순서대로)
   - 조각 안 id가 '<fid>-'로 시작하지 않으면 접두를 붙이고 url(#…)/href="#…" 참조도 같이 바꿈. 조립 결과에 중복 id가 있으면 실패
-  - 실패: 잘못된 그림 ID, 조각 없음, 검증 안 된 그림(상태 verified/omitted가 아님), manifest 그림이 본문에 없음, 미해결 참조
+  - 실패: 잘못된 그림 ID, 조각 없음, 검증 안 된 그림(자체 확인 통과 = verified/omitted가 아님), manifest 그림이 본문에 없음, 미해결 참조
+  - 전체 조립·--splice는 단위마다 verify.json(status pass/issues, 내용 검증 1회 완료)이 있어야 함(--no-verify로 끔)
   - --only(미리보기)는 검증 전 그림도 허용: 조각이 있으면 넣고, 없으면 '그림 작성 중' 자리 표시. 마지막 줄에 FIG PENDING 개수
   - manifest가 없는 단위(기존 방식 초안)는 예전처럼 본문 안 그림을 그대로 씀"""
 import json, os, re, sys, html
@@ -61,7 +62,7 @@ if splice:
 
 ns_ids = CF.ns_ids
 
-missing, built, css, figerr, pending = [], [], [], [], []
+missing, built, css, figerr, pending, unverified = [], [], [], [], [], []
 for ch in chapters:
     pre = ch.get('fig_prefix', ch['num'].lstrip('0'))
     bodies, qz, sums, traps, k = [], [], [], [], 0
@@ -70,6 +71,8 @@ for ch in chapters:
         d = os.path.join(W, 'units', uid)
         body, quiz = rd(os.path.join(d, 'body.html')), rd(os.path.join(d, 'quiz.html'))
         if not body: missing.append(uid + '/body.html')
+        if not only and '--no-verify' not in sys.argv[1:] and (json.load(open(os.path.join(d, 'verify.json'), encoding='utf-8')) if os.path.exists(os.path.join(d, 'verify.json')) else {}).get('status') not in ('pass', 'issues'):
+            unverified.append(uid)
         meta = json.load(open(os.path.join(d, 'meta.json'), encoding='utf-8')) if os.path.exists(os.path.join(d, 'meta.json')) else {}
         if rd(os.path.join(d, 'style.css')): css.append('/* %s */\n%s' % (uid, rd(os.path.join(d, 'style.css'))))
         # ---- 그림 조각 치환 ----
@@ -86,7 +89,7 @@ for ch in chapters:
                 frag = rd(os.path.join(d, 'figures', fid + '.html'))
                 if s['status'] not in ('verified',):
                     if not only:
-                        figerr.append('%s: 그림 %s 상태 %s (검증 통과 전에는 조립 불가)' % (uid, fid, s['status'])); return m.group(0)
+                        figerr.append('%s: 그림 %s 상태 %s (자체 확인 통과 전에는 조립 불가)' % (uid, fid, s['status'])); return m.group(0)
                     pending.append('%s %s' % (fid, s['status']))
                     if not frag:
                         return '<figure class="fig" data-fig="%s" data-pending="1"><div class="cap">그림 작성 중: %s</div><figcaption><b>{{fig:%s}}</b> (작성 중)</figcaption></figure>' % (fid, fid, fid)
@@ -122,6 +125,7 @@ for ch in chapters:
                       nav='    <li><a href="#%s">%s<small>%s</small></a></li>' % (ch['id'], ch['nav'], ch.get('nav_small', '')),
                       dl='    <dt>%s</dt><dd><a href="#%s">%s</a>%s</dd>' % (ch['nav'], ch['id'], ch['title'], (' · ' + ch['hero_dd']) if ch.get('hero_dd') else '')))
 if missing: sys.exit('ASSEMBLE: 조각 없음 %s' % missing)
+if unverified: sys.exit('ASSEMBLE: 내용 검증(verify.json pass/issues)이 끝나지 않은 단위 %s' % unverified)
 if figerr: sys.exit('ASSEMBLE: 그림 오류\n  - ' + '\n  - '.join(figerr))
 def dup_ids(s):
     ids = re.findall(r'\sid="([^"]+)"', s); return sorted({i for i in ids if ids.count(i) > 1})

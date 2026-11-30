@@ -1,4 +1,4 @@
-"""그림 파이프라인 도구 테스트: check_figures.py / assemble.py(그림 placeholder) / wf_state.py / quiz_items.py.
+"""도구 테스트: check_figures.py / assemble.py(그림 placeholder) / wf_state.py / pdf_prep.py / unit_check.py / autocheck.py / apply_edits.py / wf_cost.py.
 실행: python3 -m pytest -q tools/tests   (또는 python3 -m unittest discover tools/tests)
 fig_render.js 테스트는 Playwright·Chromium이 있을 때만 실행."""
 import json, os, shutil, subprocess, sys, tempfile, unittest
@@ -15,7 +15,7 @@ def make_pdf(path, pages):
     objs = ['<< /Type /Catalog /Pages 2 0 R >>', None, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
     kids = []
     for text in pages:
-        stream = 'BT /F1 24 Tf 72 720 Td (%s) Tj ET' % text
+        stream = 'BT /F1 24 Tf 26 TL 72 720 Td %s ET' % ' '.join('(%s) Tj T*' % l for l in text.split('\n'))   # 줄마다 한 줄
         objs.append('<< /Length %d >>\nstream\n%s\nendstream' % (len(stream), stream))
         objs.append('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents %d 0 R /Resources << /Font << /F1 3 0 R >> >> >>' % (len(objs)))
         kids.append(len(objs))
@@ -66,6 +66,7 @@ class Fixture:
             (u / 'quiz.html').write_text('<details class="q"><summary>순서는?</summary><div class="a">onCreate → onStart</div></details>', encoding='utf-8')
             (u / 'meta.json').write_text(json.dumps({'sum': '요약', 'traps': [['a', 'b']]}, ensure_ascii=False), encoding='utf-8')
             (u / 'draft.json').write_text('{"status": "done"}', encoding='utf-8')
+            (u / 'verify.json').write_text('{"status": "pass", "fixed": [], "unresolved": []}', encoding='utf-8')
         # u02 = 기존 방식(본문 안 인라인 그림, manifest 없음)
         (self.u2 / 'body.html').write_text('<h3>12-3 기존</h3>\n<p>그림 12-1처럼 된다.</p>\n<figure class="fig"><div class="box">old</div><figcaption><b>그림 12-1</b> 기존 그림</figcaption></figure>\n', encoding='utf-8')
 
@@ -82,13 +83,8 @@ class Fixture:
         (self.u1 / 'figures' / (fid + '.html')).write_text(html if html is not None else GOOD_SVG.format(fid=fid), encoding='utf-8')
         if css is not None: (self.u1 / 'figures' / (fid + '.css')).write_text(css, encoding='utf-8')
 
-    def verify(self, fid, status='pass', kind='verify', issues=None):
-        name = fid + ('.verify.json' if kind == 'verify' else '.review.json')
-        (self.u1 / 'figures' / name).write_text(json.dumps({'status': status, 'issues': issues or [], 'checks': {'semantic': status == 'pass'}}), encoding='utf-8')
-        return py(TOOLS / 'check_figures.py', 'stamp', self.u1, fid, kind, '--model', 'opus' if kind == 'review' else 'haiku')
-
     def build(self, fid, model='haiku'):
-        return py(TOOLS / 'check_figures.py', 'stamp', self.u1, fid, 'build', '--model', model, '--note', 't')
+        return py(TOOLS / 'check_figures.py', 'stamp', self.u1, fid, '--model', model, '--note', 't', '--no-render')
 
     def state(self):
         return CF.unit_state(str(self.u1))
@@ -129,25 +125,45 @@ class FigureToolTests(unittest.TestCase):
         self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'todo')
         self.f.frag(fid)
-        self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')          # 조각은 있지만 작성 기록 없음
+        self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')          # 조각은 있지만 자체 확인 기록 없음
         self.assertIn('STAMP: OK', self.f.build(fid).stdout)
-        self.assertEqual(self.f.state()['figures'][fid]['status'], 'built')
-        self.assertIn('STAMP: OK', self.f.verify(fid, 'pass').stdout)
-        s = self.f.state()
-        self.assertEqual(s['figures'][fid]['status'], 'verified'); self.assertTrue(s['ready'] is False or s['ready'] is True)
-        # 조각이 검증 뒤 바뀌면 다시 검증 필요(오래된 검증 기록 재사용 금지)
+        self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
+        # 조각이 기록 뒤 바뀌면 다시 확인 필요(오래된 기록 재사용 금지)
         self.f.frag(fid, GOOD_SVG.format(fid=fid).replace('onStart</text>', 'onStart </text>'))
-        r = self.f.verify(fid, 'pass')
-        self.assertIn('작성 기록 뒤에 바뀜', r.stdout)                                   # 작성자가 stamp하지 않은 변경은 검증 stamp 거부
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')
-        self.f.build(fid); self.assertEqual(self.f.state()['figures'][fid]['status'], 'built')
-        self.f.verify(fid, 'pass'); self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
+        self.f.build(fid); self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
         self.assertEqual(self.f.state()['figures'][fid]['attempts'], 2)
+
+    def test_stamp_runs_checks_and_records_failure(self):
+        fid = 'ch12-u01-fig01'
+        self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
+        self.f.frag(fid, GOOD_SVG.format(fid=fid).replace('var(--ink)"/>', '#123456"/>', 1))
+        r = self.f.build(fid)
+        self.assertIn('STAMP: FAIL', r.stdout); self.assertIn('색은 var', r.stdout); self.assertNotEqual(r.returncode, 0)
+        s = self.f.state()['figures'][fid]
+        self.assertEqual(s['status'], 'failed'); self.assertTrue(s['errors'])
+        st = self.f.state()
+        self.assertEqual(st['batches'], [[fid]])                                      # 실패한 그림은 다시 작업 묶음에
+        self.f.frag(fid); self.assertIn('STAMP: OK', self.f.build(fid).stdout)
+        self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
+
+    def test_legacy_verify_record_is_reused(self):
+        """예전 작업 폴더: 작성 기록(ok 없음) + 지금 조각과 해시가 같은 verify.json pass → verified."""
+        fid = 'ch12-u01-fig01'
+        self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
+        self.f.frag(fid); self.f.build(fid)
+        bp = self.f.u1 / 'figures' / (fid + '.build.json'); b = json.loads(bp.read_text(encoding='utf-8'))
+        hs = {k: b[k] for k in ('spec_hash', 'page_hash', 'frag_hash')}
+        for k in ('ok', 'errors', 'warns', 'render'): b.pop(k)
+        bp.write_text(json.dumps(b), encoding='utf-8')
+        self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')
+        (self.f.u1 / 'figures' / (fid + '.verify.json')).write_text(json.dumps({'status': 'pass', **hs}), encoding='utf-8')
+        self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
 
     def test_source_change_detected(self):
         fid = 'ch12-u01-fig01'
         self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        self.f.frag(fid); self.f.build(fid); self.f.verify(fid)
+        self.f.frag(fid); self.f.build(fid)
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
         os.utime(self.f.pdf, (1, 1))  # 같은 내용·다른 시각 → 해시는 같아야 함(재사용)
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
@@ -158,36 +174,9 @@ class FigureToolTests(unittest.TestCase):
     def test_other_page_change_keeps_figure(self):
         fid = 'ch12-u01-fig01'
         self.f.manifest([self.f.spec(fid, page=1)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        self.f.frag(fid); self.f.build(fid); self.f.verify(fid)
+        self.f.frag(fid); self.f.build(fid)
         make_pdf(self.f.pdf, ['Lifecycle page one', 'Second page EDITED', 'Third page'])   # 다른 쪽만 바뀜
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
-
-    def test_tier_and_review(self):
-        hard = 'ch12-u01-fig02'
-        self.f.manifest([self.f.spec('ch12-u01-fig01'), self.f.spec(hard, type='stat-graph', difficulty='mid', computed=True)])
-        py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        s = self.f.state()['figures']
-        self.assertEqual(s['ch12-u01-fig01']['tier'], 'haiku'); self.assertEqual(s[hard]['tier'], 'opus')
-        self.assertEqual(CF.tier({'exam_critical': True, 'difficulty': 'low', 'type': 'mobile-screen'})[0], 'haiku')   # 단순 그림은 사전 상위 검토 안 함
-        self.assertEqual(CF.tier({'exam_critical': True, 'difficulty': 'mid', 'type': 'mobile-screen'})[0], 'opus')
-        self.f.frag(hard); self.f.build(hard); self.f.verify(hard, 'pass')
-        self.assertEqual(self.f.state()['figures'][hard]['status'], 'needs_review')   # Haiku 통과만으로 성공 아님
-        self.f.verify(hard, 'fail', kind='review', issues=[{'kind': 'data', 'detail': '평균 틀림'}])
-        st = self.f.state()['figures'][hard]
-        self.assertEqual(st['status'], 'review_failed'); self.assertTrue(st['semantic_issue'])
-        self.f.verify(hard, 'pass', kind='review')
-        self.assertEqual(self.f.state()['figures'][hard]['status'], 'verified')
-
-    def test_failed_issue_classification(self):
-        fid = 'ch12-u01-fig01'
-        self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        self.f.frag(fid); self.f.build(fid); self.f.verify(fid, 'fail', issues=[{'kind': 'overflow', 'detail': 'x'}])
-        s = self.f.state()['figures'][fid]
-        self.assertEqual(s['status'], 'failed'); self.assertTrue(s['layout_only']); self.assertFalse(s['semantic_issue'])
-        self.f.verify(fid, 'fail', issues=[{'kind': 'arrow', 'detail': '방향 반대'}])
-        s = self.f.state()['figures'][fid]
-        self.assertFalse(s['layout_only']); self.assertTrue(s['semantic_issue'])
-        self.f.verify(fid, 'unsure'); self.assertEqual(self.f.state()['figures'][fid]['status'], 'unsure')
 
     def test_merge_requests(self):
         self.f.manifest([self.f.spec('ch12-u01-fig01'), self.f.spec('ch12-u01-fig02')]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
@@ -204,13 +193,13 @@ class FigureToolTests(unittest.TestCase):
         self.assertEqual(s['pending_requests'], 0)
         self.assertIn('ch12-u01-fig51', s['figures'])
         self.assertEqual(s['figures']['ch12-u01-fig02']['status'], 'omitted')
-        self.assertTrue(s['figures']['ch12-u01-fig01']['feedback_semantic']); self.assertEqual(s['figures']['ch12-u01-fig01']['tier'], 'opus')
+        self.assertEqual(s['figures']['ch12-u01-fig01']['feedback'], ['화살표'])
         self.assertTrue((rq / 'done' / 'draft.1.json').exists())
 
     def test_fix_request_invalidates_verified_figure(self):
         fid = 'ch12-u01-fig01'
         self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        self.f.frag(fid); self.f.build(fid); self.f.verify(fid)
+        self.f.frag(fid); self.f.build(fid)
         rq = self.f.u1 / 'figures' / 'requests'; rq.mkdir()
         (rq / 'verify-r1.json').write_text(json.dumps({'requests': [{'kind': 'fix', 'id': fid, 'problem': '순서 반대', 'semantic': True}]}), encoding='utf-8')
         py(TOOLS / 'check_figures.py', 'merge-requests', self.f.u1)
@@ -228,19 +217,6 @@ class FigureToolTests(unittest.TestCase):
         s = self.f.state()                                     # 예외 없이 계산됨
         self.assertNotIn('ch12-u01-fig811', s['figures']); self.assertIn('ch12-u01-fig812', s['figures'])
         self.assertEqual(json.loads(py(TOOLS / 'wf_state.py', self.f.W).stdout)['units']['u01']['figures']['manifest'], True)
-
-    def test_stamp_rejects_pass_with_false_checks(self):
-        fid = 'ch12-u01-fig01'
-        self.f.manifest([self.f.spec(fid)]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        self.f.frag(fid); self.f.build(fid)
-        vp = self.f.u1 / 'figures' / (fid + '.verify.json')
-        vp.write_text(json.dumps({'status': 'pass', 'checks': {'semantic': True, 'dark': False}}), encoding='utf-8')
-        self.assertIn('pass인데 false 항목', py(TOOLS / 'check_figures.py', 'stamp', self.f.u1, fid, 'verify').stdout)
-        vp.write_text(json.dumps({'status': 'pass', 'checks': {'semantic': True}, 'must_checked': [{'item': 'onStart', 'found': False}]}), encoding='utf-8')
-        self.assertIn('누락', py(TOOLS / 'check_figures.py', 'stamp', self.f.u1, fid, 'verify').stdout)
-        vp.write_text(json.dumps({'status': 'pass', 'checks': {}}), encoding='utf-8')
-        self.assertIn('checks가 필요', py(TOOLS / 'check_figures.py', 'stamp', self.f.u1, fid, 'verify').stdout)
-        self.assertEqual(self.f.state()['figures'][fid]['status'], 'built')
 
     def test_attempts_reset_when_spec_changes(self):
         fid = 'ch12-u01-fig01'
@@ -268,7 +244,7 @@ class FigureToolTests(unittest.TestCase):
         fid = 'ch12-u01-fig01'
         self.f.manifest([self.f.spec(fid, method='python-graph')]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
         self.f.frag(fid); (self.f.u1 / 'figures' / 'src').mkdir(); (self.f.u1 / 'figures' / 'src' / (fid + '.py')).write_text('print(1)')
-        self.f.build(fid); self.f.verify(fid)
+        self.f.build(fid)
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'verified')
         (self.f.u1 / 'figures' / 'src' / (fid + '.py')).write_text('print(2)')
         self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')
@@ -276,15 +252,16 @@ class FigureToolTests(unittest.TestCase):
     def test_compact_state_formats(self):
         ids = ['ch12-u01-fig%02d' % i for i in range(1, 21)]
         self.f.manifest([self.f.spec(i) for i in ids]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
-        self.f.frag(ids[0]); self.f.build(ids[0]); self.f.verify(ids[0], 'fail', issues=[{'kind': 'overflow'}])
+        self.f.frag(ids[0], GOOD_SVG.format(fid=ids[0]).replace('viewBox="0 0 200 60" ', '')); self.f.build(ids[0])
         full = py(TOOLS / 'check_figures.py', 'state', self.f.u1, '--json').stdout
         comp = py(TOOLS / 'check_figures.py', 'state', self.f.u1, '--compact').stdout
-        self.assertLess(len(comp) * 4, len(full))                                  # 에이전트가 옮겨 적는 크기를 크게 줄임
+        self.assertLess(len(comp) * 3, len(full))                                  # 에이전트가 옮겨 적는 크기를 크게 줄임
         c = json.loads(comp)['u01']
-        self.assertEqual(c['figures'][ids[0]], ['failed', 'haiku', 'low', 1, 'LM']); self.assertEqual(c['figures'][ids[1]][0], 'todo')
+        self.assertEqual(c['figures'][ids[0]], ['failed', 'low', 1]); self.assertEqual(c['figures'][ids[1]][0], 'todo')
+        self.assertEqual(c['batches'][0][0], ids[0])
         w = json.loads(py(TOOLS / 'wf_state.py', self.f.W, '--compact').stdout)
-        self.assertEqual(set(w['units']['u01']['figures']), {'manifest', 'legacy', 'ready', 'errors', 'need_work', 'source_changed'})
-        self.assertIn('draft', w['units']['u01']); self.assertIn('figures_ready', w)
+        self.assertEqual(set(w['units']['u01']['figures']), {'manifest', 'ready', 'errors', 'pending_requests', 'need_work', 'batches', 'source_changed'})
+        self.assertIn('draft', w['units']['u01']); self.assertIn('verify', w['units']['u01']); self.assertIn('ready', w)
 
     # ---- static checks ----
     def test_fragment_static_checks(self):
@@ -321,7 +298,7 @@ class FigureToolTests(unittest.TestCase):
     def _ready(self, figs, place=None, body_extra=''):
         self.f.manifest([self.f.spec(i) for i in figs]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
         for i in figs:
-            self.f.frag(i); self.f.build(i); self.f.verify(i)
+            self.f.frag(i); self.f.build(i)
         place = figs if place is None else place
         body = '<h3>12-1 시작</h3>\n<p>{{fig:%s}}처럼 시작한다.</p>\n' % place[0] + ''.join('<p>안내 문장이다.</p>\n<!-- FIGURE: %s -->\n' % i for i in place) + body_extra
         (self.f.u1 / 'body.html').write_text(body, encoding='utf-8')
@@ -353,12 +330,12 @@ class FigureToolTests(unittest.TestCase):
         (self.f.u1 / 'body.html').write_text(body + '<!-- FIGURE: ch12-u01-fig99 -->\n', encoding='utf-8')
         r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('manifest에 없음(잘못된 ID)', r.stderr); self.assertFalse(out.exists())
         (self.f.u1 / 'body.html').write_text(body, encoding='utf-8')
-        (self.f.u1 / 'figures' / 'ch12-u01-fig01.verify.json').unlink()
-        r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('상태 built', r.stderr)
-        self.f.verify('ch12-u01-fig01')
+        (self.f.u1 / 'figures' / 'ch12-u01-fig01.build.json').unlink()
+        r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('상태 stale', r.stderr)
+        self.f.build('ch12-u01-fig01')
         (self.f.u1 / 'figures' / 'ch12-u01-fig01.html').unlink()
         r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('상태 todo', r.stderr)
-        self.f.frag('ch12-u01-fig01'); self.f.build('ch12-u01-fig01'); self.f.verify('ch12-u01-fig01')
+        self.f.frag('ch12-u01-fig01'); self.f.build('ch12-u01-fig01')
         (self.f.u1 / 'body.html').write_text('<h3>12-1 시작</h3><p>본문이다.</p>', encoding='utf-8')
         (self.f.u1 / 'quiz.html').write_text('', encoding='utf-8')
         r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('배치되지 않음', r.stderr)
@@ -371,6 +348,11 @@ class FigureToolTests(unittest.TestCase):
         r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('이 장 본문에 없음', r.stderr)   # 생략한 그림을 가리키는 참조
         (self.f.u1 / 'body.html').write_text('<h3>12-1 시작</h3><p>본문이다.</p>', encoding='utf-8')
         r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('ASSEMBLE: OK', r.stdout, r.stderr)
+        # 내용 검증(verify.json)이 끝나지 않은 단위가 있으면 조립하지 않음
+        (self.f.u2 / 'verify.json').write_text('{"status": "incomplete"}', encoding='utf-8')
+        r = py(TOOLS / 'assemble.py', self.f.W, out); self.assertIn('내용 검증', r.stderr)
+        (self.f.u2 / 'verify.json').write_text('{"status": "issues", "unresolved": ["x"]}', encoding='utf-8')
+        self.assertIn('ASSEMBLE: OK', py(TOOLS / 'assemble.py', self.f.W, out).stdout)
 
     def test_assemble_only_preview_is_lenient(self):
         self.f.manifest([self.f.spec('ch12-u01-fig01'), self.f.spec('ch12-u01-fig02')]); py(TOOLS / 'check_figures.py', 'validate', self.f.u1)
@@ -387,7 +369,9 @@ class FigureToolTests(unittest.TestCase):
         a, b = 'ch12-u01-fig01', 'ch12-u01-fig02'
         self._ready([a, b])
         for fid in (a, b):  # 접두 없는 같은 id를 쓴 두 조각 → 조립 때 접두를 붙여 충돌 해소
-            self.f.frag(fid, GOOD_SVG.format(fid=fid).replace('%s-ar' % fid, 'ar')); self.f.build(fid); self.f.verify(fid)
+            self.f.frag(fid, GOOD_SVG.format(fid=fid).replace('%s-ar' % fid, 'ar')); self.f.build(fid)
+            bp = self.f.u1 / 'figures' / (fid + '.build.json'); bj = json.loads(bp.read_text(encoding='utf-8'))
+            bj['ok'] = True; bp.write_text(json.dumps(bj), encoding='utf-8')   # 예전 조각(재사용 등)처럼 접두 없는 id가 기록된 경우
         out = self.f.tmp / 'page.html'
         r = py(TOOLS / 'assemble.py', self.f.W, out)
         self.assertIn('ASSEMBLE: OK', r.stdout, r.stderr)
@@ -402,7 +386,7 @@ class FigureToolTests(unittest.TestCase):
         fid = 'ch12-u01-fig01'
         self._ready([fid])
         self.f.frag(fid, GOOD_SVG.format(fid=fid).replace('<svg', '<div class="%s-wrap"></div><svg' % fid), css='.%s-wrap{border:1px solid var(--line)}' % fid)
-        self.f.build(fid); self.f.verify(fid)
+        self.f.build(fid)
         out = self.f.tmp / 'page.html'
         self.assertIn('ASSEMBLE: OK', py(TOOLS / 'assemble.py', self.f.W, out).stdout)
         t = out.read_text(encoding='utf-8')
@@ -448,11 +432,12 @@ class FigureToolTests(unittest.TestCase):
         st = json.loads(py(TOOLS / 'wf_state.py', self.f.W).stdout)
         self.assertTrue(st['units']['u01']['figures']['ready']); self.assertTrue(st['units']['u02']['figures']['legacy'])
         self.assertTrue(st['figures_ready'])
-        (self.f.u1 / 'figures' / 'ch12-u01-fig01.verify.json').unlink()
+        self.assertTrue(st['ready'])
+        (self.f.u1 / 'figures' / 'ch12-u01-fig01.build.json').unlink()
         st = json.loads(py(TOOLS / 'wf_state.py', self.f.W).stdout)
-        self.assertFalse(st['figures_ready']); self.assertEqual(st['units']['u01']['figures']['need_work'], ['ch12-u01-fig01'])
+        self.assertFalse(st['figures_ready']); self.assertFalse(st['ready']); self.assertEqual(st['units']['u01']['figures']['need_work'], ['ch12-u01-fig01'])
         st2 = json.loads(py(TOOLS / 'check_figures.py', 'state', self.f.W, '--write', '--json').stdout)
-        self.assertEqual(st2['u01']['figures']['ch12-u01-fig01']['status'], 'built')
+        self.assertEqual(st2['u01']['figures']['ch12-u01-fig01']['status'], 'stale')
         self.assertTrue((self.f.u1 / 'figures' / 'progress.json').exists())
 
     def test_extract_reuse(self):
@@ -463,7 +448,7 @@ class FigureToolTests(unittest.TestCase):
         r = py(TOOLS / 'check_figures.py', 'extract', self.f.u1, fid); self.assertIn('EXTRACT: OK', r.stdout, r.stdout)
         t = (self.f.u1 / 'figures' / (fid + '.html')).read_text(encoding='utf-8')
         self.assertIn('data-fig="%s"' % fid, t); self.assertIn('<b>{{fig:%s}}</b> 옛 그림' % fid, t); self.assertIn('url(#%s-m1)' % fid, t)
-        self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')   # 재사용해도 검증은 다시
+        self.assertEqual(self.f.state()['figures'][fid]['status'], 'stale')   # 재사용해도 자체 확인은 다시
 
     @unittest.skipUnless(shutil.which('node'), 'node 필요')
     def test_fig_render(self):
@@ -478,39 +463,13 @@ class FigureToolTests(unittest.TestCase):
         self.assertIn('FAIL %s' % b, r.stdout); self.assertIn('viewBox 밖으로 잘림', r.stdout)
         self.assertTrue((out / ('%s-m-dark.png' % a)).exists())
         self.assertIn('FIGRENDER: ', r.stdout); self.assertNotEqual(r.returncode, 0)
+        # stamp는 렌더 검사를 직접 실행: 넓은 그림은 failed, 정상 그림은 verified
+        sa = py(TOOLS / 'check_figures.py', 'stamp', self.f.u1, a); sb = py(TOOLS / 'check_figures.py', 'stamp', self.f.u1, b)
+        self.assertIn('STAMP: OK', sa.stdout, sa.stdout); self.assertIn('스크린숏', sa.stdout)
+        self.assertIn('STAMP: FAIL', sb.stdout, sb.stdout); self.assertIn('렌더', sb.stdout)
+        st = self.f.state()['figures']
+        self.assertEqual((st[a]['status'], st[b]['status']), ('verified', 'failed'))
         for p in ROOT.glob('_preview_fig_wd_u01.html'): p.unlink()
-
-
-class QuizItemTests(unittest.TestCase):
-    def run_q(self, html, *a):
-        d = Path(tempfile.mkdtemp()); p = d / 'p.html'; p.write_text(html, encoding='utf-8')
-        r = py(TOOLS / 'quiz_items.py', p, '--json', *a)
-        shutil.rmtree(d); return json.loads(r.stdout)['items']
-
-    def test_ids_stable_and_tiers(self):
-        h = '''<section id="quiz"><h3>7장 · 리소스</h3>
-<details class="q"><summary>리소스 폴더 이름 규칙에서 빈칸에 들어갈 말은?</summary><div class="a">소문자</div></details>
-<details class="q"><summary>표본 평균이 50, 표준편차가 10, n=25일 때 표준오차는?</summary><div class="a">2</div></details>
-<details class="q"><summary>출력 결과는?<pre>print(1+1)</pre></summary><div class="a">2</div></details>
-<details class="q"><summary>다음 논증이 타당한 이유는?</summary><div class="a">전제가 참이면 결론도 참</div></details>
-<details class="q"><summary>틀린 것은? <ol class="opt"><li>a</li><li>b</li></ol></summary><div class="a">② – b</div></details>
-<details class="q"><summary>정답이 여러 개일 수 있는 것을 모두 고르면?</summary><div class="a">①③</div></details>
-</section><section id="ch1"><h3>01-1 기초</h3><details class="q"><summary>차변과 대변의 금액은?</summary><div class="a">100원</div></details></section>'''
-        it = self.run_q(h)
-        self.assertEqual(len(it), 7)
-        self.assertEqual(len({i['qid'] for i in it}), 7)
-        self.assertEqual([i['rule_tier'] for i in it], ['haiku', 'opus', 'opus', 'opus', 'unsure', 'opus', 'opus'])
-        self.assertEqual(it[0]['group'], '7장 · 리소스'); self.assertEqual(it[6]['section'], 'ch1')
-        self.assertEqual([i['qid'] for i in self.run_q(h)], [i['qid'] for i in it])          # 같은 입력 = 같은 ID
-        it2 = self.run_q(h.replace('<div class="a">2</div></details>\n<details class="q"><summary>출력', '<div class="a">3</div></details>\n<details class="q"><summary>출력'))
-        self.assertNotEqual(it2[1]['qid'], it[1]['qid']); self.assertEqual(it2[0]['qid'], it[0]['qid'])  # 내용이 바뀐 문제만 새 ID
-
-    def test_existing_pages_have_unique_ids(self):
-        for f in ('mobileappprogramming_finalexam.html', 'datascience_finalexam.html', 'accounting_finalexam.html'):
-            r = py(TOOLS / 'quiz_items.py', ROOT / f, '--json')
-            d = json.loads(r.stdout)
-            self.assertEqual(d['duplicates'], [], f)
-            self.assertEqual(len(d['items']), (ROOT / f).read_text(encoding='utf-8').count('<details class="q">'), f)
 
 
 class ExistingPagesTests(unittest.TestCase):

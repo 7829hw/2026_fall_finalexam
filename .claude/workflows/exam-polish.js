@@ -1,11 +1,11 @@
 export const meta = {
   name: 'exam-polish',
-  description: '기존 시험 노트의 말투·서술 방식을 단일 통합 에이전트(Opus)가 처음부터 끝까지 통일. split → view/Edit → 단위마다 GUARD: OK → join',
-  whenToUse: '노트 전체의 문체·서술 방식을 voice_sheet 기준으로 맞출 때. exam-build/exam-update가 Phase 4로도 호출',
+  description: '(선택) 기존 시험 노트의 말투·서술 방식을 단일 통합 에이전트(Opus)가 처음부터 끝까지 통일. split → view/Edit → 섹션마다 GUARD: OK → join → 자동 검사',
+  whenToUse: '사용자가 노트 전체의 문체 통합을 명시적으로 요청할 때만. exam-build/exam-update는 이 워크플로우를 부르지 않음(본문 작성 단계에서 voice sheet를 따름)',
   phases: [
     { title: 'Prepare', detail: 'split_sections로 섹션 파일 분리, 원본 사본·프로필 저장(재개 시 그대로 사용)', model: 'haiku' },
     { title: 'Integrate', detail: '통합 에이전트 하나가 전체 섹션을 순서대로 말투 → 서술 방식 두 단계로 통일', model: 'opus' },
-    { title: 'Check', detail: '모든 섹션 guard 재실행(Haiku), OK일 때만 join, tonelint·factdiff·lint. guard 실패 섹션은 Opus가 복구 — 혼합이라 model 미지정' },
+    { title: 'Check', detail: '모든 섹션 guard 재실행, 모두 OK일 때만 join, autocheck.py(factdiff 포함)', model: 'haiku' },
   ],
 }
 
@@ -34,8 +34,8 @@ const INTEG = { type: 'object', properties: {
 const CHECK = { type: 'object', properties: {
   all_guard_ok: { type: 'boolean' }, joined: { type: 'boolean' },
   guard: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, first_line: { type: 'string' }, errors: { type: 'string' } }, required: ['id', 'first_line'] } },
-  tonelint: { type: 'string' }, factdiff: { type: 'string' }, lint: { type: 'string' } },
-  required: ['all_guard_ok', 'joined', 'guard', 'tonelint', 'factdiff', 'lint'] }
+  autocheck: { type: 'string' } },
+  required: ['all_guard_ok', 'joined', 'guard'] }
 
 // ---------------- Prepare (Haiku) ----------------
 phase('Prepare')
@@ -84,31 +84,22 @@ const doneSet = new Set(progress.done || [])
 if (progress.complete && order.every(id => doneSet.has(id))) log('통합 완료 기록 있음 — 통합 단계 건너뜀')
 else {
   integ = await agent(integPrompt(doneSet.size > 0), { label: 'integrator', phase: 'Integrate', model: 'opus', schema: INTEG })
-  for (let k = 1; k <= 2 && (!integ || !integ.complete); k++) {
-    log(`통합 에이전트가 끝내지 못함(${integ ? `남은 섹션 ${integ.remaining.join(', ')}` : '응답 없음'}) → 이어 하기 ${k}회째(순차, 동시 편집 없음)`)
-    integ = await agent(integPrompt(true), { label: `integrator:continue#${k}`, phase: 'Integrate', model: 'opus', schema: INTEG })
+  // 결과가 있는데 덜 끝났을 때만 한 번 이어 함(결과 없음 = API 오류·사용량 한도일 수 있으므로 재시도하지 않고 멈춤 → 다시 실행하면 progress.json으로 이어 함)
+  if (integ && !integ.complete) {
+    log(`통합 에이전트가 끝내지 못함(남은 섹션 ${integ.remaining.join(', ')}) → 한 번 이어 하기(순차)`)
+    integ = await agent(integPrompt(true), { label: 'integrator:continue', phase: 'Integrate', model: 'opus', schema: INTEG })
   }
-  if (!integ || !integ.complete) return { status: 'stopped', stage: 'integrate', reason: '통합이 끝나지 않음', integ }
+  if (!integ || !integ.complete) return { status: 'stopped', stage: 'integrate', reason: '통합이 끝나지 않음 — 같은 인자로 다시 실행하면 progress.json으로 이어 함', integ }
 }
 
 // ---------------- Check (Haiku runs tools; repair by Opus if a guard fails) ----------------
 phase('Check')
-const checkPrompt = `${COMMON}
+const chk = await agent(`${COMMON}
 
-도구만 실행하고 결과를 그대로 보고. 파일 내용을 고치지 말 것.
-1. ${[...order, 'skeleton'].map(id => `\`python3 -I tools/guard.py ${PW} ${id}\``).join(', ')} 를 모두 실행. 단위마다 출력 첫 줄(first_line)과, OK가 아니면 오류 줄 전체(errors).
-2. 모두 "GUARD: OK"일 때만 \`python3 -I tools/join_sections.py ${PW} ${PW}/candidate.html\`. 하나라도 아니면 join하지 말 것.
-3. candidate.html을 만들었으면 \`python3 -I tools/tonelint.py ${PW}/candidate.html\` 출력 전체(tonelint, 문체 후보는 문맥으로 판정), \`python3 -I tools/factdiff.py ${PW}/before.html ${PW}/candidate.html\` 출력 전체(factdiff), \`python3 -I tools/lint_page.py ${PW}/candidate.html\` 출력 전체(lint).
-4. lint가 "LINT: OK"이고 현재 대상 페이지가 before.html 또는 기존 joined.html과 여전히 같을 때만 candidate.html을 대상 페이지와 ${PW}/joined.html에 복사하고 joined=true. 아니면 대상 페이지를 건드리지 않고 joined=false.`
-let chk = await agent(checkPrompt, { label: 'polish:check', phase: 'Check', model: 'haiku', schema: CHECK })
-if (chk && !chk.all_guard_ok) {
-  const badIds = chk.guard.filter(g => !/GUARD: OK/.test(g.first_line)).map(g => g.id)
-  log(`guard 실패 섹션: ${badIds.join(', ')} → 통합 에이전트 기준으로 복구(순차)`)
-  await agent(`${COMMON}\n\n통합 결과 중 guard가 실패한 섹션: ${badIds.join(', ')}\n오류: ${JSON.stringify(chk.guard.filter(g => badIds.includes(g.id)))}\n${PW}/voice_notes.md를 읽고, 해당 섹션을 view.py로 보며 Edit으로 고쳐 \`python3 -I tools/guard.py ${PW} <id>\` 가 GUARD: OK가 되게 함. 빠진 코드·그림·공식·.k·퀴즈는 ${PW}/orig/<id>.html에서 되살림. 다른 섹션은 건드리지 말 것.`, { label: 'integrator:repair', phase: 'Check', model: 'opus' })
-  chk = await agent(checkPrompt, { label: 'polish:check#2', phase: 'Check', model: 'haiku', schema: CHECK })
-}
-if (!chk || !chk.all_guard_ok || !chk.joined || !/^LINT: OK\b/m.test(chk.lint))
-  return { status: 'stopped', stage: 'check', reason: 'guard·lint 미통과 또는 병합 결과를 반영하지 못함', check: chk, integ }
-const lost = (chk.factdiff.match(/사라진 토큰 (\d+)개/) || [])[1]
-log(`통합 완료: 모든 섹션 GUARD: OK, join 완료 / ${(chk.tonelint.match(/TONE: \d+건/) || ['TONE ?'])[0]} / factdiff 사라진 토큰 ${lost || '?'}개 / ${(chk.lint.match(/LINT: .*/) || ['LINT ?'])[0]}`)
-return { status: 'ok', workdir: WD, polish_dir: PW, sections: order, integ, check: chk }
+도구만 실행하고 결과를 보고. 파일 내용을 고치지 말 것.
+1. ${[...order, 'skeleton'].map(id => `\`python3 -I tools/guard.py ${PW} ${id}\``).join(', ')} 를 모두 실행. 단위마다 출력 첫 줄(first_line)과, OK가 아니면 오류 줄(errors).
+2. 모두 "GUARD: OK"이고 현재 대상 페이지가 ${PW}/before.html 또는 ${PW}/joined.html과 같을 때만 \`python3 -I tools/join_sections.py ${PW} ${A.target_html}\` 후 \`cp ${A.target_html} ${PW}/joined.html\`, joined=true. 아니면 join하지 않음.
+3. joined면 \`python3 -I tools/autocheck.py ${A.target_html} --out ${PW}/shots --before ${PW}/before.html\` 출력 전체(tone 후보 줄 제외)를 autocheck에.`, { label: 'polish:check', phase: 'Check', model: 'haiku', schema: CHECK })
+if (!chk || !chk.all_guard_ok || !chk.joined)
+  return { status: 'stopped', stage: 'check', reason: 'guard 미통과 섹션이 있거나 병합하지 못함 — 해당 섹션을 고친 뒤 다시 실행', check: chk, integ }
+return { status: /AUTOCHECK: OK/.test(chk.autocheck || '') ? 'ok' : 'autocheck_failed', workdir: WD, polish_dir: PW, sections: order, integ, check: chk }
