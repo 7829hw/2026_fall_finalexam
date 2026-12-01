@@ -3787,42 +3787,29 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <p>레코드 다음은 페이지 구조이다. 그림 16-6에서 슬롯 페이지(Slotted Page)에 해당하는 부분이다(p.21~22). 페이지는 맨 앞의 <span class="k">헤더</span>(header)와 레코드가 들어가는 데이터 영역으로 나뉜다.</p>
 <p>아래 그림은 헤더가 페이지 맨 앞에 있고 그 뒤에 레코드가 이어지는 페이지의 기본 모양이다(p.23).</p>
 <figure class="fig" data-fig="ch16-u03-fig09">
-<svg viewBox="0 0 360 300" role="img" aria-label="페이지 헤더와 레코드 배치" style="max-width:360px;width:100%;height:auto">
-<defs><marker id="ch16-u03-fig09-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
-<text x="90" y="22" font-size="13" font-weight="700" fill="var(--ink)">Page</text>
-<rect x="150" y="150" width="190" height="70" fill="var(--line)"/>
-<rect x="90" y="30" width="250" height="190" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<svg viewBox="0 0 360 290" role="img" aria-label="페이지 헤더와 레코드 배치" style="max-width:360px;width:100%;height:auto">
+<text x="60" y="20" font-size="13" font-weight="700" fill="var(--ink)">Page</text>
+<path d="M200,116 H300 V204 H60 V160 H200 Z" fill="var(--line)"/>
 <g stroke="var(--ink)" stroke-width="1" fill="var(--surface)">
-<rect x="90" y="30" width="90" height="40" fill="var(--blue)" stroke="var(--warn)" stroke-width="1.8"/>
-<rect x="180" y="30" width="150" height="40"/>
-<rect x="90" y="70" width="110" height="40"/>
-<rect x="200" y="70" width="140" height="40"/>
-<rect x="90" y="110" width="60" height="40"/>
-<rect x="150" y="110" width="100" height="40"/>
+<rect x="140" y="28" width="160" height="44"/>
+<rect x="60" y="72" width="110" height="44"/>
+<rect x="170" y="72" width="130" height="44"/>
+<rect x="60" y="116" width="140" height="44"/>
 </g>
-<g stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#ch16-u03-fig09-ah)">
-<line x1="248" y1="50" x2="300" y2="50"/>
-<line x1="172" y1="90" x2="198" y2="90"/>
-<line x1="306" y1="90" x2="332" y2="90"/>
-<line x1="222" y1="130" x2="246" y2="130"/>
-</g>
-<g fill="var(--muted)">
-<circle cx="246" cy="50" r="3"/>
-<circle cx="170" cy="90" r="3"/>
-<circle cx="304" cy="90" r="3"/>
-<circle cx="220" cy="130" r="3"/>
-</g>
+<rect x="60" y="28" width="80" height="44" fill="var(--blue)" stroke="var(--warn)" stroke-width="1.8"/>
+<rect x="60" y="28" width="240" height="176" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
 <g font-size="11" fill="var(--ink)" text-anchor="middle">
-<text x="135" y="54" font-style="italic" font-weight="700" fill="#fff">Header</text>
-<text x="214" y="54">Record</text>
-<text x="145" y="94">Record</text>
-<text x="270" y="94">Record</text>
-<text x="200" y="134">Record</text>
+<text x="100" y="54" font-style="italic" font-weight="700" fill="#fff">Header</text>
+<text x="220" y="54">Record</text>
+<text x="115" y="98">Record</text>
+<text x="235" y="98">Record</text>
+<text x="130" y="142">Record</text>
+<text x="180" y="186" fill="var(--muted)">Free space</text>
 </g>
-<text x="10" y="242" font-size="11" fill="var(--ink)">Header may contain</text>
-<text x="10" y="258" font-size="10" fill="var(--ink)">· Number of records · Free space</text>
-<text x="10" y="272" font-size="10" fill="var(--ink)">· Maybe a next/last pointer · Bitmaps, Slot Table</text>
-<text x="10" y="289" font-size="10" fill="var(--muted)">헤더 = 파란 배경, 빨간 테두리로 강조</text>
+<text x="60" y="228" font-size="11" font-weight="700" fill="var(--ink)">Header may contain</text>
+<text x="60" y="244" font-size="10" fill="var(--ink)">· Number of records · Free space</text>
+<text x="60" y="258" font-size="10" fill="var(--ink)">· Maybe a next/last pointer · Bitmaps, Slot Table</text>
+<text x="60" y="278" font-size="10" fill="var(--muted)">파란 칸 = 헤더, 흰 칸 = 레코드, 회색 = 빈 공간</text>
 </svg>
 <figcaption><b>그림 16-9</b> 페이지 헤더 = 레코드 수·빈 공간·다음/마지막 포인터·비트맵·슬롯 표를 담고, 레코드는 헤더 뒤에 이어서 배치</figcaption>
 </figure>
