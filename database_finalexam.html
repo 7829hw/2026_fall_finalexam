@@ -1250,7 +1250,7 @@ figure.fig figcaption b{color:var(--green)}
 
     <!-- FD3: Pnumber -> {Pname, Plocation} -->
     <path d="M157.5,92 V182 H537.5" fill="none"></path>
-    <path d="M442.5,182 V92 M537.5,182 V92" fill="none" marker-end="url(#ch14-u01-fig12-ar-p1)"></path>
+    <path d="M442.5,182 V92" fill="none" marker-end="url(#ch14-u01-fig12-ar-p1)"></path><path d="M537.5,182 V92" fill="none" marker-end="url(#ch14-u01-fig12-ar-p1)"></path>
     <text x="15" y="187" font-size="13" font-weight="700" stroke="none">FD3</text>
 
     <g font-size="14" stroke="none">
@@ -1327,11 +1327,11 @@ figure.fig figcaption b{color:var(--green)}
 
     <!-- Ssn -> {Ename, Bdate, Address, Dnumber} -->
     <path d="M137.1,344 V372 M55.7,372 H381.4 M381.4,372 V400" fill="none"></path>
-    <path d="M55.7,372 V344 M218.6,372 V344 M300,372 V344 M381.4,372 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path>
+    <path d="M55.7,372 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path><path d="M218.6,372 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path><path d="M300,372 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path><path d="M381.4,372 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path>
 
     <!-- Dnumber -> {Dname, Dmgr_ssn} -->
     <path d="M381.4,400 H544.3" fill="none"></path>
-    <path d="M462.9,400 V344 M544.3,400 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path>
+    <path d="M462.9,400 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path><path d="M544.3,400 V344" fill="none" marker-end="url(#ch14-u01-fig12-ar-p2)"></path>
 
     <text x="15" y="436" font-size="15" font-style="italic" stroke="none">Q) How many FDs?</text>
   </g>
@@ -1710,9 +1710,9 @@ figure.fig figcaption b{color:var(--green)}
       <text x="94" y="39">Ssn</text>
       <text x="150" y="39">Bdate</text>
       <text x="206" y="39">Address</text>
-      <text x="262" y="39">Dnumber</text>
+      <text x="262" y="39" style="font-size:11px">Dnumber</text>
       <text x="318" y="39">Dname</text>
-      <text x="374" y="39">Dmgr_ssn</text>
+      <text x="374" y="39" style="font-size:11px">Dmgr_ssn</text>
     </g>
     <line x1="82" y1="43" x2="106" y2="43" stroke="var(--ink)" stroke-width="1"></line>
     <g fill="none" stroke="var(--ink)" stroke-width="1.2">
@@ -1776,7 +1776,7 @@ figure.fig figcaption b{color:var(--green)}
       <text x="94" y="205">Ssn</text>
       <text x="150" y="205">Bdate</text>
       <text x="206" y="205">Address</text>
-      <text x="262" y="205">Dnumber</text>
+      <text x="262" y="205" style="font-size:11px">Dnumber</text>
     </g>
     <line x1="82" y1="209" x2="106" y2="209" stroke="var(--ink)" stroke-width="1"></line>
     <g fill="none" stroke="var(--ink)" stroke-width="1.2">
@@ -1794,9 +1794,9 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="122" y="262" width="56" height="30"></rect>
     </g>
     <g font-size="11" text-anchor="middle" fill="var(--ink)">
-      <text x="38" y="281">Dnumber</text>
+      <text x="38" y="281" style="font-size:11px">Dnumber</text>
       <text x="94" y="281">Dname</text>
-      <text x="150" y="281">Dmgr_ssn</text>
+      <text x="150" y="281" style="font-size:11px">Dmgr_ssn</text>
     </g>
     <line x1="18" y1="285" x2="58" y2="285" stroke="var(--ink)" stroke-width="1"></line>
     <g fill="none" stroke="var(--ink)" stroke-width="1.2">
@@ -1896,8 +1896,8 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="334" y="64" width="56" height="28"/>
     </g>
     <g font-size="10" text-anchor="middle" fill="var(--ink)">
-      <text x="88" y="82">Property_id#</text>
-      <text x="164" y="82">County_name</text>
+      <text x="88" y="82" style="font-size:11px">Property_id#</text>
+      <text x="164" y="82" style="font-size:11px">County_name</text>
       <text x="224" y="82">Lot#</text>
       <text x="268" y="82">Area</text>
       <text x="312" y="82">Price</text>
@@ -1967,8 +1967,8 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="334" y="64" width="56" height="28"></rect>
     </g>
     <g font-size="10" text-anchor="middle" fill="var(--ink)">
-      <text x="88" y="82">Property_id#</text>
-      <text x="164" y="82">County_name</text>
+      <text x="88" y="82" style="font-size:11px">Property_id#</text>
+      <text x="164" y="82" style="font-size:11px">County_name</text>
       <text x="224" y="82">Lot#</text>
       <text x="268" y="82">Area</text>
       <text x="312" y="82">Price</text>
@@ -2034,8 +2034,8 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="290" y="172" width="44" height="28"></rect>
     </g>
     <g font-size="10" text-anchor="middle" fill="var(--ink)">
-      <text x="88" y="190">Property_id#</text>
-      <text x="164" y="190">County_name</text>
+      <text x="88" y="190" style="font-size:11px">Property_id#</text>
+      <text x="164" y="190" style="font-size:11px">County_name</text>
       <text x="224" y="190">Lot#</text>
       <text x="268" y="190">Area</text>
       <text x="312" y="190">Price</text>
@@ -2048,7 +2048,7 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="422" y="172" width="60" height="28"></rect>
     </g>
     <g font-size="10" text-anchor="middle" fill="var(--ink)">
-      <text x="387" y="190">County_name</text>
+      <text x="387" y="190" style="font-size:10px">County_name</text>
       <text x="452" y="190">Tax_rate</text>
     </g>
     <line x1="360" y1="197" x2="414" y2="197" stroke="var(--ink)" stroke-width="1"></line>
@@ -2115,8 +2115,8 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="292" y="20" width="52" height="28"></rect>
     </g>
     <g font-size="10" text-anchor="middle" fill="var(--ink)">
-      <text x="78" y="38">Property_id#</text>
-      <text x="159" y="38">County_name</text>
+      <text x="78" y="38" style="font-size:11px">Property_id#</text>
+      <text x="159" y="38" style="font-size:11px">County_name</text>
       <text x="222" y="38">Lot#</text>
       <text x="268" y="38">Area</text>
       <text x="318" y="38">Price</text>
@@ -2213,8 +2213,8 @@ figure.fig figcaption b{color:var(--green)}
       <rect x="244" y="198" width="48" height="28"></rect>
     </g>
     <g font-size="10" text-anchor="middle" fill="var(--ink)">
-      <text x="78" y="216">Property_id#</text>
-      <text x="159" y="216">County_name</text>
+      <text x="78" y="216" style="font-size:11px">Property_id#</text>
+      <text x="159" y="216" style="font-size:11px">County_name</text>
       <text x="222" y="216">Lot#</text>
       <text x="268" y="216">Area</text>
     </g>
@@ -2296,7 +2296,7 @@ figure.fig figcaption b{color:var(--green)}
     <path d="M45 41 H105" fill="none" stroke="var(--ink)" stroke-width="1"/>
 
     <!-- 1NF -> 2NF fork -->
-    <path d="M204 46 L60 78 M204 46 L352 78" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/>
+    <path d="M204 46 L60 78" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/><path d="M204 46 L352 78" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/>
 
     <!-- 2NF: LOTS1, LOTS2 -->
     <text x="36" y="88" font-size="10" font-weight="700" fill="var(--ink)">LOTS1</text>
@@ -2322,7 +2322,7 @@ figure.fig figcaption b{color:var(--green)}
     <path d="M45 113 H105 M350 113 H400" fill="none" stroke="var(--ink)" stroke-width="1"/>
 
     <!-- 2NF -> 3NF branches -->
-    <path d="M149 118 L60 160 M149 118 L292 160 M375 118 L407 160" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/>
+    <path d="M149 118 L60 160" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/><path d="M149 118 L292 160" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/><path d="M375 118 L407 160" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig11-ah)"/>
 
     <!-- 3NF: LOTS1A, LOTS1B, LOTS2 -->
     <text x="36" y="170" font-size="10" font-weight="700" fill="var(--ink)">LOTS1A</text>
@@ -2675,19 +2675,28 @@ figure.fig figcaption b{color:var(--green)}
     <tr><td>Zelaya</td><td>Database</td><td>Navathe</td></tr>
     <tr><td>Narayan</td><td>Operating Systems</td><td>Ammar</td></tr>
   </table></div>
-  <svg viewBox="0 0 320 110" role="img" aria-label="TEACH의 FD1(Student, Course → Instructor)과 FD2(Instructor → Course) 화살표 도식" style="max-width:320px;width:100%;height:auto;display:block;margin:0 auto">
+  <svg viewBox="0 0 360 124" role="img" aria-label="TEACH의 FD1(Student, Course → Instructor)과 FD2(Instructor → Course) 화살표 도식" style="max-width:360px;width:100%;height:auto;display:block;margin:0 auto">
     <defs>
       <marker id="ch14-u02-fig14-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/>
       </marker>
     </defs>
-    <text x="4" y="22" font-size="12" font-weight="700" fill="var(--ink)">FD1</text>
-    <path d="M60 14 V34 H250 V16" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig14-ah)"/>
-    <path d="M155 14 V34" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-    <text x="150" y="30" font-size="11" text-anchor="middle" fill="var(--muted)">{Student, Course}</text>
-    <text x="4" y="92" font-size="12" font-weight="700" fill="var(--ink)">FD2*</text>
-    <path d="M250 60 V78 H130 V62" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig14-ah)"/>
-    <text x="190" y="96" font-size="11" text-anchor="middle" fill="var(--muted)">Instructor → Course</text>
+    <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1">
+      <rect x="70" y="6" width="80" height="24"/>
+      <rect x="150" y="6" width="80" height="24"/>
+      <rect x="230" y="6" width="80" height="24"/>
+    </g>
+    <g font-size="11" text-anchor="middle" fill="var(--ink)">
+      <text x="110" y="22">Student</text>
+      <text x="190" y="22">Course</text>
+      <text x="270" y="22">Instructor</text>
+    </g>
+    <text x="4" y="58" font-size="12" font-weight="700" fill="var(--ink)">FD1</text>
+    <path d="M110 30 V54 H262 V32" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig14-ah)"/>
+    <path d="M190 30 V54" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+    <text x="4" y="94" font-size="12" font-weight="700" fill="var(--ink)">FD2*</text>
+    <path d="M278 30 V90 H190 V60" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ch14-u02-fig14-ah)"/>
+    <text x="180" y="116" font-size="10" text-anchor="middle" fill="var(--muted)">FD1: {Student, Course} → Instructor · FD2: Instructor → Course</text>
   </svg>
   <p style="color:var(--muted);font-size:13px;margin:6px 0 0">* means that each instructor has a constraint of teaching one course (각 강사는 한 과목만 강의한다는 제약)</p>
   <figcaption><b>그림 14-26</b> TEACH 릴레이션 데이터 · FD1 {Student, Course} → Instructor, FD2 Instructor → Course (3NF이지만 BCNF 위반)</figcaption>
@@ -3611,7 +3620,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <circle cx="155" cy="617" r="4" style="fill:var(--ink)"></circle>
 <circle cx="195" cy="617" r="4" style="fill:var(--ink)"></circle>
 <circle cx="235" cy="617" r="4" style="fill:var(--ink)"></circle>
-<path d="M155 621V652H87V678M195 621V652H215V678M235 621V652H327V678" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig06-arr-p4)"></path>
+<path d="M155 621V652H87V678" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig06-arr-p4)"></path><path d="M195 621V652H215V678" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig06-arr-p4)"></path><path d="M235 621V652H327V678" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig06-arr-p4)"></path>
 <rect x="25" y="680" width="125" height="40" style="fill:var(--surface);stroke:var(--warn);stroke-width:3"></rect>
 <rect x="150" y="680" width="130" height="40" style="fill:var(--surface);stroke:var(--muted)"></rect>
 <rect x="280" y="680" width="95" height="40" style="fill:var(--surface);stroke:var(--muted)"></rect>
@@ -3676,7 +3685,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <p>EMPLOYEE 레코드를 바이트로 표현하는 방법은 세 가지로 나눠 볼 수 있다. 고정 길이 레코드, 가변 길이 필드가 있는 레코드, 선택적 필드까지 있는 레코드이다(p.20).</p>
 <p>아래 그림은 세 형식의 바이트 배치를 비교한 것이다.</p>
 <figure class="fig" data-fig="ch16-u03-fig08">
-<svg viewBox="0 0 360 352" role="img" aria-label="가변 길이 레코드 저장 3가지 형식" style="max-width:360px;width:100%;height:auto">
+<svg viewBox="0 0 360 336" role="img" aria-label="가변 길이 레코드 저장 3가지 형식" style="max-width:360px;width:100%;height:auto">
 <text x="10" y="14" font-size="11" font-weight="700" fill="var(--ink)">1) Fixed-length record: 6 fields, 71 bytes</text>
 <text x="350" y="14" font-size="10" font-weight="700" fill="var(--ink)" text-anchor="end">EMPLOYEE</text>
 <rect x="10" y="54" width="340" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
@@ -3690,10 +3699,10 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <g font-size="9" fill="var(--ink)">
 <text x="12" y="36">Name</text>
 <text x="155" y="36">Ssn</text>
-<text x="212" y="36">Job_code</text>
+<text x="225.5" y="36" text-anchor="middle">Job_code</text>
 <text x="332" y="36" text-anchor="end">Hire_date</text>
-<text x="190" y="46">Salary</text>
-<text x="237" y="46">Department</text>
+<text x="206.4" y="46" text-anchor="middle">Salary</text>
+<text x="283" y="46" text-anchor="middle">Department</text>
 </g>
 <g font-size="9" fill="var(--muted)">
 <text x="10" y="90">1</text>
@@ -3736,7 +3745,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <rect x="120" y="190" width="86" height="22"/>
 <rect x="206" y="190" width="4" height="22" fill="var(--ink)"/>
 <rect x="210" y="190" width="126" height="22"/>
-<rect x="338" y="190" width="10" height="22" fill="var(--line)"/>
+<rect x="338" y="190" width="10" height="22"/>
+<path d="M338,190 L348,212 M348,190 L338,212" fill="none"/>
 </g>
 <g font-size="8" fill="var(--ink)">
 <text x="14" y="204" textLength="98" lengthAdjust="spacingAndGlyphs">Name = Smith, John</text>
@@ -3747,19 +3757,17 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <text x="10" y="230">(Or, &lt;(1, 'Smith, John'), (2, '123456789'),</text>
 <text x="10" y="242">(5, 'Computer')&gt;)</text>
 </g>
-<rect x="10" y="256" width="340" height="88" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
+<rect x="10" y="256" width="340" height="72" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
 <g font-size="10" fill="var(--ink)">
 <text x="20" y="272" font-weight="700">Separator Characters</text>
 <text x="34" y="288">= separates field name from field value</text>
-<text x="34" y="304">separates fields</text>
+<text x="34" y="304">separates fields <tspan fill="var(--muted)">(?, %, or $)</tspan></text>
 <text x="34" y="320">terminates record</text>
-<text x="34" y="336" fill="var(--muted)">(?, %, or $)</text>
 </g>
 <rect x="20" y="292" width="4" height="12" fill="var(--ink)"/>
-<rect x="20" y="308" width="4" height="12" fill="var(--ink)"/>
-<rect x="18" y="322" width="8" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
-<line x1="18" y1="322" x2="26" y2="332" stroke="var(--ink)" stroke-width="1"/>
-<line x1="26" y1="322" x2="18" y2="332" stroke="var(--ink)" stroke-width="1"/>
+<rect x="18" y="309" width="8" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
+<line x1="18" y1="309" x2="26" y2="319" stroke="var(--ink)" stroke-width="1"/>
+<line x1="26" y1="309" x2="18" y2="319" stroke="var(--ink)" stroke-width="1"/>
 </svg>
 <figcaption><b>그림 16-8</b> 가변 길이 레코드 3가지 형식 = ① 고정 길이 71바이트(필드 시작 위치 1·31·40·44·48·68로 바로 접근) ② 가변 필드 2개 + 고정 필드 3개, 구분 문자 ?·%·$ ③ 필드명=값 형식, 구분 막대·레코드 종료 기호</figcaption>
 </figure>
@@ -3870,7 +3878,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <div class="ex"><p>헤더가 8바이트이면 레코드 영역은 9번째 바이트부터 시작한다. 레코드 길이가 71바이트이고 번호를 0부터 센다면 네 번째 레코드(번호 3)는 페이지 시작에서 8 + 3 × 71 = 221바이트 떨어진 곳에서 시작한다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
 <p>문제는 삭제이다(p.26). 밀집 배치를 유지하려면 지운 자리를 메워야 하므로 레코드를 재배열(re-arrange)해야 한다. 아래 그림은 레코드 3을 지우는 예이다.</p>
 <figure class="fig" data-fig="ch16-u03-fig11">
-<svg viewBox="0 0 360 370" role="img" aria-label="밀집 배치에서 레코드 3 삭제 후 레코드 4 이동" style="max-width:360px;width:100%;height:auto">
+<svg viewBox="0 0 360 384" role="img" aria-label="밀집 배치에서 레코드 3 삭제 후 레코드 4 이동" style="max-width:360px;width:100%;height:auto">
 <defs><marker id="ch16-u03-fig11-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker></defs>
 <text x="90" y="22" font-size="13" font-weight="700" fill="var(--ink)">Page</text>
 <rect x="90" y="150" width="250" height="110" fill="var(--line)"/>
@@ -3879,25 +3887,23 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <rect x="180" y="30" width="160" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
 <rect x="90" y="70" width="110" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
 <rect x="200" y="70" width="140" height="40" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4"/>
-<rect x="90" y="110" width="110" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
+<rect x="90" y="110" width="110" height="40" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4"/>
 <rect x="200" y="110" width="140" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
-<g stroke="var(--muted)" stroke-width="1.5" fill="none">
-<line x1="110" y1="130" x2="180" y2="130"/>
-</g>
 <g font-size="11" fill="var(--ink)" text-anchor="middle">
 <text x="135" y="54" font-style="italic" font-weight="700" fill="#fff">Header</text>
 <text x="270" y="54">Record</text>
 <text x="145" y="94">Record</text>
-<text x="270" y="134">Record</text>
+<text x="270" y="134">Record 4</text>
 </g>
-<line class="ch16-u03-fig11-move" x1="318" y1="126" x2="318" y2="84" stroke="var(--warn)" stroke-width="4" marker-end="url(#ch16-u03-fig11-ah)"/>
+<line class="ch16-u03-fig11-move" x1="300" y1="122" x2="318" y2="86" stroke="var(--warn)" stroke-width="4" marker-end="url(#ch16-u03-fig11-ah)"/>
 <g font-size="12" fill="var(--ink)">
 <text x="90" y="290" font-weight="700">Example</text>
 <text x="90" y="308">- Delete record 3</text>
 <text x="90" y="324">- Move record 4</text>
 <text x="90" y="340">- Update record id 4 → 3</text>
 </g>
-<text x="90" y="362" font-size="10" fill="var(--muted)">빨간 점선 상자 = 빈 자리와 이동 대상</text>
+<text x="90" y="362" font-size="10" fill="var(--muted)">빨간 점선 = 삭제된 레코드 3 자리(두 칸)</text>
+<text x="90" y="377" font-size="10" fill="var(--muted)">화살표 = 레코드 4를 빈 자리로 이동</text>
 </svg>
 <figcaption><b>그림 16-11</b> 밀집 배치에서 레코드 삭제 = 뒤 레코드(4)를 빈 자리(3)로 이동, 이동한 레코드의 id(4 → 3)도 갱신 필요, 참조가 다른 파일에 있으면 갱신 비용 큼</figcaption>
 </figure>
@@ -3975,21 +3981,19 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <rect x="300" y="57" width="18" height="22" fill="var(--surface)"/>
 <rect x="322" y="57" width="18" height="22" fill="var(--surface)"/>
 </g>
+<rect x="270" y="158" width="80" height="36" fill="var(--line)"/>
 <g stroke="var(--ink)" stroke-width="1" fill="var(--surface)">
-<rect x="110" y="86" width="120" height="36"/>
-<rect x="230" y="86" width="120" height="36"/>
-<rect x="230" y="122" width="120" height="36"/>
+<rect x="110" y="86" width="160" height="36"/>
+<rect x="270" y="86" width="80" height="36"/>
+<rect x="110" y="122" width="80" height="36"/>
+<rect x="110" y="158" width="160" height="36"/>
 </g>
-<rect class="ch16-u03-fig13-slot" x="110" y="122" width="120" height="36" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4"/>
-<g stroke="var(--muted)" stroke-width="1" fill="none" stroke-dasharray="4 3">
-<rect x="110" y="158" width="80" height="36"/>
-<rect x="190" y="158" width="80" height="36"/>
-<rect x="270" y="158" width="80" height="36"/>
-</g>
+<rect class="ch16-u03-fig13-slot" x="190" y="122" width="160" height="36" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4"/>
 <g font-size="11" fill="var(--ink)" text-anchor="middle">
-<text x="170" y="108">Record</text>
-<text x="290" y="108">Record</text>
-<text x="290" y="144">Record</text>
+<text x="190" y="108">Record 1</text>
+<text x="310" y="108">Record 2</text>
+<text x="150" y="144">이어짐 →</text>
+<text x="190" y="180">Record 4</text>
 </g>
 <line x1="150" y1="258" x2="240" y2="83" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#ch16-u03-fig13-ah)"/>
 <g font-size="12" fill="var(--ink)">
@@ -3997,7 +4001,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <text x="10" y="278">- Delete record 3</text>
 <text x="10" y="294">- Clear its bit in the bitmap</text>
 </g>
-<text x="10" y="318" font-size="10" fill="var(--muted)">빨간 점선 상자 = 삭제된 슬롯</text>
+<text x="10" y="318" font-size="10" fill="var(--muted)">빨간 점선 = 삭제된 레코드 3의 슬롯, 회색 = 빈 공간</text>
 </svg>
 <figcaption><b>그림 16-13</b> 비패킹 배치에서 레코드 삭제 = 해당 비트만 0으로 지움, 다른 레코드는 이동하지 않음</figcaption>
 </figure>
@@ -4557,17 +4561,18 @@ SaleID → SalesRepID → SalesRepName</code></pre>
   <rect x="172.8" y="380" width="16.7" height="30" style="fill:var(--line);stroke:var(--ink)"></rect>
   <rect x="189.5" y="380" width="16.5" height="30" style="fill:var(--line);stroke:var(--ink)"></rect>
   <rect x="6" y="410" width="200" height="40" style="fill:var(--line);stroke:var(--ink)"></rect>
-  <!-- slot pointers -->
+  <!-- slot pointers: slot 1 → #1, slot 2 → #2, slot 3 → #3 -->
+  <defs><marker id="ch16-u03-fig18-sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <circle cx="114.4" cy="395" r="3.5" style="fill:var(--ink)"></circle>
   <circle cx="131" cy="395" r="3.5" style="fill:var(--ink)"></circle>
-  <circle cx="147.5" cy="395" r="3.5" style="fill:var(--ink)"></circle>
-  <line x1="131" y1="398" x2="131" y2="450" style="stroke:var(--ink);stroke-width:1.5"></line>
-  <polygon points="126,448 136,448 131,456" style="fill:var(--ink)"></polygon>
-  <line x1="147.5" y1="398" x2="147.5" y2="450" style="stroke:var(--ink);stroke-width:1.5"></line>
-  <polygon points="142.5,448 152.5,448 147.5,456" style="fill:var(--ink)"></polygon>
+  <circle cx="147.8" cy="395" r="3.5" style="fill:var(--ink)"></circle>
+  <path d="M114.4,398 V508 H175 V528" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig18-sp)"></path>
+  <path d="M131,398 V430 H175 V456" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig18-sp)"></path>
+  <path d="M147.8,398 V442 H70 V456" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#ch16-u03-fig18-sp)"></path>
   <text x="58" y="436" font-size="11" text-anchor="middle" style="fill:var(--muted)">슬롯 포인터</text>
   <!-- records -->
   <rect x="40" y="458" width="96" height="30" style="fill:var(--surface);stroke:var(--ink)"></rect>
-  <text x="88" y="478" font-size="12" text-anchor="middle" style="fill:var(--ink)">Record #3</text>
+  <text x="78" y="478" font-size="12" text-anchor="middle" style="fill:var(--ink)">Record #3</text>
   <rect x="136" y="458" width="70" height="30" style="fill:var(--surface);stroke:var(--ink)"></rect>
   <text x="171" y="478" font-size="11" text-anchor="middle" style="fill:var(--ink)">Record #2</text>
   <circle cx="206" cy="473" r="3" style="fill:var(--ink)"></circle>
@@ -4799,8 +4804,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
   <text x="150" y="258" font-size="11" font-weight="700" style="fill:var(--green)">DIRECTORY</text>
 
   <!-- Directory page links (red) -->
-  <path d="M160,112 Q138,118 160,124" style="fill:none;stroke:var(--warn);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-r)"/>
-  <path d="M160,176 Q138,182 160,188" style="fill:none;stroke:var(--warn);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-r)"/>
+  <path d="M150,96 C126,100 126,132 148,138" style="fill:none;stroke:var(--warn);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-r)"/>
+  <path d="M150,160 C126,164 126,196 148,202" style="fill:none;stroke:var(--warn);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-r)"/>
 
   <!-- Data pages -->
   <g style="fill:var(--paper);stroke:var(--ink)">
@@ -4817,7 +4822,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
   <!-- Directory entry pointers (green) -->
   <path d="M222,70 L328,67" style="fill:none;stroke:var(--green);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-g)"/>
   <path d="M222,92 Q280,100 328,127" style="fill:none;stroke:var(--green);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-g)"/>
-  <path d="M222,150 Q280,168 328,217" style="fill:none;stroke:var(--green);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-g)"/>
+  <path d="M222,212 Q280,212 328,217" style="fill:none;stroke:var(--green);stroke-width:1.8" marker-end="url(#ch16-u04-fig03-g)"/>
 
   <!-- Bullet text -->
   <g font-size="12" style="fill:var(--ink)">
@@ -5294,16 +5299,16 @@ while (u &gt;= l) {
 
   <!-- Read order numbers and arrows (order 1, 4, 3, 2 over blocks 8, 9, 10, 12) -->
   <g font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">
-    <text x="208" y="90">1</text>
-    <text x="238" y="90">4</text>
-    <text x="268" y="90">3</text>
-    <text x="328" y="90">2</text>
+    <text x="233" y="90">1</text>
+    <text x="263" y="90">4</text>
+    <text x="293" y="90">3</text>
+    <text x="353" y="90">2</text>
   </g>
   <g style="fill:none;stroke:var(--warn);stroke-width:1.8" marker-end="url(#ch16-u04-fig09-r)">
-    <line x1="208" y1="96" x2="208" y2="122"/>
-    <line x1="238" y1="96" x2="238" y2="122"/>
-    <line x1="268" y1="96" x2="268" y2="122"/>
-    <line x1="328" y1="96" x2="328" y2="122"/>
+    <line x1="233" y1="96" x2="233" y2="122"/>
+    <line x1="263" y1="96" x2="263" y2="122"/>
+    <line x1="293" y1="96" x2="293" y2="122"/>
+    <line x1="353" y1="96" x2="353" y2="122"/>
   </g>
 
   <!-- Block row: 15 cells, pitch 30 -->
@@ -5585,7 +5590,7 @@ while (u &gt;= l) {
 
   <!-- Disk to buffer pool read of page 2 -->
   <polygon points="178,300 202,300 202,280 214,280 190,256 166,280 178,280" style="fill:var(--warn)"/>
-  <path d="M310 250 V270 H395 V338" style="fill:none;stroke:var(--warn);stroke-width:2" marker-end="url(#ch16-u05-fig01-ah)"/>
+  <path d="M310 250 V270 H395 V338" style="fill:none;stroke:var(--warn);stroke-width:2" marker-start="url(#ch16-u05-fig01-ah)" marker-end="url(#ch16-u05-fig01-ah)"/>
 </svg>
 <figcaption><b>그림 16-29</b> 디스크 지향 DBMS = 1 Get Page 2 → 2 Pointer to Page 2 → 3 Update Page 2 순서로 버퍼 풀에서 작업, 페이지 원본은 디스크 파일</figcaption>
 </figure>
@@ -6196,6 +6201,8 @@ while (u &gt;= l) {
   <text x="420" y="234" text-anchor="middle" style="font-size:28px;font-weight:700;fill:var(--ink)">6</text>
   <circle cx="374" cy="160" r="5" style="fill:var(--warn)"/>
   <line x1="374" y1="160" x2="396" y2="182" style="stroke:var(--warn);stroke-width:5;stroke-linecap:round"/>
+  <circle cx="388" cy="152" r="5" style="fill:var(--warn)"/>
+  <line x1="388" y1="152" x2="410" y2="174" style="stroke:var(--warn);stroke-width:5;stroke-linecap:round"/>
 
   <!-- 프레임 5 (페이지 4) -->
   <rect x="475" y="170" width="80" height="80" style="fill:var(--line);fill-opacity:.35;stroke:var(--muted);stroke-width:2"/>
@@ -6354,7 +6361,7 @@ while (u &gt;= l) {
 <p><span class="k">CLOCK 정책</span>은 LRU의 시각 정보를 비트 하나로 줄여 근사하는 방법이다. 프레임을 시계처럼 둥글게 배치하고 바늘을 돌리며 교체 대상을 찾는다(p.21~22).</p>
 <p>p.21은 p.10과 같은 버퍼 풀(프레임 1~6에 페이지 1, 2, 3, 6, 4, 5, 페이지 2는 더티, 페이지 6은 고정)을 다시 보여 주며 시작한다. 아래 그림은 이 프레임들을 원형으로 배치한 CLOCK 상태이다(p.22).</p>
 <figure class="fig" data-fig="ch16-u05-fig11">
-<svg viewBox="0 0 720 500" role="img" aria-label="CLOCK 정책: 원형 프레임, 시계 바늘, 참조 비트" style="max-width:720px;width:100%;height:auto;display:block;margin:0 auto">
+<svg viewBox="0 0 720 516" role="img" aria-label="CLOCK 정책: 원형 프레임, 시계 바늘, 참조 비트" style="max-width:720px;width:100%;height:auto;display:block;margin:0 auto">
   <defs>
     <marker id="ch16-u05-fig11-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--warn)"/>
@@ -9112,7 +9119,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <p>13을 내려야 하는 이유는 자식 수와 키 수의 관계 때문이다. [5 9]의 자식 3개와 [19]의 자식 2개를 합치면 자식이 5개이므로 키는 4개가 필요하다. 두 노드의 키 5, 9, 19만으로는 3개뿐이어서, 두 자식 묶음 사이를 가르던 부모의 키 13이 내려와 [5 9 13 19]가 된다. 키 4개는 m = 5 노드의 최대치이므로 한 노드에 들어간다.</p>
 <p>13이 내려가면 루트에는 키가 하나도 남지 않으므로, 루트는 사라지고 합쳐진 노드가 새 루트가 된다. 아래 그림은 최종 트리이다(p.46).</p>
 <figure class="fig" data-fig="ch17-u08-fig09">
-<svg viewBox="0 0 296 246" role="img" aria-label="Delete 19 후 pull-down으로 루트가 5 9 13 19가 되어 트리 높이가 1 줄어듦" font-family="sans-serif" style="width:100%;max-width:360px;height:auto;display:block;margin:0 auto">
+<svg viewBox="0 0 296 260" role="img" aria-label="Delete 19 후 pull-down으로 루트가 5 9 13 19가 되어 트리 높이가 1 줄어듦" font-family="sans-serif" style="width:100%;max-width:360px;height:auto;display:block;margin:0 auto">
   <defs>
     <marker id="ch17-u08-fig09-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/>
@@ -9134,11 +9141,11 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 
   <!-- 포인터 범위 레이블 (빨강) -->
   <g font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--warn);paint-order:stroke;stroke:var(--surface);stroke-width:4px">
-    <text x="60" y="130">&lt;5</text>
-    <text x="99" y="130">[5,9)</text>
-    <text x="135" y="130">[9,13)</text>
-    <text x="179" y="130">[13,19)</text>
-    <text x="217" y="130">≥19</text>
+    <text x="26" y="215" text-anchor="middle" style="fill:var(--warn)">&lt;5</text>
+    <text x="78" y="215" text-anchor="middle" style="fill:var(--warn)">[5,9)</text>
+    <text x="130" y="215" text-anchor="middle" style="fill:var(--warn)">[9,13)</text>
+    <text x="182" y="215" text-anchor="middle" style="fill:var(--warn)">[13,19)</text>
+    <text x="244" y="215" text-anchor="middle" style="fill:var(--warn)">≥19</text>
   </g>
 
   <!-- 루트: 5 9 13 19 -->
@@ -9196,11 +9203,11 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
   <text x="264" y="191" font-size="13" text-anchor="middle" style="fill:var(--ink)">23</text>
 
   <!-- 범례 -->
-  <rect x="6" y="216" width="14" height="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="1"/>
-  <text x="24" y="226" font-size="12" style="fill:var(--ink)">루트 노드</text>
-  <rect x="96" y="216" width="14" height="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="1"/>
-  <text x="114" y="226" font-size="12" style="fill:var(--ink)">리프 노드</text>
-  <text x="6" y="242" font-size="12" font-weight="700" style="fill:var(--warn)">키 범위 레이블(빨강)</text>
+  <rect x="6" y="230" width="14" height="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="1"/>
+  <text x="24" y="240" font-size="12" style="fill:var(--ink)">루트 노드</text>
+  <rect x="96" y="230" width="14" height="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="1"/>
+  <text x="114" y="240" font-size="12" style="fill:var(--ink)">리프 노드</text>
+  <text x="6" y="256" font-size="12" font-weight="700" style="fill:var(--warn)">빨간 글자 = 각 포인터의 키 범위</text>
 </svg>
 <figcaption><b>그림 17-23</b> 19 삭제 완료: pull-down으로 루트 [5 9 13 19], 리프 5개 직접 연결(트리 높이 감소)</figcaption>
 </figure>
@@ -9604,12 +9611,12 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
   </g>
 
   <!-- 키 범위 레이블 (빨강) -->
-  <text x="33" y="176" font-size="11" font-weight="700" text-anchor="end" style="fill:var(--exam)">&lt;5</text>
-  <text x="92" y="176" font-size="11" font-weight="700" style="fill:var(--exam)">[5,9)</text>
-  <text x="139" y="176" font-size="11" font-weight="700" style="fill:var(--exam)">[9,13)</text>
-  <text x="208" y="150" font-size="11" font-weight="700" text-anchor="end" style="fill:var(--exam)">[13,17)</text>
-  <text x="249" y="176" font-size="11" font-weight="700" text-anchor="end" style="fill:var(--exam)">[17,19)</text>
-  <text x="306" y="176" font-size="11" font-weight="700" style="fill:var(--exam)">≥19</text>
+  <text x="30" y="234" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--exam)">&lt;5</text>
+  <text x="86" y="234" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--exam)">[5,9)</text>
+  <text x="142" y="234" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--exam)">[9,13)</text>
+  <text x="198" y="234" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--exam)">[13,17)</text>
+  <text x="254" y="234" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--exam)">[17,19)</text>
+  <text x="310" y="234" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--exam)">≥19</text>
 
   <!-- 루트: 13 -->
   <g style="fill:var(--surface);stroke:var(--line)" stroke-width="1">
@@ -10547,8 +10554,9 @@ Commit complete.</code></pre>
     <thead><tr><th colspan="2">The incorrect summary problem (called phantom read)</th></tr>
     <tr><th>T1</th><th>T3</th></tr></thead>
     <tbody>
-      <tr><td><code>read_item(X);</code><br><code>X := X - N;</code><br><code>write_item(X);</code></td><td><code>sum := 0;</code><br><code>read_item(A);</code><br><code>sum := sum + A;</code></td></tr>
+      <tr><td></td><td><code>sum := 0;</code><br><code>read_item(A);</code><br><code>sum := sum + A;</code></td></tr>
       <tr><td></td><td>⋮</td></tr>
+      <tr><td><code>read_item(X);</code><br><code>X := X - N;</code><br><code>write_item(X);</code></td><td></td></tr>
       <tr><td></td><td><code>read_item(X);</code><br><code>sum := sum + X;</code><br><code>read_item(Y);</code><br><code>sum := sum + Y;</code></td></tr>
       <tr><td><code>read_item(Y);</code><br><code>Y := Y + N;</code><br><code>write_item(Y);</code></td><td></td></tr>
     </tbody>
