@@ -24,6 +24,15 @@
     root.setAttribute('data-theme',next);store.set('theme',next);paintMeta();
   });
 
+  /* ---- figures: remember each diagram's drawing size so wide screens can enlarge it (see common.css) ---- */
+  [].forEach.call(document.querySelectorAll('main svg[viewBox]'),function(s){
+    if(s.closest('.icon,button'))return;
+    var v=s.viewBox&&s.viewBox.baseVal;
+    if(!v||v.width<150||v.height<=0)return;
+    s.classList.add('fz');
+    s.style.setProperty('--fig-w',v.width);s.style.setProperty('--fig-h',v.height);
+  });
+
   /* ---- quiz: open / close all ---- */
   /* button text: long label on wide screens, short one on phones (see .toggle .l/.s) */
   function label(b,long,short){b.innerHTML='<span class="l">'+long+'</span><span class="s">'+short+'</span>'}

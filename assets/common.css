@@ -244,3 +244,11 @@ footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padd
   .bar .toggle .l{display:none}
   .bar .toggle .s{display:inline}
 }
+/* figures: on tablets and desktops, enlarge diagrams past their phone-sized caps.
+   up to 1.5x the drawing size, never wider than the column, never taller than 80% of the screen.
+   --fig-w / --fig-h (viewBox size) come from common.js; inline or per-figure max-width is overridden on purpose */
+main figure>svg.fz{display:block}
+@media (min-width:601px){
+  main svg.fz{width:100%!important;height:auto!important;margin-left:auto!important;margin-right:auto!important;
+    max-width:min(100%,calc(var(--fig-w) * 1.5px),calc(80vh * var(--fig-w) / var(--fig-h)))!important}
+}
