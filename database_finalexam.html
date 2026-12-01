@@ -3787,14 +3787,15 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <p>레코드 다음은 페이지 구조이다. 그림 16-6에서 슬롯 페이지(Slotted Page)에 해당하는 부분이다(p.21~22). 페이지는 맨 앞의 <span class="k">헤더</span>(header)와 레코드가 들어가는 데이터 영역으로 나뉜다.</p>
 <p>아래 그림은 헤더가 페이지 맨 앞에 있고 그 뒤에 레코드가 이어지는 페이지의 기본 모양이다(p.23).</p>
 <figure class="fig" data-fig="ch16-u03-fig09">
-<svg viewBox="0 0 360 290" role="img" aria-label="페이지 헤더와 레코드 배치" style="max-width:360px;width:100%;height:auto">
+<svg viewBox="0 0 360 290" role="img" aria-label="페이지 헤더와 레코드 배치: 헤더 뒤에 레코드가 차례로 놓이고 세 번째 레코드는 다음 줄로 이어짐" style="max-width:360px;width:100%;height:auto">
 <text x="60" y="20" font-size="13" font-weight="700" fill="var(--ink)">Page</text>
-<path d="M200,116 H300 V204 H60 V160 H200 Z" fill="var(--line)"/>
+<path d="M280,116 H300 V204 H60 V160 H280 Z" fill="var(--line)"/>
 <g stroke="var(--ink)" stroke-width="1" fill="var(--surface)">
 <rect x="140" y="28" width="160" height="44"/>
 <rect x="60" y="72" width="110" height="44"/>
-<rect x="170" y="72" width="130" height="44"/>
-<rect x="60" y="116" width="140" height="44"/>
+<rect x="170" y="72" width="130" height="44" fill="var(--mark)"/>
+<rect x="60" y="116" width="90" height="44" fill="var(--mark)"/>
+<rect x="150" y="116" width="130" height="44"/>
 </g>
 <rect x="60" y="28" width="80" height="44" fill="var(--blue)" stroke="var(--warn)" stroke-width="1.8"/>
 <rect x="60" y="28" width="240" height="176" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
@@ -3803,13 +3804,14 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <text x="220" y="54">Record</text>
 <text x="115" y="98">Record</text>
 <text x="235" y="98">Record</text>
-<text x="130" y="142">Record</text>
+<text x="105" y="142">이어짐 →</text>
+<text x="215" y="142">Record</text>
 <text x="180" y="186" fill="var(--muted)">Free space</text>
 </g>
 <text x="60" y="228" font-size="11" font-weight="700" fill="var(--ink)">Header may contain</text>
 <text x="60" y="244" font-size="10" fill="var(--ink)">· Number of records · Free space</text>
 <text x="60" y="258" font-size="10" fill="var(--ink)">· Maybe a next/last pointer · Bitmaps, Slot Table</text>
-<text x="60" y="278" font-size="10" fill="var(--muted)">파란 칸 = 헤더, 흰 칸 = 레코드, 회색 = 빈 공간</text>
+<text x="60" y="278" font-size="10" fill="var(--muted)">노란 두 칸 = 다음 줄로 이어진 한 레코드, 회색 = 빈 공간</text>
 </svg>
 <figcaption><b>그림 16-9</b> 페이지 헤더 = 레코드 수·빈 공간·다음/마지막 포인터·비트맵·슬롯 표를 담고, 레코드는 헤더 뒤에 이어서 배치</figcaption>
 </figure>
@@ -4007,49 +4009,37 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <p>레코드 길이가 제각각이면 번호와 길이를 곱해 위치를 계산할 수 없다. 그래서 각 레코드가 어디서 시작하는지, 레코드를 추가·삭제하면 어떻게 되는지가 새 문제가 된다(p.29).</p>
 <p>아래 그림은 길이가 8, 6, 14, 5로 서로 다른 레코드가 들어 있는 페이지이다.</p>
 <figure class="fig" data-fig="ch16-u03-fig14">
-<svg viewBox="0 0 360 320" role="img" aria-label="가변 길이 레코드 페이지: 레코드 길이 8, 6, 14, 5 바이트 표시" style="max-width:360px;width:100%;height:auto">
-<defs>
-<marker id="ch16-u03-fig14-ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>
-<marker id="ch16-u03-fig14-ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
-</defs>
-<text x="10" y="20" font-size="13" font-weight="700" fill="var(--ink)">Variable Length Records</text>
-<text x="40" y="52" font-size="11" font-weight="700" fill="var(--ink)">Page</text>
-<rect x="40" y="58" width="260" height="204" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<svg viewBox="0 0 360 294" role="img" aria-label="가변 길이 레코드 페이지: 헤더 뒤에 길이 8, 6, 14, 5인 레코드가 이어지고 14인 레코드는 두 줄에 걸침" style="max-width:360px;width:100%;height:auto">
+<text x="50" y="20" font-size="13" font-weight="700" fill="var(--ink)">Variable Length Records</text>
+<text x="50" y="44" font-size="11" font-weight="700" fill="var(--ink)">Page</text>
+<rect x="50" y="176" width="260" height="42" fill="var(--line)"/>
 <g stroke="var(--ink)" stroke-width="1" fill="var(--surface)">
-<rect x="110" y="58" width="190" height="34"/>
-<rect x="40" y="124" width="120" height="34"/>
-<rect x="160" y="124" width="140" height="34"/>
-<rect x="40" y="190" width="180" height="34"/>
-<rect x="220" y="190" width="80" height="34"/>
+<rect x="143.6" y="50" width="166.4" height="42"/>
+<rect x="50" y="92" width="124.8" height="42"/>
+<rect x="174.8" y="92" width="135.2" height="42" fill="var(--mark)"/>
+<rect x="50" y="134" width="156" height="42" fill="var(--mark)"/>
+<rect x="206" y="134" width="104" height="42"/>
 </g>
-<rect x="40" y="58" width="70" height="34" fill="var(--blue)" stroke="var(--ink)" stroke-width="1"/>
-<text x="75" y="79" font-size="11" font-style="italic" font-weight="700" fill="#fff" text-anchor="middle">Header</text>
-<g font-size="11" fill="var(--ink)">
-<text x="118" y="79">Record</text>
-<text x="52" y="145">Record</text>
-<text x="172" y="145">Record</text>
-<text x="228" y="211">Record</text>
+<rect x="50" y="50" width="93.6" height="42" fill="var(--blue)" stroke="var(--ink)" stroke-width="1"/>
+<rect x="50" y="50" width="260" height="168" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<g font-size="11" fill="var(--ink)" text-anchor="middle">
+<text x="96.8" y="75" font-style="italic" font-weight="700" fill="#fff">Header</text>
+<text x="226.8" y="68">Record #1</text>
+<text x="112.4" y="110">Record #2</text>
+<text x="242.4" y="110">Record #3</text>
+<text x="128" y="159">#3 이어짐 →</text>
+<text x="258" y="152">Record #4</text>
+<text x="180" y="201" fill="var(--muted)">Free space</text>
 </g>
-<g stroke="var(--muted)" stroke-width="2" marker-end="url(#ch16-u03-fig14-ga)">
-<line x1="164" y1="75" x2="200" y2="75"/>
-<line x1="98" y1="141" x2="130" y2="141"/>
-<line x1="218" y1="141" x2="280" y2="141"/>
-<line x1="50" y1="207" x2="200" y2="207"/>
+<g font-size="11" font-weight="700" fill="var(--warn)" text-anchor="middle">
+<text x="226.8" y="84">길이 8</text>
+<text x="112.4" y="126">길이 6</text>
+<text x="242.4" y="126">길이 14 (두 줄)</text>
+<text x="258" y="168">길이 5</text>
 </g>
-<g stroke="var(--warn)" stroke-width="1.6" marker-start="url(#ch16-u03-fig14-ra)" marker-end="url(#ch16-u03-fig14-ra)">
-<line x1="110" y1="104" x2="300" y2="104"/>
-<line x1="40" y1="170" x2="160" y2="170"/>
-<line x1="40" y1="236" x2="220" y2="236"/>
-<line x1="220" y1="236" x2="300" y2="236"/>
-</g>
-<g font-size="12" font-weight="700" fill="var(--warn)" text-anchor="middle">
-<text x="205" y="118">8</text>
-<text x="100" y="184">6</text>
-<text x="130" y="250">14</text>
-<text x="260" y="250">5</text>
-</g>
-<text x="10" y="290" font-size="11" font-weight="700" fill="var(--ink)">How do we know where each record begins?</text>
-<text x="10" y="310" font-size="11" font-weight="700" fill="var(--ink)">What happens when we add and delete records?</text>
+<text x="50" y="242" font-size="11" font-weight="700" fill="var(--ink)">How do we know where each record begins?</text>
+<text x="50" y="260" font-size="11" font-weight="700" fill="var(--ink)">What happens when we add and delete records?</text>
+<text x="50" y="284" font-size="10" fill="var(--muted)">칸 폭 = 길이 비율, 노란 두 칸 = 다음 줄로 이어진 #3</text>
 </svg>
 <figcaption><b>그림 16-14</b> 가변 길이 레코드 = 길이가 제각각이라 시작 위치 파악이 어렵고, 삽입·삭제 시 경계 관리 문제 발생</figcaption>
 </figure>
