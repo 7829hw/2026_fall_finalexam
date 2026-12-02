@@ -35,7 +35,11 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:var(--bar-h);padding:5px max(var(--gutter),env(safe-area-inset-right,0px),calc((100% - var(--wrap-max))/2 + var(--gutter))) 5px max(var(--gutter),env(safe-area-inset-left,0px),calc((100% - var(--wrap-max))/2 + var(--gutter)))}
 /* header slides away while reading down, comes back on any scroll up */
 .bar,.nav{transition:transform .28s cubic-bezier(.2,.7,.2,1);will-change:transform}
-html.bar-hidden .bar{transform:translateY(calc(-100% - 1px));box-shadow:none}
+html.bar-hidden .bar{transform:translateY(calc(-100% - 1px - env(safe-area-inset-top,0px)));box-shadow:none}
+/* translucent bar: iOS Safari would otherwise extend its solid color into the status bar */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red 50%,transparent)){
+  .bar{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+}
 html.bar-hidden .nav{transform:translateY(calc(-1 * var(--bar-h)))}
 @media (prefers-reduced-motion:reduce){.bar,.nav{transition:none}}
 .bar h1{font-size:15px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
