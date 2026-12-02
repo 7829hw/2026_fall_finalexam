@@ -5,7 +5,7 @@
   --code-bg:#1F2933; --code-ink:#E6EDF3; --code-cm:#8FA1B3; --code-kw:#7EE2A8; --code-str:#F5D58A;
   --blank:#1E2833; --exam:#9A6700; --exam-soft:#FDF4D6;
   --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  --bar-h:56px; --chips-h:0px; --wrap-max:1120px; --gutter:20px;
+  --bar-h:56px; --wrap-max:1120px; --gutter:20px;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -25,23 +25,13 @@
   --code-bg:#0F1419; --blank:#E4E9EE; --exam:#E8C35A; --exam-soft:#3A3115;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;--bar-vis:var(--bar-h);scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--bar-vis) + var(--chips-h) + 16px)}
-html.bar-hidden{--bar-vis:0px}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 body{-webkit-tap-highlight-color:transparent;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all}
 code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 
 /* top bar */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:var(--bar-h);padding:5px max(var(--gutter),env(safe-area-inset-right,0px),calc((100% - var(--wrap-max))/2 + var(--gutter))) 5px max(var(--gutter),env(safe-area-inset-left,0px),calc((100% - var(--wrap-max))/2 + var(--gutter)))}
-/* header slides away while reading down, comes back on any scroll up */
-.bar,.nav{transition:transform .28s cubic-bezier(.2,.7,.2,1);will-change:transform}
-html.bar-hidden .bar{transform:translateY(calc(-100% - 1px - env(safe-area-inset-top,0px)));box-shadow:none}
-/* translucent bar: iOS Safari would otherwise extend its solid color into the status bar */
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red 50%,transparent)){
-  .bar{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
-}
-html.bar-hidden .nav{transform:translateY(calc(-1 * var(--bar-h)))}
-@media (prefers-reduced-motion:reduce){.bar,.nav{transition:none}}
+.bar{position:relative;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:var(--bar-h);padding:5px max(var(--gutter),env(safe-area-inset-right,0px),calc((100% - var(--wrap-max))/2 + var(--gutter))) 5px max(var(--gutter),env(safe-area-inset-left,0px),calc((100% - var(--wrap-max))/2 + var(--gutter)))}
 .bar h1{font-size:15px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toggle{flex:none;min-height:40px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--green);color:var(--green);background:transparent;border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .toggle[aria-pressed="true"]{background:var(--green);color:var(--surface)}
@@ -49,7 +39,7 @@ html.bar-hidden .nav{transform:translateY(calc(-1 * var(--bar-h)))}
 
 /* layout */
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:var(--wrap-max);margin:0 auto;padding:28px max(var(--gutter),env(safe-area-inset-right,0px)) 80px max(var(--gutter),env(safe-area-inset-left,0px))}
-.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar-h) + 20px);align-self:start;font-size:14px;max-height:calc(100vh - var(--bar-h) - 40px);max-height:calc(100dvh - var(--bar-h) - 40px);overflow-y:auto;overscroll-behavior:contain}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start;font-size:14px;max-height:calc(100vh - env(safe-area-inset-top,0px) - 40px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 40px);overflow-y:auto;overscroll-behavior:contain}
 .nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
 .nav li a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
 .nav li a:hover{color:var(--ink)}
@@ -153,11 +143,10 @@ main{min-width:0}
   details.q summary{padding:6px 0;min-height:44px}
   .toggle{min-height:44px}
 }
-/* phones, small tablets, short landscape phones: one column + sticky chip bar */
+/* phones, small tablets, short landscape phones: one column + chip bar that scrolls with the page */
 @media (max-width:900px), (max-height:520px) and (max-width:1100px){
-  :root{--chips-h:57px}
   .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
-  .nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar-h));z-index:4;max-height:none;overflow:visible;
+  .nav{position:static;z-index:4;max-height:none;overflow:visible;
        margin:0 calc(-1 * max(var(--gutter),env(safe-area-inset-right,0px))) 16px calc(-1 * max(var(--gutter),env(safe-area-inset-left,0px)));background:var(--paper);border-bottom:1px solid var(--line)}
   .nav ol{display:flex;flex-wrap:nowrap;gap:6px;border:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
           padding:8px max(var(--gutter),env(safe-area-inset-right,0px)) 8px max(var(--gutter),env(safe-area-inset-left,0px));scroll-padding:0 var(--gutter)}

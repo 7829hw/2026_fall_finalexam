@@ -1,4 +1,4 @@
-/* 기말고사 총정리 공통 동작: 테마, 상단바 자동 숨김, 빈칸 모드, 목차 이동, 답 펼치기 */
+/* 기말고사 총정리 공통 동작: 테마, 빈칸 모드, 목차 이동, 답 펼치기 */
 (function(){
   var root=document.documentElement;
   var bar=document.querySelector('.bar'),nav=document.querySelector('.nav');
@@ -54,58 +54,15 @@
 
   if(!bar)return;
 
-  /* keep sticky offsets in sync with the real header height (fonts, zoom, rotation) */
-  function sizes(){
-    root.style.setProperty('--bar-h',bar.offsetHeight+'px');
-    var chips=!!nav&&getComputedStyle(nav).position==='sticky'&&getComputedStyle(nav).top!=='auto'&&nav.offsetWidth>=bar.offsetWidth-2;
-    root.style.setProperty('--chips-h',chips?nav.offsetHeight+'px':'0px');
-  }
-  sizes();window.addEventListener('resize',sizes);window.addEventListener('orientationchange',sizes);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizes);
-
-  /* ---- auto-hide header ---- */
-  var hidden=false,lastY=window.scrollY,acc=0,lock=false,lockT=0,ticking=false;
-  function setHidden(h){
-    if(h===hidden)return;hidden=h;root.classList.toggle('bar-hidden',h);
-  }
-  /* only keyboard focus pins the header; a button that was clicked or tapped keeps focus
-     afterwards, and treating that as "user is in the header" froze the bar open */
-  function keyboardFocusInBar(){
-    var a=document.activeElement;
-    if(!a||!bar.contains(a))return false;
-    try{return a.matches(':focus-visible')}catch(e){return false}
-  }
-  function onScroll(){
-    ticking=false;
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    var y=Math.min(Math.max(window.scrollY,0),max); /* ignore iOS rubber-band */
-    var dy=y-lastY;lastY=y;
-    if(lock)return;
-    if(y<=bar.offsetHeight){acc=0;setHidden(false);return;}
-    if(keyboardFocusInBar()){setHidden(false);return;}
-    if((dy>0&&acc<0)||(dy<0&&acc>0))acc=0;  /* direction changed */
-    acc+=dy;
-    if(acc>12)setHidden(true);
-    else if(acc<-12)setHidden(false);
-  }
-  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
-  bar.addEventListener('focusin',function(){if(keyboardFocusInBar())setHidden(false)});
   /* a mouse click focuses the button; drop that focus so nothing in the bar looks "active" */
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button');
     if(b&&e.detail>0)b.blur();
   });
 
-  /* while a nav jump is animating, pick the end state up front so the target lands below the visible bars */
   function jumpTo(t,smooth){
-    var down=t.getBoundingClientRect().top>0;
-    lock=true;setHidden(down&&t.getBoundingClientRect().top+window.scrollY>bar.offsetHeight*2);
     var pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
     window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-pad),behavior:smooth?'smooth':'auto'});
-    clearTimeout(lockT);
-    var done=function(){lock=false;lastY=window.scrollY;acc=0;window.removeEventListener('scrollend',done);};
-    if('onscrollend' in window)window.addEventListener('scrollend',done);
-    lockT=setTimeout(done,smooth?1200:100);
   }
 
   /* ---- blank mode (remembered per page) ---- */
