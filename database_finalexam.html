@@ -223,6 +223,40 @@ figure.fig figcaption b{color:var(--green)}
 .ch14-u01-fig07-t th,.ch14-u01-fig07-t td{padding:3px 2px;line-height:1.3}
 .ch14-u01-fig07-t th{font-size:10px}
 .ch14-u01-fig07-t td:nth-child(-n+3){white-space:nowrap}
+/* ch19-u04-fig04 */
+.ch19-u04-fig04-title{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px 4px}
+.ch19-u04-fig04-pair{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.ch19-u04-fig04-panel{display:block;width:100%;height:auto}
+.ch19-u04-fig04-note{text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+@media (min-width:640px){.ch19-u04-fig04-pair{grid-template-columns:1fr 1fr;align-items:start}}
+/* ch19-u04-fig12 */
+.ch19-u04-fig12-title{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px 4px}
+.ch19-u04-fig12-pair{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.ch19-u04-fig12-panel{display:block;width:100%;height:auto}
+.ch19-u04-fig12-note{text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+@media (min-width:640px){.ch19-u04-fig12-pair{grid-template-columns:1fr 1fr;align-items:start}}
+/* ch19-u03-fig10 */
+.ch19-u03-fig10-title{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px 4px}
+.ch19-u03-fig10-pair{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.ch19-u03-fig10-panel{display:block;width:100%;height:auto}
+@media (min-width:640px){.ch19-u03-fig10-pair{grid-template-columns:1fr 1fr;align-items:start}}
+.ch19-u03-fig10-note{text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+.ch19-u03-fig10-key{display:inline-block;width:18px;height:12px;border:1.5px dashed var(--warn);border-radius:2px;vertical-align:-2px}
+/* ch19-u04-fig14 */
+.ch19-u04-fig14-title{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px 4px}
+.ch19-u04-fig14-pair{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.ch19-u04-fig14-panel{display:block;width:100%;height:auto}
+@media (min-width:640px){.ch19-u04-fig14-pair{grid-template-columns:1fr 1fr;align-items:start}}
+/* ch19-u04-fig16 */
+.ch19-u04-fig16-title{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px 4px}
+.ch19-u04-fig16-pair{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.ch19-u04-fig16-panel{display:block;width:100%;height:auto}
+@media (min-width:640px){.ch19-u04-fig16-pair{grid-template-columns:1fr 1fr;align-items:start}}
+/* ch19-u04-fig19 */
+.ch19-u04-fig19-title{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px 4px}
+.ch19-u04-fig19-pair{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.ch19-u04-fig19-panel{display:block;width:100%;height:auto}
+@media (min-width:640px){.ch19-u04-fig19-pair{grid-template-columns:1fr 1fr;align-items:start}}
 </style>
 <link rel="stylesheet" href="assets/typography.css">
 </head>
@@ -11758,13 +11792,14 @@ AND    S.b = T.b;</code></pre>
 
 <h3>19-4 PNLJ와 BNLJ 비교</h3>
 <p>p.28은 R 4페이지, S 3페이지, B = 4인 작은 예로 두 알고리즘이 페이지를 처리하는 순서와 I/O 비용을 비교한다. 아래 그림에서 칸 안의 숫자가 처리 순서이다.</p>
-<figure class="fig" data-fig="ch19-u03-fig10">
-<svg viewBox="0 0 330 730" role="img" aria-label="PNLJ와 BNLJ의 스캔 순서 비교(같은 입력, B=4)" font-family="sans-serif" style="display:block;width:100%;max-width:400px;height:auto;margin:0 auto">
+<figure class="fig" data-fig="ch19-u03-fig10" aria-label="PNLJ와 BNLJ의 스캔 순서 비교(같은 입력, B=4)">
+<div class="ch19-u03-fig10-title">PNLJ vs BNLJ Example</div>
+<div class="ch19-u03-fig10-pair">
+<svg viewBox="8 40 292 295" role="img" aria-label="PNLJ vs BNLJ Example PNLJ" font-family="sans-serif" class="ch19-u03-fig10-panel" style="max-width:380px">
   <defs>
-    <marker id="ch19-u03-fig10-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"></path></marker>
+    <marker id="ch19-u03-fig10-arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"></path></marker>
   </defs>
-  <text x="20" y="32" font-weight="700" style="font-size:20px;fill:var(--ink)">PNLJ vs BNLJ Example</text>
-
+<g id="ch19-u03-fig10-a">
   <!-- PNLJ 패널 -->
   <text x="14" y="62" font-weight="700" style="font-size:15px;fill:var(--blue)">R</text>
   <text x="190" y="62" font-weight="700" text-anchor="middle" style="font-size:16px;fill:var(--ink)">PNLJ</text>
@@ -11786,8 +11821,8 @@ AND    S.b = T.b;</code></pre>
     <rect x="22" y="99" width="44" height="9"></rect>
   </g>
   <!-- 축 -->
-  <line x1="96" y1="262" x2="96" y2="58" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr)"></line>
-  <line x1="96" y1="264" x2="292" y2="264" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr)"></line>
+  <line x1="96" y1="262" x2="96" y2="58" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr-a)"></line>
+  <line x1="96" y1="264" x2="292" y2="264" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr-a)"></line>
   <!-- PNLJ 셀: 번호 = r*3 + s + 1 -->
   <g fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--warn)">
     <rect x="110" y="220" width="48" height="38" rx="3"></rect>
@@ -11834,6 +11869,13 @@ AND    S.b = T.b;</code></pre>
   <text x="284" y="290" font-weight="700" style="font-size:15px;fill:var(--exam)">S</text>
   <text x="14" y="326" font-weight="700" style="font-size:15px;fill:var(--ink)">IO Cost: 4 + <tspan style="fill:var(--warn)">4</tspan>*3 = 16</text>
 
+</g>
+</svg>
+<svg viewBox="8 360 292 319" role="img" aria-label="PNLJ vs BNLJ Example BNLJ" font-family="sans-serif" class="ch19-u03-fig10-panel" style="max-width:380px">
+  <defs>
+    <marker id="ch19-u03-fig10-arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"></path></marker>
+  </defs>
+<g id="ch19-u03-fig10-b">
   <g transform="translate(-330 320)">
   <!-- BNLJ 패널 (ox = 330) -->
   <text x="344" y="62" font-weight="700" style="font-size:15px;fill:var(--blue)">R</text>
@@ -11854,8 +11896,8 @@ AND    S.b = T.b;</code></pre>
     <rect x="352" y="85" width="44" height="9"></rect>
     <rect x="352" y="99" width="44" height="9"></rect>
   </g>
-  <line x1="426" y1="262" x2="426" y2="58" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr)"></line>
-  <line x1="426" y1="264" x2="622" y2="264" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr)"></line>
+  <line x1="426" y1="262" x2="426" y2="58" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr-b)"></line>
+  <line x1="426" y1="264" x2="622" y2="264" stroke-width="1.5" style="stroke:var(--ink)" marker-end="url(#ch19-u03-fig10-arr-b)"></line>
   <!-- BNLJ 청크 점선 상자: 열(S 페이지)마다 R 2장씩 -->
   <g fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--warn)">
     <rect x="440" y="172" width="48" height="86" rx="3"></rect>
@@ -11897,12 +11939,10 @@ AND    S.b = T.b;</code></pre>
   <text x="344" y="350" style="font-size:13px;fill:var(--ink)">(B=4 in this example)</text>
 
   </g>
-  <g transform="translate(0 330)">
-  <!-- 범례 -->
-  <rect x="20" y="378" width="18" height="12" fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--warn)"></rect>
-  <text x="46" y="389" style="font-size:12px;fill:var(--muted)">빨간 점선 상자 = 한 번에 처리하는 묶음</text>
-  </g>
+</g>
 </svg>
+</div>
+<div class="ch19-u03-fig10-note"><span class="ch19-u03-fig10-key"></span> 빨간 점선 상자 = 한 번에 처리하는 묶음</div>
 <figcaption><b>그림 19-10</b> PNLJ와 BNLJ 비교 = 같은 입력(B=4), IO 16 → 10으로 감소, 숫자는 처리 순서(강의자료 28쪽)</figcaption>
 </figure>
 <p>그림 19-10의 PNLJ는 R 페이지 하나를 읽고 S의 1, 2, 3번 페이지를 차례로 읽은 뒤, 다음 R 페이지로 넘어가 다시 S를 처음부터 읽는다(4, 5, 6 → 7, 8, 9 → 10, 11, 12). BNLJ는 R 2페이지를 한 번에 올려 두고, S 페이지 하나를 읽을 때 두 R 페이지와의 비교(1, 2)를 함께 끝낸다.</p>
@@ -12157,50 +12197,39 @@ WHERE R.sid = S.sid
 <li>선택 푸시다운 후 = 500 + (250 × 1000)</li>
 </ul>
 <p>아래 그림은 결정 1로, 두 계획의 트리와 비용을 나란히 놓고 계획 2를 고른다(p.38).</p>
-<figure class="fig" data-fig="ch19-u04-fig04">
-<svg viewBox="0 0 410 360" role="img" aria-label="결정 1: 계획 1 500,500 IOs 대 계획 2 250,500 IOs 비교, 계획 2는 σ rating > 5가 Sailors 바로 위에 있음" font-family="sans-serif" style="display:block;width:100%;max-width:410px;height:auto;margin:0 auto">
+<figure class="fig" data-fig="ch19-u04-fig04" aria-label="결정 1: 계획 1 500,500 IOs 대 계획 2 250,500 IOs 비교, 계획 2는 σ rating &gt; 5가 Sailors 바로 위에 있음">
+<div class="ch19-u04-fig04-title">Decision 1</div>
+<div class="ch19-u04-fig04-pair">
+<svg viewBox="-4 42 259 288" style="max-width:337px" role="img" aria-label="Decision 1 계획 1" font-family="sans-serif" class="ch19-u04-fig04-panel">
   <defs>
-    <marker id="ch19-u04-fig04-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+    <marker id="ch19-u04-fig04-ink-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
   </defs>
-  <text x="20" y="28" font-weight="700" style="font-size:18px;fill:var(--ink)">Decision 1</text>
-
+  <line x1="110" y1="128" x2="110" y2="104" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-a)"></line>
+  <line x1="110" y1="176" x2="110" y2="150" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-a)"></line>
+  <line x1="110" y1="224" x2="110" y2="198" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-a)"></line>
+  <line x1="55" y1="306" x2="92" y2="256" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-a)"></line>
+  <line x1="150" y1="306" x2="126" y2="256" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-a)"></line>
+  <text x="110" y="92" text-anchor="middle" style="font-size:14px;fill:var(--ink)">π sname</text>
+  <text x="110" y="140" text-anchor="middle" style="font-size:14px;fill:var(--ink)">σ bid=100</text>
+  <text x="110" y="188" text-anchor="middle" style="font-size:14px;fill:var(--ink)">σ rating &gt; 5</text>
+  <text x="110" y="236" text-anchor="middle" style="font-size:14px;fill:var(--ink)">⋈ sid = sid</text>
   <text x="110" y="62" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 1</text>
-  <text x="290" y="62" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 2</text>
-
-  <!-- Plan 1 cost -->
   <text x="170" y="92" style="font-size:12px;fill:var(--warn)">500,500 IOs</text>
-  <!-- Plan 2 cost -->
-  <text x="335" y="92" style="font-size:12px;fill:var(--warn)">250,500 IOs</text>
-
-  <!-- Plan 1 edges -->
-  <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink)">
-    <line x1="110" y1="128" x2="110" y2="104"></line>
-    <line x1="110" y1="176" x2="110" y2="150"></line>
-    <line x1="110" y1="224" x2="110" y2="198"></line>
-    <line x1="55" y1="306" x2="92" y2="256"></line>
-    <line x1="150" y1="306" x2="126" y2="256"></line>
-  </g>
-  <!-- Plan 2 edges -->
-  <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink)">
-    <line x1="290" y1="128" x2="290" y2="104"></line>
-    <line x1="290" y1="178" x2="290" y2="147"></line>
-    <line x1="255" y1="246" x2="272" y2="211"></line>
-    <line x1="340" y1="246" x2="312" y2="211"></line>
-    <line x1="240" y1="316" x2="240" y2="267"></line>
-  </g>
-
-  <!-- Plan 1 nodes -->
-  <g font-size="14" text-anchor="middle" style="fill:var(--ink)">
-    <text x="110" y="92">π sname</text>
-    <text x="110" y="140">σ bid=100</text>
-    <text x="110" y="188">σ rating &gt; 5</text>
-    <text x="110" y="236">⋈ sid = sid</text>
-  </g>
   <text x="110" y="251" text-anchor="middle" style="font-size:11px;fill:var(--ink)">(PAGE NESTED LOOPS)</text>
   <text x="50" y="320" text-anchor="middle" style="font-size:11px;fill:var(--ink)">Sailors (SCAN)</text>
   <text x="150" y="320" text-anchor="middle" style="font-size:12px;fill:var(--ink)">Reserves (SCAN)</text>
-
-  <!-- Plan 2 nodes -->
+</svg>
+<svg viewBox="182 42 238 300" style="max-width:309px" role="img" aria-label="Decision 1 계획 2" font-family="sans-serif" class="ch19-u04-fig04-panel">
+  <defs>
+    <marker id="ch19-u04-fig04-ink-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+  </defs>
+  <line x1="290" y1="128" x2="290" y2="104" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-b)"></line>
+  <line x1="290" y1="178" x2="290" y2="147" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-b)"></line>
+  <line x1="255" y1="246" x2="272" y2="211" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-b)"></line>
+  <line x1="340" y1="246" x2="312" y2="211" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-b)"></line>
+  <line x1="240" y1="316" x2="240" y2="267" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig04-ink-b)"></line>
+  <text x="290" y="62" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 2</text>
+  <text x="335" y="92" style="font-size:12px;fill:var(--warn)">250,500 IOs</text>
   <text x="290" y="92" text-anchor="middle" style="font-size:14px;fill:var(--ink)">π sname</text>
   <text x="290" y="140" text-anchor="middle" style="font-size:14px;fill:var(--ink)">σ bid=100</text>
   <text x="290" y="190" text-anchor="middle" style="font-size:14px;fill:var(--ink)">⋈ sid = sid</text>
@@ -12208,9 +12237,9 @@ WHERE R.sid = S.sid
   <text x="240" y="262" text-anchor="middle" style="font-size:14px;fill:var(--ink)">σ rating &gt; 5</text>
   <text x="256" y="332" text-anchor="middle" style="font-size:12px;fill:var(--ink)">Sailors (SCAN)</text>
   <text x="352" y="262" text-anchor="middle" style="font-size:12px;fill:var(--ink)">Reserves (SCAN)</text>
-
-  <text x="205" y="354" text-anchor="middle" style="font-size:11px;fill:var(--muted)">각 트리는 아래에서 위로 실행</text>
 </svg>
+</div>
+<div class="ch19-u04-fig04-note">각 트리는 아래에서 위로 실행</div>
 <figcaption><b>그림 19-14</b> 결정 1 = 계획 1(500,500 IOs)과 계획 2(250,500 IOs) 비교 → 선택 푸시다운만으로 I/O 약 절반 감소</figcaption>
 </figure>
 <p>그림 19-14처럼 σ<sub>rating&gt;5</sub>의 위치만 바뀌었는데 I/O가 500,500에서 250,500으로 약 절반이 된다. σ<sub>bid=100</sub>은 아직 조인 위에 남아 있다.</p>
@@ -12577,38 +12606,20 @@ WHERE R.sid = S.sid
 <li>구체화 후 = 1000 + 500 + 250 + (10 × 250) = 4,250</li>
 </ul>
 <p>아래 그림은 결정 4이다(p.51).</p>
-<figure class="fig" data-fig="ch19-u04-fig12">
-<svg viewBox="0 0 420 355" role="img" aria-label="결정 4: 계획 4 6,000 IOs 대 계획 5 4,250 IOs 비교, 계획 5는 σ rating > 5 결과를 Materialized 노드로 저장한 뒤 조인" font-family="sans-serif" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto">
+<figure class="fig" data-fig="ch19-u04-fig12" aria-label="결정 4: 계획 4 6,000 IOs 대 계획 5 4,250 IOs 비교, 계획 5는 σ rating &gt; 5 결과를 Materialized 노드로 저장한 뒤 조인">
+<div class="ch19-u04-fig12-title">Decision 4</div>
+<div class="ch19-u04-fig12-pair">
+<svg viewBox="15 42 206 245" style="max-width:268px" role="img" aria-label="Decision 4 계획 4" font-family="sans-serif" class="ch19-u04-fig12-panel">
   <defs>
-    <marker id="ch19-u04-fig12-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+    <marker id="ch19-u04-fig12-ink-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
   </defs>
-  <text x="20" y="28" font-weight="700" style="font-size:18px;fill:var(--ink)">Decision 4</text>
-
+  <line x1="105" y1="126" x2="105" y2="108" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-a)"></line>
+  <line x1="60" y1="198" x2="92" y2="164" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-a)"></line>
+  <line x1="150" y1="198" x2="118" y2="164" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-a)"></line>
+  <line x1="60" y1="250" x2="60" y2="222" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-a)"></line>
+  <line x1="150" y1="250" x2="150" y2="222" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-a)"></line>
   <text x="105" y="62" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 4</text>
-  <text x="315" y="62" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 5</text>
-
   <text x="150" y="92" style="font-size:12px;fill:var(--warn)">6,000 IOs</text>
-  <text x="352" y="92" style="font-size:12px;fill:var(--warn)">4,250 IOs</text>
-
-  <!-- 계획 4 간선 -->
-  <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink)">
-    <line x1="105" y1="126" x2="105" y2="108"></line>
-    <line x1="60" y1="198" x2="92" y2="164"></line>
-    <line x1="150" y1="198" x2="118" y2="164"></line>
-    <line x1="60" y1="250" x2="60" y2="222"></line>
-    <line x1="150" y1="250" x2="150" y2="222"></line>
-  </g>
-  <!-- 계획 5 간선 -->
-  <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink)">
-    <line x1="315" y1="126" x2="315" y2="108"></line>
-    <line x1="270" y1="198" x2="300" y2="164"></line>
-    <line x1="362" y1="198" x2="332" y2="164"></line>
-    <line x1="270" y1="250" x2="270" y2="222"></line>
-    <line x1="362" y1="250" x2="362" y2="222"></line>
-    <line x1="362" y1="296" x2="362" y2="268"></line>
-  </g>
-
-  <!-- 계획 4 노드 -->
   <text x="105" y="100" text-anchor="middle" style="font-size:14px;fill:var(--ink)">π sname</text>
   <text x="105" y="140" text-anchor="middle" style="font-size:14px;fill:var(--ink)">⋈ sid = sid</text>
   <text x="105" y="156" text-anchor="middle" style="font-size:11px;fill:var(--ink)">(PAGE NESTED LOOPS)</text>
@@ -12618,8 +12629,19 @@ WHERE R.sid = S.sid
   <text x="60" y="277" text-anchor="middle" style="font-size:12px;fill:var(--ink)">(SCAN)</text>
   <text x="150" y="262" text-anchor="middle" style="font-size:12px;fill:var(--ink)">Sailors</text>
   <text x="150" y="277" text-anchor="middle" style="font-size:12px;fill:var(--ink)">(SCAN)</text>
-
-  <!-- 계획 5 노드 -->
+</svg>
+<svg viewBox="225 42 198 293" style="max-width:257px" role="img" aria-label="Decision 4 계획 5" font-family="sans-serif" class="ch19-u04-fig12-panel">
+  <defs>
+    <marker id="ch19-u04-fig12-ink-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+  </defs>
+  <line x1="315" y1="126" x2="315" y2="108" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-b)"></line>
+  <line x1="270" y1="198" x2="300" y2="164" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-b)"></line>
+  <line x1="362" y1="198" x2="332" y2="164" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-b)"></line>
+  <line x1="270" y1="250" x2="270" y2="222" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-b)"></line>
+  <line x1="362" y1="250" x2="362" y2="222" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-b)"></line>
+  <line x1="362" y1="296" x2="362" y2="268" stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig12-ink-b)"></line>
+  <text x="315" y="62" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 5</text>
+  <text x="352" y="92" style="font-size:12px;fill:var(--warn)">4,250 IOs</text>
   <text x="315" y="100" text-anchor="middle" style="font-size:14px;fill:var(--ink)">π sname</text>
   <text x="315" y="140" text-anchor="middle" style="font-size:14px;fill:var(--ink)">⋈ sid = sid</text>
   <text x="315" y="156" text-anchor="middle" style="font-size:11px;fill:var(--ink)">(PAGE NESTED LOOPS)</text>
@@ -12630,9 +12652,9 @@ WHERE R.sid = S.sid
   <text x="270" y="277" text-anchor="middle" style="font-size:12px;fill:var(--ink)">(SCAN)</text>
   <text x="362" y="310" text-anchor="middle" style="font-size:12px;fill:var(--ink)">Sailors</text>
   <text x="362" y="325" text-anchor="middle" style="font-size:12px;fill:var(--ink)">(SCAN)</text>
-
-  <text x="210" y="350" text-anchor="middle" style="font-size:11px;fill:var(--muted)">각 트리는 아래에서 위로 실행</text>
 </svg>
+</div>
+<div class="ch19-u04-fig12-note">각 트리는 아래에서 위로 실행</div>
 <figcaption><b>그림 19-19</b> 결정 4 = 계획 4(6,000 IOs)와 계획 5(4,250 IOs) 비교 → Materialized 노드 삽입만으로 같은 조인 순서에서 I/O 감소</figcaption>
 </figure>
 <p>그림 19-19처럼 조인 순서와 알고리즘은 그대로이고 Materialized 노드만 추가되었는데 6,000 I/O가 4,250 I/O가 된다.</p>
@@ -12657,13 +12679,14 @@ WHERE R.sid = S.sid
 <p>안쪽 임시 테이블이 10페이지밖에 되지 않아 반복 읽기 비용이 2,500으로 작고, 쓰기 비용도 10으로 작다. 바깥 루프 반복은 250번으로 늘었지만 합계는 계획 5보다 조금 줄어든다.</p>
 <p class="memo">p.53에는 "• • For each pageful of high-rated Sailors"처럼 글머리표가 두 번 찍혀 있다. 교수님도 이 쪽을 설명하다가 슬라이드 일부가 잘못된 것 같다며 수정하겠다고 했으나, 고친 부분이 무엇인지는 녹취록에서 분명하지 않다. 계산식과 합계 4,010은 위와 같다.</p>
 <p>아래 그림은 결정 5이다(p.54).</p>
-<figure class="fig" data-fig="ch19-u04-fig14">
-<svg viewBox="0 0 300 592" role="img" aria-label="Decision 5: 계획 5(σ bid=100 외부, Materialized 내부, 4,250 IOs)와 계획 6(σ rating>5 외부, Materialized 내부, 4,010 IOs) 트리 비교" font-family="sans-serif" style="display:block;width:100%;max-width:400px;height:auto;margin:0 auto">
+<figure class="fig" data-fig="ch19-u04-fig14" aria-label="Decision 5: 계획 5(σ bid=100 외부, Materialized 내부, 4,250 IOs)와 계획 6(σ rating&gt;5 외부, Materialized 내부, 4,010 IOs) 트리 비교">
+<div class="ch19-u04-fig14-title">Decision 5</div>
+<div class="ch19-u04-fig14-pair">
+<svg viewBox="35 60 238 265" role="img" aria-label="Decision 5 계획 5" font-family="sans-serif" class="ch19-u04-fig14-panel" style="max-width:309px">
   <defs>
-    <marker id="ch19-u04-fig14-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+    <marker id="ch19-u04-fig14-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
   </defs>
-  <text x="20" y="28" font-weight="700" style="font-size:16px;fill:var(--ink)">Decision 5</text>
-
+<g id="ch19-u04-fig14-a">
   <g>
     <text x="150" y="80" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 5</text>
     <g font-size="16" text-anchor="middle" style="fill:var(--ink)">
@@ -12681,7 +12704,7 @@ WHERE R.sid = S.sid
       <text x="230" y="300">Sailors</text>
       <text x="230" y="316">(SCAN)</text>
     </g>
-    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig14-ah)">
+    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig14-ah-a)">
       <line x1="150" y1="122" x2="150" y2="106"></line>
       <line x1="80" y1="178" x2="138" y2="159"></line>
       <line x1="220" y1="178" x2="162" y2="159"></line>
@@ -12690,7 +12713,13 @@ WHERE R.sid = S.sid
       <line x1="230" y1="292" x2="230" y2="243"></line>
     </g>
   </g>
-
+</g>
+</svg>
+<svg viewBox="37 322 236 265" role="img" aria-label="Decision 5 계획 6" font-family="sans-serif" class="ch19-u04-fig14-panel" style="max-width:307px">
+  <defs>
+    <marker id="ch19-u04-fig14-ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+  </defs>
+<g id="ch19-u04-fig14-b">
   <g transform="translate(0 262)">
     <text x="150" y="80" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 6</text>
     <g font-size="16" text-anchor="middle" style="fill:var(--ink)">
@@ -12708,7 +12737,7 @@ WHERE R.sid = S.sid
       <text x="230" y="300">Reserves</text>
       <text x="230" y="316">(SCAN)</text>
     </g>
-    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig14-ah)">
+    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig14-ah-b)">
       <line x1="150" y1="122" x2="150" y2="106"></line>
       <line x1="80" y1="178" x2="138" y2="159"></line>
       <line x1="220" y1="178" x2="162" y2="159"></line>
@@ -12717,7 +12746,9 @@ WHERE R.sid = S.sid
       <line x1="230" y1="292" x2="230" y2="243"></line>
     </g>
   </g>
+</g>
 </svg>
+</div>
 <figcaption><b>그림 19-20</b> 결정 5 = 계획 5(4,250 IOs) 대 계획 6(4,010 IOs) → 조인 순서를 바꾼 계획 6이 I/O 240 감소</figcaption>
 </figure>
 <p>그림 19-20처럼 4,250 I/O가 4,010 I/O로 줄어 계획 6이 선택된다. p.55의 진행 정리에는 "구체화한 안쪽 루프(4,250)"와 "구체화와 함께 조인 순서 재변경(4,010)"이 추가되고, 다음 단계로 조인 알고리즘 변경을 예고한다.</p>
@@ -12740,13 +12771,14 @@ WHERE R.sid = S.sid
 </ul>
 <p>안쪽 루프를 도는 바깥 튜플 수는 그대로이지만, 안쪽 임시 테이블 페이지를 한 번 가져와 바깥 3페이지와 모두 비교하므로 안쪽 페이지를 가져오는 횟수가 250번에서 84번으로 준다. 250은 3으로 나누어떨어지지 않으므로 반드시 올림해야 한다.</p>
 <p>아래 그림은 결정 6이다(p.58).</p>
-<figure class="fig" data-fig="ch19-u04-fig16">
-<svg viewBox="0 0 300 592" role="img" aria-label="Decision 6: 계획 6(PAGE NESTED LOOPS, 4,010 IOs)과 계획 7(BLOCK NESTED LOOPS, 2,350 IOs) 트리 비교" font-family="sans-serif" style="display:block;width:100%;max-width:400px;height:auto;margin:0 auto">
+<figure class="fig" data-fig="ch19-u04-fig16" aria-label="Decision 6: 계획 6(PAGE NESTED LOOPS, 4,010 IOs)과 계획 7(BLOCK NESTED LOOPS, 2,350 IOs) 트리 비교">
+<div class="ch19-u04-fig16-title">Decision 6</div>
+<div class="ch19-u04-fig16-pair">
+<svg viewBox="37 60 236 265" role="img" aria-label="Decision 6 계획 6" font-family="sans-serif" class="ch19-u04-fig16-panel" style="max-width:307px">
   <defs>
-    <marker id="ch19-u04-fig16-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+    <marker id="ch19-u04-fig16-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
   </defs>
-  <text x="20" y="28" font-weight="700" style="font-size:16px;fill:var(--ink)">Decision 6</text>
-
+<g id="ch19-u04-fig16-a">
   <g>
     <text x="150" y="80" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 6</text>
     <g font-size="16" text-anchor="middle" style="fill:var(--ink)">
@@ -12764,7 +12796,7 @@ WHERE R.sid = S.sid
       <text x="230" y="300">Reserves</text>
       <text x="230" y="316">(SCAN)</text>
     </g>
-    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig16-ah)">
+    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig16-ah-a)">
       <line x1="150" y1="122" x2="150" y2="106"></line>
       <line x1="80" y1="178" x2="138" y2="159"></line>
       <line x1="220" y1="178" x2="162" y2="159"></line>
@@ -12773,7 +12805,13 @@ WHERE R.sid = S.sid
       <line x1="230" y1="292" x2="230" y2="243"></line>
     </g>
   </g>
-
+</g>
+</svg>
+<svg viewBox="37 322 236 265" role="img" aria-label="Decision 6 계획 7" font-family="sans-serif" class="ch19-u04-fig16-panel" style="max-width:307px">
+  <defs>
+    <marker id="ch19-u04-fig16-ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+  </defs>
+<g id="ch19-u04-fig16-b">
   <g transform="translate(0 262)">
     <text x="150" y="80" font-weight="700" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Query Plan 7</text>
     <g font-size="16" text-anchor="middle" style="fill:var(--ink)">
@@ -12791,7 +12829,7 @@ WHERE R.sid = S.sid
       <text x="230" y="300">Reserves</text>
       <text x="230" y="316">(SCAN)</text>
     </g>
-    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig16-ah)">
+    <g stroke="var(--ink)" stroke-width="1.2" fill="none" marker-end="url(#ch19-u04-fig16-ah-b)">
       <line x1="150" y1="122" x2="150" y2="106"></line>
       <line x1="80" y1="178" x2="138" y2="159"></line>
       <line x1="220" y1="178" x2="162" y2="159"></line>
@@ -12800,7 +12838,9 @@ WHERE R.sid = S.sid
       <line x1="230" y1="292" x2="230" y2="243"></line>
     </g>
   </g>
+</g>
 </svg>
+</div>
 <figcaption><b>그림 19-21</b> 결정 6 = 계획 6(4,010 IOs) 대 계획 7(2,350 IOs) → 블록 중첩 루프 전환으로 I/O 약 41% 감소</figcaption>
 </figure>
 <p>그림 19-21처럼 조인 노드의 이름만 바뀌었는데 4,010 I/O가 2,350 I/O가 된다. p.59의 진행 정리에는 "블록 중첩 루프(2,350)"가 추가되고, 다음 단계로 투영 캐스케이드를 예고한다.</p>
@@ -12884,59 +12924,71 @@ WHERE R.sid = S.sid
 </figure>
 <p>그림 19-22에서 바깥 Reserves 페이지 하나를 만드는 데 1000 I/O가 든다. 이 한 페이지가 메모리에 머무는 동안 Sailors 500페이지를 한 번만 훑으며 조건에 맞는 튜플을 출력한다. 안쪽 Sailors는 선택과 투영을 내려도 전체 스캔이 필요하므로 500 I/O가 그대로 든다.</p>
 <p>아래 그림은 결정 7로, 최종 비교이다(p.62).</p>
-<figure class="fig" data-fig="ch19-u04-fig19">
-<svg viewBox="0 0 300 640" role="img" aria-label="결정 7: 계획 7(2,350 IOs)과 계획 8(1,500 IOs) 비교 트리" font-family="sans-serif" style="display:block;width:100%;max-width:400px;height:auto;margin:0 auto">
+<figure class="fig" data-fig="ch19-u04-fig19" aria-label="결정 7: 계획 7(2,350 IOs)과 계획 8(1,500 IOs) 비교 트리">
+<div class="ch19-u04-fig19-title">Decision 7</div>
+<div class="ch19-u04-fig19-pair">
+<svg viewBox="13 30 252 302" role="img" aria-label="Decision 7 계획 7" font-family="sans-serif" class="ch19-u04-fig19-panel" style="max-width:327px">
   <defs>
-    <marker id="ch19-u04-fig19-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <marker id="ch19-u04-fig19-arr-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0,0 L8,4 L0,8 z" style="fill:var(--ink)"></path>
     </marker>
   </defs>
-  <text x="10" y="22" font-weight="700" style="font-size:15px;fill:var(--ink)">Decision 7</text>
-
+<g id="ch19-u04-fig19-a">
   <!-- 계획 7 -->
   <text x="110" y="50" text-anchor="middle" font-weight="700" style="font-size:14px;fill:var(--ink)">Query Plan 7</text>
   <text x="195" y="84" style="font-size:14px;fill:var(--warn)">2,350 IOs</text>
   <text x="110" y="84" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">π</tspan><tspan dy="4" font-size="12">sname</tspan></text>
-  <line x1="110" y1="122" x2="110" y2="92" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="110" y1="122" x2="110" y2="92" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-a)"></line>
   <text x="110" y="136" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="16">⋈</tspan><tspan dy="4" font-size="11">sid = sid</tspan></text>
   <text x="110" y="158" text-anchor="middle" style="font-size:11px;fill:var(--ink)">(BLOCK NESTED LOOPS)</text>
-  <line x1="50" y1="180" x2="100" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
-  <line x1="170" y1="180" x2="122" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="50" y1="180" x2="100" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-a)"></line>
+  <line x1="170" y1="180" x2="122" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-a)"></line>
   <text x="50" y="195" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">σ</tspan><tspan dy="4" font-size="11">rating &gt; 5</tspan></text>
   <text x="170" y="195" text-anchor="middle" style="font-size:14px;fill:var(--ink)">Materialized</text>
-  <line x1="50" y1="242" x2="50" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="50" y1="242" x2="50" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-a)"></line>
   <text x="50" y="256" text-anchor="middle" style="font-size:13px;fill:var(--ink)">Sailors</text>
   <text x="50" y="272" text-anchor="middle" style="font-size:11px;fill:var(--muted)">(SCAN)</text>
-  <line x1="170" y1="242" x2="170" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="170" y1="242" x2="170" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-a)"></line>
   <text x="170" y="256" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">σ</tspan><tspan dy="4" font-size="11">bid=100</tspan></text>
-  <line x1="170" y1="294" x2="170" y2="264" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="170" y1="294" x2="170" y2="264" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-a)"></line>
   <text x="170" y="308" text-anchor="middle" style="font-size:13px;fill:var(--ink)">Reserves</text>
   <text x="170" y="324" text-anchor="middle" style="font-size:11px;fill:var(--muted)">(SCAN)</text>
 
+</g>
+</svg>
+<svg viewBox="15 330 227 302" role="img" aria-label="Decision 7 계획 8" font-family="sans-serif" class="ch19-u04-fig19-panel" style="max-width:295px">
+  <defs>
+    <marker id="ch19-u04-fig19-arr-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" style="fill:var(--ink)"></path>
+    </marker>
+  </defs>
+<g id="ch19-u04-fig19-b">
   <g transform="translate(-300 300)">
   <!-- 계획 8 -->
   <text x="410" y="50" text-anchor="middle" font-weight="700" style="font-size:14px;fill:var(--ink)">Query Plan 8</text>
   <text x="475" y="84" style="font-size:14px;fill:var(--warn)">1,500 IOs</text>
   <text x="410" y="84" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">π</tspan><tspan dy="4" font-size="12">sname</tspan></text>
-  <line x1="410" y1="122" x2="410" y2="92" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="410" y1="122" x2="410" y2="92" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
   <text x="410" y="136" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="16">⋈</tspan><tspan dy="4" font-size="11">sid = sid</tspan></text>
   <text x="410" y="158" text-anchor="middle" style="font-size:11px;fill:var(--ink)">(BLOCK NESTED LOOPS)</text>
-  <line x1="350" y1="180" x2="400" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
-  <line x1="470" y1="180" x2="420" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="350" y1="180" x2="400" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
+  <line x1="470" y1="180" x2="420" y2="168" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
   <text x="350" y="195" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">π</tspan><tspan dy="4" font-size="12"> sid</tspan></text>
   <text x="470" y="195" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">π</tspan><tspan dy="4" font-size="12"> sid,sname</tspan></text>
-  <line x1="350" y1="242" x2="350" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="350" y1="242" x2="350" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
   <text x="350" y="256" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">σ</tspan><tspan dy="4" font-size="11">bid=100</tspan></text>
-  <line x1="350" y1="294" x2="350" y2="264" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="350" y1="294" x2="350" y2="264" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
   <text x="350" y="308" text-anchor="middle" style="font-size:13px;fill:var(--ink)">Reserves</text>
   <text x="350" y="324" text-anchor="middle" style="font-size:11px;fill:var(--muted)">(SCAN)</text>
-  <line x1="470" y1="242" x2="470" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="470" y1="242" x2="470" y2="204" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
   <text x="470" y="256" text-anchor="middle" style="fill:var(--ink)"><tspan font-size="18" font-style="italic">σ</tspan><tspan dy="4" font-size="11">rating &gt; 5</tspan></text>
-  <line x1="470" y1="294" x2="470" y2="264" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr)"></line>
+  <line x1="470" y1="294" x2="470" y2="264" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ch19-u04-fig19-arr-b)"></line>
   <text x="470" y="308" text-anchor="middle" style="font-size:13px;fill:var(--ink)">Sailors</text>
   <text x="470" y="324" text-anchor="middle" style="font-size:11px;fill:var(--muted)">(SCAN)</text>
   </g>
+</g>
 </svg>
+</div>
 <figcaption><b>그림 19-23</b> 결정 7 = 계획 7(2,350 IOs)과 계획 8(1,500 IOs) 비교 → 프로젝션 캐스케이드와 입력 순서 변경으로 I/O 감소, 각 트리는 아래에서 위로 실행</figcaption>
 </figure>
 <p>그림 19-23처럼 2,350 I/O가 1,500 I/O로 줄어 계획 8이 이 예제의 최종 계획이 된다. 바깥 루프가 BNLJ 청크 하나에 들어가면 안쪽 테이블을 한 번만 읽으면 되므로 구체화도 필요 없다.</p>
