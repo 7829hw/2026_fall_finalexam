@@ -8,7 +8,7 @@ usage:
 <workdir>/plan.json 필요한 키 (docs/MANUAL.md 5장)
   subject, page_title, data_page, hero{d, line, scope, how?} (설명 문장은 docs/voice_sheet.md 참조)
   chapters[{id, num, title, nav, nav_small, fig_prefix, hero_dd, units[uid...]}]
-  update{new_chapters[id...], replace_sections[id...], insert_before?}   (--splice 때만)
+  update{new_chapters[id...], replace_sections[id...], insert_before?}; chapters[].insert_before가 있으면 그 장 앞에   (--splice 때만)
 <workdir>/units/<uid>/
   body.html   h3부터 시작하는 본문 조각 (section/h2/.sum 없이)
   quiz.html   details.q 들만 (h3 없이)
@@ -151,15 +151,20 @@ if splice:
                     q = (q[:hm.start()] + b['quiz'] + '\n\n' + q[hm.end():]) if hm else q.replace('</section>', b['quiz'] + '\n</section>')
                     P = P[:qm.start()] + q + P[qm.end():]
             continue
-        before = plan.get('update', {}).get('insert_before', 'quiz')
+        before = b['ch'].get('insert_before') or plan.get('update', {}).get('insert_before', 'quiz')
         anchor = re.search(r'(<!-- =+[^>]*=+ -->\s*)?<section id="%s">' % re.escape(before), P)
         if not anchor: sys.exit('ASSEMBLE: 끼울 위치 section#%s 없음' % before)
+        # 기준 장의 목차 이름(예: "14장") — dl·예상 문제도 그 장 앞에 끼움
+        am = re.search(r'<li><a href="#%s">([^<]+)<' % re.escape(before), P); anav = am.group(1).strip() if am else None
         P = P[:anchor.start()] + b['sec'] + '\n' + P[anchor.start():]
         P = P.replace('    <li><a href="#%s">' % before, b['nav'] + '\n    <li><a href="#%s">' % before, 1)
-        if '<dt>공부법</dt>' in P: P = P.replace('    <dt>공부법</dt>', b['dl'] + '\n    <dt>공부법</dt>', 1)
+        if anav and '    <dt>%s</dt>' % anav in P: P = P.replace('    <dt>%s</dt>' % anav, b['dl'] + '\n    <dt>%s</dt>' % anav, 1)
+        elif '<dt>공부법</dt>' in P: P = P.replace('    <dt>공부법</dt>', b['dl'] + '\n    <dt>공부법</dt>', 1)
         if b['quiz'] and '<section id="quiz">' in P:
             qs = P.index('<section id="quiz">'); qe = P.index('</section>', qs)
-            P = P[:qe] + '\n' + b['quiz'] + '\n' + P[qe:]
+            hm = re.compile(r'<h3>%s · ' % re.escape(anav)).search(P, qs, qe) if anav else None
+            if hm: P = P[:hm.start()] + b['quiz'] + '\n\n' + P[hm.start():]
+            else: P = P[:qe] + '\n' + b['quiz'] + '\n' + P[qe:]
         if b['traps'] and '<section id="traps">' in P:
             ts = P.index('<section id="traps">'); te = P.index('</table>', ts)
             P = P[:te] + TR(b['traps']) + '\n' + P[te:]
