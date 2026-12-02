@@ -8,20 +8,14 @@
   };
 
   /* ---- theme (shared across all pages) ---- */
-  var THEME_COLOR={light:'#FFFFFF',dark:'#1C232A'};
   function isDark(){
     var cur=root.getAttribute('data-theme');
     return cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function paintMeta(){
-    var c=THEME_COLOR[isDark()?'dark':'light'];
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute('content',c)});
-  }
-  if(root.getAttribute('data-theme'))paintMeta();
   var tb=document.getElementById('themeBtn');
   if(tb)tb.addEventListener('click',function(){
     var next=isDark()?'light':'dark';
-    root.setAttribute('data-theme',next);store.set('theme',next);paintMeta();
+    root.setAttribute('data-theme',next);store.set('theme',next);
   });
 
   /* ---- figures: remember each diagram's drawing size so wide screens can enlarge it (see common.css) ---- */
