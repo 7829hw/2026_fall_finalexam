@@ -479,6 +479,17 @@ class ExistingPagesTests(unittest.TestCase):
             r = py(TOOLS / 'check_figures.py', 'check', '--page', ROOT / f)
             self.assertIn('FIGCHECK: OK', r.stdout, f + r.stdout)
 
+    def test_figcheck_page_ignores_css_selectors(self):
+        fig = '<figure class="fig" data-fig="ch01-u01-fig01"><svg viewBox="0 0 1 1"></svg></figure>'
+        css = '<style>figure.fig[data-fig="ch01-u01-fig01"] svg{min-width:520px}</style>'
+        with tempfile.TemporaryDirectory() as d:
+            page = Path(d) / 'p.html'
+            page.write_text(css + fig, encoding='utf-8')
+            self.assertIn('FIGCHECK: OK (figures 1)', py(TOOLS / 'check_figures.py', 'check', '--page', page).stdout)
+            page.write_text(css + fig + fig, encoding='utf-8')
+            r = py(TOOLS / 'check_figures.py', 'check', '--page', page)
+            self.assertIn('그림 ID 중복 ch01-u01-fig01', r.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()
