@@ -261,16 +261,16 @@ main figure>svg.fz{display:block}
 /* ---------- phone: floating 목차 button + bottom sheet ---------- */
 .toc-fab,.toc-sheet,.toc-scrim{display:none}
 @media (max-width:900px), (max-height:520px) and (max-width:1100px){
-  .toc-fab{display:inline-flex;align-items:center;gap:6px;position:fixed;z-index:20;
+  .toc-fab{display:inline-flex;align-items:center;justify-content:center;position:fixed;z-index:20;
     right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
-    min-height:46px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);
+    width:54px;height:54px;padding:0;border:0;border-radius:999px;background:var(--surface);color:var(--ink);
     font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(20,30,40,.16),0 1px 3px rgba(20,30,40,.10);
     transition:opacity .2s,transform .2s}
   /* frosted glass: the page shows through, blurred enough to keep the label readable */
   @supports ((background:color-mix(in srgb,red 50%,transparent)) and ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)))){
     .toc-fab{background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4)}
   }
-  .toc-fab svg{width:18px;height:18px;fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round}
+  .toc-fab svg{width:24px;height:24px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
   .toc-fab.away,.toc-lock .toc-fab{opacity:0;transform:translateY(12px);pointer-events:none}
   .toc-fab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
   .toc-scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba(10,15,20,.38);opacity:0;transition:opacity .25s}

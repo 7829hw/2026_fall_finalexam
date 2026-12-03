@@ -143,7 +143,7 @@
     var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
     fab=document.createElement('button');fab.type='button';fab.className='toc-fab';
     fab.setAttribute('aria-haspopup','dialog');fab.setAttribute('aria-controls','tocSheet');
-    fab.innerHTML=ICON+'<span>목차</span>';
+    fab.setAttribute('aria-label','목차');fab.title='목차';fab.innerHTML=ICON;
     scrim=document.createElement('div');scrim.className='toc-scrim';scrim.hidden=true;
     sheet=document.createElement('div');sheet.className='toc-sheet';sheet.id='tocSheet';sheet.hidden=true;
     sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','tocTitle');sheet.tabIndex=-1;
