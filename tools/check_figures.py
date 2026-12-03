@@ -472,7 +472,8 @@ def main():
             t = read(a[2]); E = []
             for m in PLACEHOLDER.finditer(t): E.append('미해결 placeholder %s' % m.group(1))
             for m in TOKEN.finditer(t): E.append('미해결 그림 참조 {{fig:%s}}' % m.group(1))
-            df = re.findall(r'data-fig="([^"]+)"', t)
+            # <figure> 요소만 센다(페이지 <style>의 figure[data-fig="…"] 선택자는 그림이 아님)
+            df = re.findall(r'<figure\b[^>]*\sdata-fig="([^"]+)"', t)
             for i in sorted({x for x in df if df.count(x) > 1}): E.append('그림 ID 중복 %s' % i)
             ids = set(re.findall(r'\sid="([^"]+)"', t))
             for r in set(re.findall(r'url\(#([^)\s"\']+)\)', t)):
