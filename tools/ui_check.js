@@ -64,7 +64,9 @@ const fs = require('fs');
     const uniq = [...new Set(links)]; const missing = [];
     for (const h of uniq) if (!(await p.$(`[id="${h.slice(1)}"]`))) missing.push(h);
     if (missing.length) fail('#링크 대상 없음 ' + missing.join(' '));
-    const navs = await p.evaluate(() => [...document.querySelectorAll('nav.nav a[href^="#"]')].map(a => a.getAttribute('href')));
+    // chapter links only: sub-heading links (ol.sub, built by common.js) stay folded except for the current chapter
+    const navs = await p.evaluate(() => [...document.querySelectorAll('nav.nav > ol > li > a[href^="#"]')].map(a => a.getAttribute('href')));
+    const subN = await p.evaluate(() => document.querySelectorAll('nav.nav ol.sub a[href^="#"]').length);
     const bad = [];
     for (const h of navs) {
       await p.click(`nav.nav a[href="${h}"]`); await p.waitForTimeout(400);
@@ -72,7 +74,7 @@ const fs = require('fs');
         atEnd: window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2, hash: location.hash}), h.slice(1));
       if (r.top < -5 || (r.top > 220 && !r.atEnd) || r.hash !== h) bad.push(`${h}(top=${Math.round(r.top)},hash=${r.hash})`);
     }
-    R.info.nav = {links: navs.length, anchors: uniq.length}; console.log('nav', navs.length, 'links, bad:', bad.join(' ') || 'none');
+    R.info.nav = {links: navs.length, sub: subN, anchors: uniq.length}; console.log('nav', navs.length, 'links,', subN, 'sub links, bad:', bad.join(' ') || 'none');
     if (bad.length) fail('목차 이동 후 대상 위치 이상 ' + bad.join(' '));
     // svg / figure sizes
     const sv = await p.evaluate(() => {
@@ -106,6 +108,21 @@ const fs = require('fs');
     if (r.offN) fail(`${tag} 390px 밖으로 나간 요소 ${r.offN}개: ` + r.off.slice(0, 8).join('; '));
     if (dark && !(r.bgL < 0.3 && r.inkL > 0.6)) fail('다크 모드 배경/글자색 이상 ' + JSON.stringify({bg: r.bg, bgL: r.bgL, inkL: r.inkL}));
     if (dark && r.darkInk.length) fail('다크 모드에서 어두운 글자(고정색 의심) ' + r.darkInk.join('; '));
+    if (!dark && await p.$('.toc-fab')) {
+      // phone 목차 sheet: open from the floating button, tap the last sub-heading, sheet closes and the page lands there
+      const sh = await p.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        window.scrollTo(0, document.documentElement.scrollHeight / 3); await wait(300);
+        const fab = document.querySelector('.toc-fab'); fab.click(); await wait(350);
+        const sheet = document.getElementById('tocSheet'), opened = !sheet.hidden && document.documentElement.classList.contains('toc-lock');
+        const a = [...sheet.querySelectorAll('li.open ol.sub a')].pop() || sheet.querySelector('a[href^="#"]');
+        const id = a.getAttribute('href').slice(1); a.click();
+        for (let i = 0; i < 40 && Math.abs(document.getElementById(id).getBoundingClientRect().top) > 220; i++) await wait(100);
+        return {opened, closed: !document.documentElement.classList.contains('toc-lock'), id, top: Math.round(document.getElementById(id).getBoundingClientRect().top)};
+      });
+      R.info.sheet = sh; console.log('sheet', JSON.stringify(sh));
+      if (!sh.opened || !sh.closed || sh.top < -5 || sh.top > 220) fail('휴대폰 목차 시트 동작 이상 ' + JSON.stringify(sh));
+    }
     if (errs.length) fail(`콘솔 오류(${tag}) ` + errs.slice(0, 5).join(' | '));
     if (dark) {
       await p.screenshot({path: `${out}/ui_mobile_dark_top.png`});
