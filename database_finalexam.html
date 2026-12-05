@@ -329,7 +329,7 @@ svg .ch16-u03-fig08-v{fill:var(--green-soft);stroke:var(--green)}
 
 <section id="ch08">
 <h2><span class="n">08</span>관계 대수와 관계 해석</h2>
-<div class="sum"><b class="t">한 줄 요약</b>관계 대수의 배경(SQL과의 관계, 관계 해석, 중요성)과 단항 연산 투영(π)·선택(σ)을 다룸. 관계 대수는 입력·출력이 모두 릴레이션인 닫힌 연산 체계이고 집합 의미를 따라 π가 중복을 제거함. π는 열을 고르며 교환 법칙 ✘, σ는 행을 고르며 교환 법칙 ✔·스키마 유지.<br>관계 대수의 이항 연산(∪, −, ×), 이름 바꾸기(ρ), 복합 연산(∩, ⋈)과 질의 예를 다룸. ∪·−·∩은 호환성 필요, ×는 행 수 |R|×|S|, 조인 = σ(R × S)이고 자연 조인은 중복 열까지 제거함. 차집합은 교환법칙 ✘, 기본 6개와 복합 2개 구분이 핵심.</div>
+<div class="sum"><b class="t">한 줄 요약</b>관계 대수의 배경(SQL과의 관계, 관계 해석, 중요성)과 단항 연산 투영(π)·선택(σ)을 다룸.<br>관계 대수는 입력·출력이 모두 릴레이션인 닫힌 연산 체계이고 집합 의미를 따라 π가 중복을 제거함. π는 열을 고르며 교환 법칙 ✘, σ는 행을 고르며 교환 법칙 ✔·스키마 유지.<br>관계 대수의 이항 연산(∪, −, ×), 이름 바꾸기(ρ), 복합 연산(∩, ⋈)과 질의 예를 다룸. ∪·−·∩은 호환성 필요, ×는 행 수 |R|×|S|, 조인 = σ(R × S)이고 자연 조인은 중복 열까지 제거함.<br>차집합은 교환법칙 ✘, 기본 6개와 복합 2개 구분이 핵심.</div>
 <h3>08-0 DBMS 구조와 예시 스키마</h3>
 <p>8장은 <span class="k">관계 대수(relational algebra)</span>와 <span class="k">관계 해석(relational calculus)</span>을 다룬다. 지금까지 배운 SQL 질의가 DBMS 안에서 어떤 연산으로 처리되는지 알려면 이 형식 언어가 필요하다(p.1).</p>
 <p>강의 목차는 다음과 같다(p.2).</p>
@@ -531,7 +531,7 @@ WHERE R.sid = S.sid
 </table></div>
 <p>시스템은 관계 대수 질의 계획을 실행한다(Systems execute relational algebra query plan, p.10).</p>
 <p class="memo">슬라이드 SQL은 <code>S.name</code>이라고 쓰지만 예시 스키마의 속성 이름은 <code>sname</code>이다. 최적화 계획 트리도 π<sub>sname</sub>으로 적는다(p.5).</p>
-<div class="ex"><p>SQL은 "역 앞 카페로 가 줘"라고 목적지만 말하는 것과 같고, 관계 대수는 "직진 200m, 우회전, 50m"처럼 경로를 적는 것과 같다. 최적화기는 같은 목적지로 가는 더 빠른 경로를 고르는 내비게이션 역할을 한다.</p></div>
+<div class="ex"><p>SQL은 "역 앞 카페로 가 줘"라고 목적지만 말하는 것과 같고, 관계 대수는 "직진 200m, 우회전, 50m"처럼 경로를 적는 것과 같다.<br>최적화기는 같은 목적지로 가는 더 빠른 경로를 고르는 내비게이션 역할을 한다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>SQL = 선언적, 관계 대수 = 연산적(절차적)</li>
@@ -584,7 +584,7 @@ WHERE R.sid = S.sid
 <li>관계 대수식의 결과도 릴레이션 = 데이터베이스 질의(검색 요청)의 결과</li>
 </ul>
 <p>슬라이드의 한글 설명대로, 관계 대수의 대상이 릴레이션이고 연산 결과도 릴레이션이므로 관계 대수는 릴레이션들 안에서만 효과가 닫힌다(p.7).</p>
-<div class="ex"><p>정수 두 개를 더하면 다시 정수가 나온다. 그래서 정수는 덧셈에 대해 닫혀 있다. 교수님은 관계 대수도 같은 개념이라고 설명했다. 입력도 테이블, 출력도 테이블이므로 출력을 곧바로 다음 연산의 입력으로 넣을 수 있다.</p></div>
+<div class="ex"><p>정수 두 개를 더하면 다시 정수가 나온다.<br>그래서 정수는 덧셈에 대해 닫혀 있다.<br>교수님은 관계 대수도 같은 개념이라고 설명했다.<br>입력도 테이블, 출력도 테이블이므로 출력을 곧바로 다음 연산의 입력으로 넣을 수 있다.</p></div>
 <h4>관계 해석</h4>
 <p>관계 해석은 관계 질의를 지정하는 더 높은 수준의 <span class="k">선언적 언어</span>이다(p.8). 이것도 형식 관계 언어이며, <span class="k">술어 해석(predicate calculus)</span>이라는 수리 논리에 기초한다.</p>
 <ul>
@@ -621,7 +621,7 @@ WHERE R.sid = S.sid
 <li>순수 관계 대수 = <span class="k">집합 의미(set semantics)</span> → 릴레이션 인스턴스에 중복 튜플 없음</li>
 <li>SQL = <span class="k">다중집합 의미(multiset semantics)</span> → 중복 허용</li>
 </ul>
-<div class="eg"><p>관계 대수의 결과는 항상 중복 없는 집합이고, SQL의 결과는 중복이 남을 수 있는 다중집합이다. 이 차이는 투영(π)에서 바로 드러난다.</p></div>
+<div class="eg"><p>관계 대수의 결과는 항상 중복 없는 집합이고, SQL의 결과는 중복이 남을 수 있는 다중집합이다.<br>이 차이는 투영(π)에서 바로 드러난다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong>
 <ul>
 <li>관계 대수 = set(중복 ✘), SQL = multiset(중복 ✔)</li>
@@ -748,7 +748,7 @@ WHERE R.sid = S.sid
 <li>이유 = 의미(semantics)와 성능(performance) 때문</li>
 </ul>
 <p>중복을 지우려면 결과를 정렬하거나 해싱해서 같은 튜플을 찾아야 하므로 비용이 든다. 또 SQL은 다중집합 의미를 따르므로, 사용자가 원할 때만 <code>SELECT DISTINCT</code>로 중복을 없앤다.</p>
-<div class="ex"><p>반 학생 30명의 나이만 뽑으면 SQL의 <code>SELECT age</code>는 "20, 21, 20, 20, …"처럼 30줄을 돌려준다. 관계 대수의 π<sub>age</sub>는 "20, 21, 22"처럼 서로 다른 나이만 남긴다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>반 학생 30명의 나이만 뽑으면 SQL의 <code>SELECT age</code>는 "20, 21, 20, 20, …"처럼 30줄을 돌려준다.<br>관계 대수의 π<sub>age</sub>는 "20, 21, 22"처럼 서로 다른 나이만 남긴다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong>
 <ul>
 <li>관계 대수 π = 중복 제거 ✔, SQL <code>SELECT</code> = 중복 제거 ✘</li>
@@ -868,7 +868,7 @@ FROM EMPLOYEE</code></pre>
 <p>4번 성질을 식으로 쓰면 다음과 같다.</p>
 <pre><code>σ<sub>&lt;c1&gt;</sub>(σ<sub>&lt;c2&gt;</sub>(…(σ<sub>&lt;cn&gt;</sub>(R))…)) = σ<sub>&lt;c1&gt; AND &lt;c2&gt; AND … AND &lt;cn&gt;</sub>(R)</code></pre>
 <p>선택은 원본에서 조건에 맞는 튜플 일부를 뽑으므로 튜플 수는 같거나 줄어든다. 반면 열 수는 변하지 않는데, 1번 성질에서 스키마가 같다고 한 것과 같은 이야기이다.</p>
-<div class="eg"><p>선택은 "행을 걸러 내는 체"이다. 체를 여러 번 통과시키는 순서는 바꿔도 되고, 체 여러 개를 하나로 합쳐도(AND) 결과가 같다.</p></div>
+<div class="eg"><p>선택은 "행을 걸러 내는 체"이다.<br>체를 여러 번 통과시키는 순서는 바꿔도 되고, 체 여러 개를 하나로 합쳐도(AND) 결과가 같다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>σ = WHERE 절, 출력 스키마 = 입력 스키마, 중복 제거 불필요</li>
@@ -1013,7 +1013,7 @@ WHERE Dno=4 AND Salary&gt;25000;           // An SQL Query</code></pre>
 // 2) 배정 연산
 DEP5_EMPS ← σ<sub>Dno=5</sub>(EMPLOYEE)
 RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
-<div class="ex"><p>엑셀에서 한 셀에 수식을 겹겹이 넣는 것이 인라인 식이고, 중간 결과를 다른 시트에 이름 붙여 두고 그 시트를 다시 참조하는 것이 배정 연산이다. 결과는 같고 읽기 쉬운 정도만 다르다.</p></div>
+<div class="ex"><p>엑셀에서 한 셀에 수식을 겹겹이 넣는 것이 인라인 식이고, 중간 결과를 다른 시트에 이름 붙여 두고 그 시트를 다시 참조하는 것이 배정 연산이다.<br>결과는 같고 읽기 쉬운 정도만 다르다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>π<sub>sname</sub>(σ<sub>rating&gt;8</sub>(S2)) = {Yuppy, Rusty}</li>
@@ -1062,7 +1062,7 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <figcaption><b>그림 8-10</b> 합집합(∪) = S1과 S2의 튜플을 모두 모은 결과 → 두 원을 합친 모양, 입력은 필드 수와 대응 위치의 타입이 같아야 함</figcaption>
 </figure>
 <p>그림 8-10처럼 두 원 어느 쪽에든 들어 있는 튜플이 결과에 들어간다. 순수 관계 대수는 집합 의미(set semantics)를 따르므로 양쪽에 모두 있는 튜플도 결과에는 한 번만 나온다.</p>
-<div class="ex"><p>p.26의 S1(sid 22, 31, 58)과 S2(sid 28, 31, 44, 58)를 합치면 31 Lubber와 58 Rusty가 양쪽에 있으므로 결과는 22, 28, 31, 44, 58의 5개 튜플이다. 반면 (sid, sname, rating, age) 릴레이션과 sname 열 하나뿐인 릴레이션은 열 개수가 달라 합집합을 할 수 없다.</p></div>
+<div class="ex"><p>p.26의 S1(sid 22, 31, 58)과 S2(sid 28, 31, 44, 58)를 합치면 31 Lubber와 58 Rusty가 양쪽에 있으므로 결과는 22, 28, 31, 44, 58의 5개 튜플이다.<br>반면 (sid, sname, rating, age) 릴레이션과 sname 열 하나뿐인 릴레이션은 열 개수가 달라 합집합을 할 수 없다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>합집합 = R1 또는 R2(또는 둘 다)에 있는 튜플 전부</li>
@@ -1242,14 +1242,14 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <li>스키마 호환성 = 필요 없음(Not needed). 모든 행 조합을 이어 붙일 뿐이므로 두 스키마가 달라도 됨</li>
 <li>중복 = 생기지 않음(None generated)</li>
 </ul>
-<div class="eg"><p>교차곱은 조건 없이 모든 짝을 만드는 조인이다. 원하는 짝만 고르려면 뒤에 선택(σ)을 붙여야 하며, 이것이 08-4절의 조인이 된다.</p></div>
+<div class="eg"><p>교차곱은 조건 없이 모든 짝을 만드는 조인이다.<br>원하는 짝만 고르려면 뒤에 선택(σ)을 붙여야 하며, 이것이 08-4절의 조인이 된다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>결과 행 수 = |R| × |S|, 결과 열 수 = R의 열 수 + S의 열 수</li>
 <li>∪, −와 달리 호환성 조건 없음</li>
 <li>같은 이름의 열(sid)이 결과에 두 번 나옴 → 이름 바꾸기(ρ)가 필요해지는 이유</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> 합집합·차집합·교집합 = 호환성 필요, 교차곱 = 호환성 불필요. 교차곱 행 수는 더하기(2 + 3)가 아니라 곱하기(2 × 3 = 6).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 합집합·차집합·교집합 = 호환성 필요, 교차곱 = 호환성 불필요.<br>교차곱 행 수는 더하기(2 + 3)가 아니라 곱하기(2 × 3 = 6).</div>
 
 <h3>08-2 이름 바꾸기(ρ)</h3>
 <p><span class="k">이름 바꾸기(renaming)</span> ρ(rho)는 릴레이션 이름이나 속성 이름, 또는 둘 다를 바꾸는 연산이다(p.30). SQL에서 <code>AS</code>로 열이나 테이블에 별칭을 붙이는 것과 같고, 조인이 들어간 복잡한 질의에서 특히 쓸모가 있다.</p>
@@ -1304,7 +1304,7 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <tr><td>ρ<sub>S</sub>(R)</td><td>릴레이션 이름만 S로 바뀜</td></tr>
 <tr><td>ρ<sub>S(B1, B2, …, Bn)</sub>(R)</td><td>릴레이션 이름은 S로, 열 이름은 B1, B2, …, Bn으로 둘 다 바뀜</td></tr>
 </table></div>
-<div class="ex"><p>08-5절의 Q6에서 DEPENDENT의 Essn 열을 EMPLOYEE의 Ssn과 맞추려고 ρ<sub>(Ssn)</sub>(π<sub>Essn</sub>(DEPENDENT))를 쓴다. 열 이름이 Ssn으로 같아져야 차집합 결과를 EMPLOYEE와 자연 조인할 수 있다.</p></div>
+<div class="ex"><p>08-5절의 Q6에서 DEPENDENT의 Essn 열을 EMPLOYEE의 Ssn과 맞추려고 ρ<sub>(Ssn)</sub>(π<sub>Essn</sub>(DEPENDENT))를 쓴다.<br>열 이름이 Ssn으로 같아져야 차집합 결과를 EMPLOYEE와 자연 조인할 수 있다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>ρ = 릴레이션 이름·속성 이름·둘 다 변경, SQL의 AS에 해당</li>
@@ -1378,7 +1378,7 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <li>S1 ∩ S2 = S1 − (S1 − S2) → 차집합만으로 표현 가능해서 복합 연산</li>
 <li>교집합도 호환성 필요, SQL = INTERSECT</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> S1 − (S1 − S2)의 괄호를 빼면 (S1 − S1) − S2 = 공집합이 되어 전혀 다른 결과가 나옴. 차집합은 결합법칙도 성립하지 않으므로 괄호 위치가 중요함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> S1 − (S1 − S2)의 괄호를 빼면 (S1 − S1) − S2 = 공집합이 되어 전혀 다른 결과가 나옴.<br>차집합은 결합법칙도 성립하지 않으므로 괄호 위치가 중요함.</div>
 
 <h3>08-4 조인의 정의와 종류</h3>
 <p><span class="k">조인(join)</span>도 교집합처럼 복합 연산이다. 일반적으로 조인은 교차곱을 만든 뒤 조건 θ로 선택한 것, 즉 σ<sub>θ</sub>(R × S)와 같다(p.34).</p>
@@ -1389,7 +1389,7 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <li><span class="k">동등 조인(equi-join)</span> = θ가 등호(=) 비교들의 논리곱(AND)뿐인 세타 조인. SQL의 INNER JOIN과 같은 동작</li>
 <li><span class="k">자연 조인(natural join)</span> ∗ 또는 ⋈ = 이름이 같은 모든 열에 대한 동등 조인</li>
 </ul>
-<div class="eg"><p>세타 조인 ⊃ 동등 조인 ⊃ 자연 조인이다. 아래로 갈수록 조건이 좁아지고, 자연 조인은 조건을 따로 적지 않는다.</p></div>
+<div class="eg"><p>세타 조인 ⊃ 동등 조인 ⊃ 자연 조인이다.<br>아래로 갈수록 조건이 좁아지고, 자연 조인은 조건을 따로 적지 않는다.</p></div>
 <p class="memo">교재(텍스트북)는 자연 조인을 별표 ∗로 쓰고, 조건 없이 ⋈만 써도 자연 조인을 뜻한다. 교수님은 두 표기 모두 쓸 수 있다고 설명했다.</p>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
@@ -1436,8 +1436,8 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <li>결과 열 = 7열(sid, bid, day, sid, sname, rating, age) → sid가 두 번 그대로 남음</li>
 <li>교차곱 6행 중 조건 sid = sid를 만족하는 2행만 남은 것 = σ<sub>sid=sid</sub>(R1 × S1)</li>
 </ul>
-<div class="ex"><p>조건을 R1.sid &lt; S1.sid로 바꾸면 등호가 아닌 세타 조인이 된다. 교차곱 6행 중 (22, 31)과 (22, 58) 짝만 조건을 만족하므로 결과는 2행이다. 이 조건은 이해를 돕기 위한 예시이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 세타 조인·동등 조인 결과에는 조인에 쓴 같은 이름의 열(sid)이 두 번 남음. 중복 열을 하나로 줄이는 것은 자연 조인.</div>
+<div class="ex"><p>조건을 R1.sid &lt; S1.sid로 바꾸면 등호가 아닌 세타 조인이 된다.<br>교차곱 6행 중 (22, 31)과 (22, 58) 짝만 조건을 만족하므로 결과는 2행이다.<br>이 조건은 이해를 돕기 위한 예시이다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 세타 조인·동등 조인 결과에는 조인에 쓴 같은 이름의 열(sid)이 두 번 남음.<br>중복 열을 하나로 줄이는 것은 자연 조인.</div>
 
 <h3>08-4 자연 조인</h3>
 <p>자연 조인은 동등 조인의 특수한 경우로, 이름이 같은 모든 필드에 대해 등호 조건을 자동으로 걸고 중복된 필드를 결과에서 없앤다(p.36). 그래서 조인 조건을 따로 적지 않는다.</p>
@@ -1486,14 +1486,14 @@ RESULT    ← π<sub>Fname,Lname,Salary</sub>(DEP5_EMPS)</code></pre>
 <figcaption><b>그림 8-19</b> 자연 조인 예시 = sid 열 중복 제거(X 표시)로 같은 이름의 열을 한 번만 남김 → 결과 2행, 열 6개(sid, bid, day, sname, rating, age)</figcaption>
 </figure>
 <p>그림 8-19의 가운데 표는 세타 조인 결과와 같은 7열이고, 겹치는 두 번째 sid 열에 X 표시가 있다. 이 열을 투영으로 없애면 마지막 표처럼 sid, bid, day, sname, rating, age의 6열, 2행이 남는다(p.37).</p>
-<div class="ex"><p>S1의 열 이름이 sid가 아니라 sid2였다면 R1과 S1에는 이름이 같은 열이 없다. 이때 R1 ∗ S1은 걸러 낼 조건이 없어 교차곱과 같은 6행이 된다고 교수님이 설명했다. 그래서 자연 조인 전에 ρ로 열 이름을 맞추는 일이 많다.</p></div>
+<div class="ex"><p>S1의 열 이름이 sid가 아니라 sid2였다면 R1과 S1에는 이름이 같은 열이 없다.<br>이때 R1 ∗ S1은 걸러 낼 조건이 없어 교차곱과 같은 6행이 된다고 교수님이 설명했다.<br>그래서 자연 조인 전에 ρ로 열 이름을 맞추는 일이 많다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>자연 조인 = π(σ(×)) 세 연산의 합성 → 복합 연산</li>
 <li>조건 자동(같은 이름 열 전부에 등호), 결과에서 중복 열 제거</li>
 <li>R1 ∗ S1 결과 = 2행 6열(sid 한 번만)</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> 동등 조인과 자연 조인의 차이 = 조건을 직접 적는지(동등) 자동인지(자연) + 중복 열을 남기는지(동등) 없애는지(자연). 같은 이름 열이 하나도 없으면 자연 조인 = 교차곱.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 동등 조인과 자연 조인의 차이 = 조건을 직접 적는지(동등) 자동인지(자연) + 중복 열을 남기는지(동등) 없애는지(자연).<br>같은 이름 열이 하나도 없으면 자연 조인 = 교차곱.</div>
 
 <h3>08-5 절차형 질의 예</h3>
 <p><span class="k">절차형(procedural form)</span>은 질의에 여러 연산을 묶어 쓰는 두 가지 방법 중 하나다. 각 줄에서 ← 기호로 결과를 임시 릴레이션에 저장하고 다음 줄에서 그 결과를 사용한다. 아래는 COMPANY 스키마의 질의 두 개를 절차형으로 쓴 예다(p.38).</p>
@@ -1540,7 +1540,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>Q6 = 가장 안쪽 π<sub>Essn</sub>(DEPENDENT)부터 계산 → ρ로 Ssn 변경 → 차집합 → EMPLOYEE와 자연 조인 → Fname, Lname 투영</li>
 </ul>
 <p>p.38의 Q1은 Research 부서를 먼저 선택한 뒤 조인하고, p.39의 Q1은 조인한 뒤 선택한다. 순서는 달라도 결과는 같으며, 선택을 먼저 하면 조인할 튜플이 줄어든다. 이렇게 결과가 같은 식 가운데 빠른 쪽을 고르는 일이 19장의 질의 최적화이다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 절차형과 단일 식 = 같은 질의의 두 표기(결과 같음). 단일 식은 가장 안쪽 괄호부터 계산하며, Q6의 괄호 위치가 바뀌면 차집합보다 자연 조인이 먼저 계산되어 의미가 달라짐.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 절차형과 단일 식 = 같은 질의의 두 표기(결과 같음).<br>단일 식은 가장 안쪽 괄호부터 계산하며, Q6의 괄호 위치가 바뀌면 차집합보다 자연 조인이 먼저 계산되어 의미가 달라짐.</div>
 
 <h3>08-6 관계 대수 요약</h3>
 <p>관계 대수는 릴레이션을 릴레이션으로 바꾸는 소수의 연산자 집합이다(p.40). 연산을 수행할 순서를 명시적으로 지정한다는 점에서 <span class="k">연산적(operational)</span>이며, SQL과 다른 핵심 차이가 여기에 있다.</p>
@@ -1589,7 +1589,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 
 <section id="ch14">
 <h2><span class="n">14</span>함수 종속성과 정규화</h2>
-<div class="sum"><b class="t">한 줄 요약</b>좋은 릴레이션 설계를 위한 비공식 지침 4가지와 형식적 도구인 함수 종속성을 다룸. 중복은 수정·삽입·삭제 이상을 낳고, 잘못 분해하면 허위 튜플이 생김. X → Y = X 값이 같으면 Y 값도 같아야 하며, 무손실 조인은 절대 희생 불가.<br>정규형 1NF·2NF·3NF·BCNF의 정의와 단계별 분해를 다룸. 부분 종속(2NF)·이행적 종속(3NF)·슈퍼키가 아닌 결정자(BCNF)를 찾아 분해하고, 일반 3NF = X 슈퍼키 또는 A 소수 속성. 분해는 무손실 조인 필수(NJB 검사), FD 보존은 가능하면.</div>
+<div class="sum"><b class="t">한 줄 요약</b>좋은 릴레이션 설계를 위한 비공식 지침 4가지와 형식적 도구인 함수 종속성을 다룸.<br>중복은 수정·삽입·삭제 이상을 낳고, 잘못 분해하면 허위 튜플이 생김. X → Y = X 값이 같으면 Y 값도 같아야 하며, 무손실 조인은 절대 희생 불가.<br>정규형 1NF·2NF·3NF·BCNF의 정의와 단계별 분해를 다룸.<br>부분 종속(2NF)·이행적 종속(3NF)·슈퍼키가 아닌 결정자(BCNF)를 찾아 분해하고, 일반 3NF = X 슈퍼키 또는 A 소수 속성.<br>분해는 무손실 조인 필수(NJB 검사), FD 보존은 가능하면.</div>
 <h3>14-0 정규화를 배우는 이유</h3>
 <p><span class="k">정규화(normalization)</span>는 속성을 어느 릴레이션에 묶어야 하는지 판단하고 설계를 고치는 과정이다. 14장에서는 관계형 모델과 SQL을 바탕으로 여러 설계를 비교하는 방법을 살핀다(p.1~3).</p>
 <p>강의자료의 전체 흐름은 다음과 같다(p.2). 이 단위는 앞의 두 항목을 다루고, 정규형은 뒤에서 이어진다.</p>
@@ -1608,7 +1608,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>복제된 데이터 + 변경 = 문제(Replicated data + change = Trouble)</li>
 </ul>
 <p>중복 문제를 푸는 도구가 함수 종속성이다. 함수 종속성은 스키마를 분석하고, 중복이 어디 있는지 찾고, 어떻게 고칠지 제안하는 데 쓰인다. 실제로 고치는 주된 방법은 테이블의 열을 둘 이상의 테이블로 나누는 <span class="k">분해(decomposition)</span>이다(p.5).</p>
-<div class="eg"><p>함수 종속성으로 중복을 찾고, 분해로 테이블을 나눠 중복을 없앤다. 다만 아무렇게나 나누면 성능이 떨어지거나 원래 데이터로 되돌릴 수 없으므로 신중하게 나눠야 한다(p.5).</p></div>
+<div class="eg"><p>함수 종속성으로 중복을 찾고, 분해로 테이블을 나눠 중복을 없앤다.<br>다만 아무렇게나 나누면 성능이 떨어지거나 원래 데이터로 되돌릴 수 없으므로 신중하게 나눠야 한다(p.5).</p></div>
 <p>관계형 데이터베이스 설계 방식은 두 가지로 나뉜다(p.6). 정규화는 큰 릴레이션을 쪼개 나가는 하향식 설계에서 쓰이고, 교수님은 실무에서도 하향식이 많이 쓰인다고 설명했다.</p>
 <div class="tbl"><table>
 <tr><th>상향식 설계(Bottom-up)</th><th>하향식 설계(Top-down)</th></tr>
@@ -2035,7 +2035,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <div style="font-size:12px;color:var(--muted);margin-top:8px">밑줄 = 기본키</div>
 <figcaption><b>그림 14-2</b> COMPANY 스키마의 샘플 데이터베이스 상태 = 릴레이션 5개 예시 데이터 → G1 설계, G2 중복·이상 현상, 함수 종속성 판단 기준</figcaption>
 </figure>
-<div class="ex"><p>EMPLOYEE는 "회사 사원을 저장하는 테이블"이라고 한 줄로 설명된다. 사원과 프로젝트를 섞은 EMP_PROJ는 "사원 정보와 그 사원이 일하는 프로젝트 정보를 저장하는 테이블"처럼 설명이 길고 덜 명확해진다. 교수님은 지침 1의 핵심을 "섞지 말라"로 정리했다.</p></div>
+<div class="ex"><p>EMPLOYEE는 "회사 사원을 저장하는 테이블"이라고 한 줄로 설명된다.<br>사원과 프로젝트를 섞은 EMP_PROJ는 "사원 정보와 그 사원이 일하는 프로젝트 정보를 저장하는 테이블"처럼 설명이 길고 덜 명확해진다.<br>교수님은 지침 1의 핵심을 "섞지 말라"로 정리했다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>지침 1 = 튜플 하나 = 엔티티 하나 또는 관계 인스턴스 하나</li>
@@ -2085,7 +2085,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>여러 번 갱신해야 하므로 성능에도 불리함</li>
 <li>Slide 11(샘플 COMPANY)에서는 생기지 않음 → 프로젝트 이름이 PROJECT에 한 번만 저장되므로 한 행만 고치면 됨</li>
 </ul>
-<div class="ex"><p>Computerization 행 세 개를 고치던 중 서버가 꺼져 하나만 바뀌는 경우가 있다. 이때 같은 10번 프로젝트가 어떤 행에서는 Customer-Accounting, 다른 행에서는 Computerization으로 남는다. 테이블을 나눴다면 PROJECT의 한 행만 고치면 되므로 이런 일이 없다.</p></div>
+<div class="ex"><p>Computerization 행 세 개를 고치던 중 서버가 꺼져 하나만 바뀌는 경우가 있다.<br>이때 같은 10번 프로젝트가 어떤 행에서는 Customer-Accounting, 다른 행에서는 Computerization으로 남는다.<br>테이블을 나눴다면 PROJECT의 한 행만 고치면 되므로 이런 일이 없다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>갱신 이상 3종 = 수정·삽입·삭제 이상</li>
@@ -2247,7 +2247,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>② 값을 모름(unknown, 있을 수도 있음) → 예) 아직 어느 부서에도 배정되지 않은 사원</li>
 <li>③ 값이 있다는 것은 알지만 쓸 수 없음(absent) → 예) 집 전화번호가 있지만 개인정보 보호를 위해 일부러 제공하지 않음</li>
 </ul>
-<div class="ex"><p>교수님이 든 예는 전체 사원의 10%만 상사가 있는 회사이다. 이 회사에서는 EMPLOYEE의 Super_ssn은 90%가 NULL이다. 이 열을 따로 빼서 (Ssn, Super_ssn) 릴레이션을 만들고 외래키로 연결하면 NULL이 사라지고 저장 공간도 아낄 수 있다.</p></div>
+<div class="ex"><p>교수님이 든 예는 전체 사원의 10%만 상사가 있는 회사이다.<br>이 회사에서는 EMPLOYEE의 Super_ssn은 90%가 NULL이다.<br>이 열을 따로 빼서 (Ssn, Super_ssn) 릴레이션을 만들고 외래키로 연결하면 NULL이 사라지고 저장 공간도 아낄 수 있다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>지침 3 = NULL이 최소가 되도록 릴레이션 구성, 자주 NULL인 속성은 PK와 함께 별도 릴레이션으로</li>
@@ -2415,7 +2415,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>X → Y가 성립해도 Y → X가 성립하는지는 알 수 없음</li>
 <li>정리 = 함수 종속성의 주된 용도는 항상 성립해야 하는 속성 제약을 지정해 스키마 R을 "더" 자세히 기술하는 것</li>
 </ul>
-<div class="ex"><p>학번을 알면 학생 이름을 알 수 있다(학번 → 이름). 하지만 이름을 안다고 학번을 알 수는 없다. 동명이인은 이름이 같아도 학번이 다르기 때문이다.</p></div>
+<div class="ex"><p>학번을 알면 학생 이름을 알 수 있다(학번 → 이름).<br>하지만 이름을 안다고 학번을 알 수는 없다.<br>동명이인은 이름이 같아도 학번이 다르기 때문이다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong>
 <ul>
 <li>X → Y ≠ Y → X(역은 보장되지 않음)</li>
@@ -2451,7 +2451,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li><code>Teacher → Text</code> ✘ → Smith의 교재가 Bartram과 Martin으로 다름</li>
 <li><code>Course → Text</code> ✘ → Data Structures의 교재가 Bartram과 Horowitz로 다름</li>
 </ul>
-<div class="eg"><p>인스턴스 하나로는 함수 종속성이 "없다"는 것만 확실히 말할 수 있다. 위반 튜플이 하나라도 있으면 배제되지만, 위반이 없다고 해서 함수 종속성이 있다고 단정할 수는 없다.</p></div>
+<div class="eg"><p>인스턴스 하나로는 함수 종속성이 "없다"는 것만 확실히 말할 수 있다.<br>위반 튜플이 하나라도 있으면 배제되지만, 위반이 없다고 해서 함수 종속성이 있다고 단정할 수는 없다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong>
 <ul>
 <li>현재 데이터에서 성립 = 함수 종속성 존재 ✘(그 순간에만 성립할 수 있음)</li>
@@ -2692,8 +2692,8 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <tr><td>5NF</td><td>키와 조인 종속(JD, join dependency)</td></tr>
 </tbody></table></div>
 <p>설계자가 반드시 가장 높은 정규형까지 정규화할 필요는 없다. 성능 때문에 실무에서는 보통 3NF나 BCNF까지 하며, 4NF·5NF는 거의 쓰지 않는다. 교수님도 수업에서는 1NF~3NF와 BCNF까지만 다루고 4NF·5NF는 다루지 않는다고 설명했다.</p>
-<div class="exam"><strong>시험 포인트</strong> 정규화의 두 목표 = 중복 최소화 + 갱신 이상 최소화(교수님이 "중요한 목표 두 개"로 강조함). 정규형 = 만족하는 가장 높은 단계. 실무 = 3NF·BCNF까지.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 정규화 = 쪼개기(분해) → 중복·이상 감소. 비정규화 = 합쳐서 저장 → 조인 비용 감소 대신 이상 현상 처리 필요. 비정규화 ≠ 잘못된 설계, 성능을 위한 선택임.</div>
+<div class="exam"><strong>시험 포인트</strong> 정규화의 두 목표 = 중복 최소화 + 갱신 이상 최소화(교수님이 "중요한 목표 두 개"로 강조함).<br>정규형 = 만족하는 가장 높은 단계.<br>실무 = 3NF·BCNF까지.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 정규화 = 쪼개기(분해) → 중복·이상 감소.<br>비정규화 = 합쳐서 저장 → 조인 비용 감소 대신 이상 현상 처리 필요.<br>비정규화 ≠ 잘못된 설계, 성능을 위한 선택임.</div>
 
 <h3>14-3 제1정규형(1NF)과 다치 속성</h3>
 <p><span class="k">제1정규형(1NF)</span>은 기본(평면) 관계 모델에서 릴레이션의 정의 자체에 들어 있는 조건이다. 쉽게 말해 테이블의 각 칸에 값이 하나만 들어가야 한다(p.39).</p>
@@ -2746,8 +2746,8 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
   <figcaption><b>그림 14-14</b> DEPT_LOCATIONS = Dlocations를 별도 릴레이션으로 분리(1NF 기법 1, 최선으로 꼽힘) → PK는 {Dnumber, Dlocation} 복합키</figcaption>
 </figure>
 <p>그림 14-14처럼 부서 번호와 위치를 짝지어 따로 저장하면 부서의 다른 정보는 DEPARTMENT에 한 번만 남는다. 교수님은 이 해법이 5장·9장에서 ER 모델의 다치 속성을 릴레이션으로 바꿀 때 쓴 방법(새 릴레이션 만들기)과 같다고 설명했다.</p>
-<div class="ex"><p>학생 연락처 표에 전화번호 칸을 "010-1111, 010-2222"처럼 적으면 1NF 위반이다. 행을 둘로 늘리면 이름·학과가 두 번 적히고(기법 2), 전화1·전화2·전화3 칸을 만들면 번호가 하나인 학생은 빈칸이 두 개 생긴다(기법 3). 학번·전화번호만 담는 표를 따로 만드는 것(기법 1)이 깔끔하다. 표 내용은 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 1NF = 모든 속성값이 원자값(한 칸에 값 하나). 다치 속성 해법 3가지와 이유: 별도 릴레이션(최선) / 키 확장(중복) / m개 속성(NULL 증가).</div>
+<div class="ex"><p>학생 연락처 표에 전화번호 칸을 "010-1111, 010-2222"처럼 적으면 1NF 위반이다.<br>행을 둘로 늘리면 이름·학과가 두 번 적히고(기법 2), 전화1·전화2·전화3 칸을 만들면 번호가 하나인 학생은 빈칸이 두 개 생긴다(기법 3).<br>학번·전화번호만 담는 표를 따로 만드는 것(기법 1)이 깔끔하다.<br>표 내용은 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 1NF = 모든 속성값이 원자값(한 칸에 값 하나).<br>다치 속성 해법 3가지와 이유: 별도 릴레이션(최선) / 키 확장(중복) / m개 속성(NULL 증가).</div>
 
 <h3>14-3 중첩 릴레이션의 1NF 정규화</h3>
 <p>속성값 자리에 또 하나의 릴레이션이 들어 있는 중첩 릴레이션도 1NF가 아니므로 분해해야 한다. 이때 바깥 릴레이션의 기본키를 새 릴레이션에 넣어 주는 <span class="k">기본키 전파</span>(propagating the primary key)를 쓴다(p.42).</p>
@@ -2829,7 +2829,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
   <figcaption><b>그림 14-16</b> WORKS_ON 키 구조 = 기본키 P.K.는 Ssn, Pnumber 복합키, 두 열은 각각 F.K., Hours는 기본키 밖</figcaption>
 </figure>
 <p>그림 14-16에서 기본키는 {Ssn, Pnumber}이므로 Ssn과 Pnumber가 소수 속성이고, 키에 들어가지 않는 Hours가 비소수 속성이다. Ssn과 Pnumber는 각각 외래키(F.K.)이기도 하다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 소수 속성 = <b>어느</b> 후보키에든 속하면 해당(기본키에만 한정 ✘). 후보키가 여러 개인 릴레이션에서는 기본키 밖의 속성도 소수 속성일 수 있음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 소수 속성 = <b>어느</b> 후보키에든 속하면 해당(기본키에만 한정 ✘).<br>후보키가 여러 개인 릴레이션에서는 기본키 밖의 속성도 소수 속성일 수 있음.</div>
 
 <h3>14-3 제2정규형(2NF)</h3>
 <p><span class="k">제2정규형(2NF)</span>을 만족하려면 비소수 속성이 기본키 전체에 종속되어야 한다. 기본키 일부만으로 값을 결정할 수 있는지 확인하는 기준이 <span class="k">완전 함수 종속</span>(full functional dependency)이다(p.44).</p>
@@ -2991,9 +2991,9 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <tr><td>FD3: Pnumber → {Pname, Plocation}</td><td>부분 FD</td><td>기본키의 일부인 Pnumber만으로 결정됨</td></tr>
 </tbody></table></div>
 <p>부분 종속 FD2, FD3 때문에 EMP_PROJ는 2NF가 아니다. FD마다 결정자와 종속 속성을 묶어 떼어 내면 EP1(<u>Ssn</u>, <u>Pnumber</u>, Hours), EP2(<u>Ssn</u>, Ename), EP3(<u>Pnumber</u>, Pname, Plocation)이 되고, 세 릴레이션 모두 부분 종속이 없다.</p>
-<div class="tip"><strong>팁</strong> 기본키가 속성 하나로 이루어지면 "키의 일부"가 있을 수 없으므로 2NF를 자동으로 만족한다. 그래서 EP2, EP3처럼 단일 속성 키 릴레이션은 2NF 검사를 따로 할 필요가 없다(교수님 설명).</div>
-<div class="exam"><strong>시험 포인트</strong> 2NF 위반 = 비소수 속성이 복합 기본키의 일부에 종속(부분 종속). 해결 = 부분 키와 그 종속 속성을 새 릴레이션으로 분리하고, 원래 기본키와 완전 종속 속성은 남김.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 완전 FD vs 부분 FD는 왼쪽에서 속성을 하나 빼 보면 구분됨. 빼도 성립 → 부분, 빼면 깨짐 → 완전. 단일 속성 키 = 2NF 자동 만족.</div>
+<div class="tip"><strong>팁</strong> 기본키가 속성 하나로 이루어지면 "키의 일부"가 있을 수 없으므로 2NF를 자동으로 만족한다.<br>그래서 EP2, EP3처럼 단일 속성 키 릴레이션은 2NF 검사를 따로 할 필요가 없다(교수님 설명).</div>
+<div class="exam"><strong>시험 포인트</strong> 2NF 위반 = 비소수 속성이 복합 기본키의 일부에 종속(부분 종속).<br>해결 = 부분 키와 그 종속 속성을 새 릴레이션으로 분리하고, 원래 기본키와 완전 종속 속성은 남김.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 완전 FD vs 부분 FD는 왼쪽에서 속성을 하나 빼 보면 구분됨.<br>빼도 성립 → 부분, 빼면 깨짐 → 완전.<br>단일 속성 키 = 2NF 자동 만족.</div>
 
 <h3>14-3 제3정규형(3NF)</h3>
 <p><span class="k">제3정규형(3NF)</span>은 비소수 속성이 다른 속성을 거쳐 기본키에 종속되는 경우를 검사한다. 이런 간접 종속을 <span class="k">이행적 함수 종속</span>(transitive functional dependency)이라 한다(p.46).</p>
@@ -3009,7 +3009,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>{Ssn} → {Ename} = 이행적이지 않은 FD. {Ssn} → {X}이고 {X} → {Ename}인 X가 없기 때문</li>
 </ul>
 <p>X가 기본키일 때 X → Y, Y → Z가 있어도 Y가 <b>후보키가 아닐 때만</b> 문제가 된다. Y가 후보키이면 문제가 없다.</p>
-<div class="ex"><p>슬라이드의 예 EMPLOYEE(<u>Ssn</u>, Eno, Salary)에서 Ssn → Eno → Salary가 성립한다. 겉보기에는 이행적 종속이지만 사번 Eno도 후보키이므로 문제가 되지 않고, EMPLOYEE는 3NF이다(슬라이드 정답 = Yes).</p></div>
+<div class="ex"><p>슬라이드의 예 EMPLOYEE(<u>Ssn</u>, Eno, Salary)에서 Ssn → Eno → Salary가 성립한다.<br>겉보기에는 이행적 종속이지만 사번 Eno도 후보키이므로 문제가 되지 않고, EMPLOYEE는 3NF이다(슬라이드 정답 = Yes).</p></div>
 <p>아래 그림은 EMP_DEPT를 3NF로 분해하는 과정이다(p.47).</p>
 <figure class="fig" data-fig="ch14-u02-fig06">
   <svg viewBox="6 0 402.5 135" role="img" aria-label="EMP_DEPT의 ED1 ED2 3NF 분해 도식 (1/3)" style="display:block;width:100%;max-width:87.5%;height:auto;margin:0 auto 0">
@@ -3172,8 +3172,8 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <li>분해 = ED1(Ename, <u>Ssn</u>, Bdate, Address, Dnumber), ED2(<u>Dnumber</u>, Dname, Dmgr_ssn)</li>
 <li>ED1 * ED2(자연 조인)로 원래 EMP_DEPT가 복원됨</li>
 </ul>
-<div class="eg"><p>3NF를 쉽게 판정하려면 "키가 아닌 속성이 키가 아닌 속성을 결정하는가"를 보면 된다. 그런 종속이 있으면 3NF 위반이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 3NF 위반 = nonkey → nonkey(이행적 종속). 해결 = 다른 비키 속성을 결정하는 비키 속성(Dnumber)과 그 종속 속성을 새 릴레이션으로 분리. EMP_DEPT → ED1, ED2.</div>
+<div class="eg"><p>3NF를 쉽게 판정하려면 "키가 아닌 속성이 키가 아닌 속성을 결정하는가"를 보면 된다.<br>그런 종속이 있으면 3NF 위반이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 3NF 위반 = nonkey → nonkey(이행적 종속).<br>해결 = 다른 비키 속성을 결정하는 비키 속성(Dnumber)과 그 종속 속성을 새 릴레이션으로 분리. EMP_DEPT → ED1, ED2.</div>
 <div class="trap"><strong>헷갈림 주의</strong> X → Y → Z라고 무조건 3NF 위반 ✘. 가운데 Y가 후보키이면 문제없음(EMPLOYEE(Ssn, Eno, Salary)는 3NF).</div>
 
 <h3>14-3 기본키 기준 정규형 요약</h3>
@@ -3696,7 +3696,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 </ul>
 <p>슬라이드는 이어서 "(b) 조건은 3NF에서는 허용되지만 BCNF에서는 받아들여지지 않는다"고 적었다. 이 문장은 p.54 일반 정의의 (b) "A가 소수 속성이면 허용"을 가리킨다고 읽어야 자연스럽다. 교수님도 3NF 정의에서 (b) 조건이 빠지면 BCNF가 된다고 설명했다.</p>
 <p class="memo">p.55의 "(b)"는 대체 정의의 (b)(이행적 종속 없음)와 기호가 겹친다. BCNF와 비교하는 문장은 일반 정의의 (b)로 이해하면 된다.</p>
-<div class="exam"><strong>시험 포인트</strong> 조건 (a)만으로 2NF 위반(키 일부 → 비소수)과 3NF 위반(비소수 → 비소수)을 모두 검출. 높은 정규형을 만족하면 낮은 정규형은 자동 만족(3NF → 2NF → 1NF).</div>
+<div class="exam"><strong>시험 포인트</strong> 조건 (a)만으로 2NF 위반(키 일부 → 비소수)과 3NF 위반(비소수 → 비소수)을 모두 검출.<br>높은 정규형을 만족하면 낮은 정규형은 자동 만족(3NF → 2NF → 1NF).</div>
 
 <h3>14-5 BCNF 정규화 예: LOTS1A</h3>
 <p><span class="k">BCNF(Boyce-Codd Normal Form)</span>는 3NF보다 엄격한 정규형이다(p.56). 3NF는 비키 속성이 키 속성을 결정하는 종속을 검사하지 않는데, BCNF는 이것까지 막는다. 슬라이드는 LOTS 예를 확장해 이 차이를 보여 준다(p.57).</p>
@@ -4034,7 +4034,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 </ul>
 <p>슬라이드는 Instructor를 비소수 속성이라고 적었고, 교수님은 "키가 아닌 Instructor가 키 속성 Course를 결정해서 BCNF를 만족하지 못한다"고 설명했다. 3NF를 만족하는 이유는 FD2의 오른쪽 Course가 소수 속성이라 조건 (b)가 성립하기 때문이다.</p>
 <p class="memo">FD2를 쓰면 {Student, Instructor}도 Course를 거쳐 모든 속성을 결정하므로 후보키가 된다. 엄밀히 따지면 Instructor도 소수 속성이다. 결론(3NF ✔, BCNF ✘)은 같다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> TEACH가 3NF인 근거 = FD2 오른쪽 Course가 소수 속성(조건 (b)). BCNF가 아닌 근거 = FD2 왼쪽 Instructor가 슈퍼키 아님. 판정 기준이 왼쪽(결정자)인지 오른쪽(종속 속성)인지 구분 필요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> TEACH가 3NF인 근거 = FD2 오른쪽 Course가 소수 속성(조건 (b)). BCNF가 아닌 근거 = FD2 왼쪽 Instructor가 슈퍼키 아님.<br>판정 기준이 왼쪽(결정자)인지 오른쪽(종속 속성)인지 구분 필요.</div>
 
 <h3>14-5 BCNF 분해와 NJB 검사</h3>
 <p>TEACH를 BCNF로 만들려면 분해해야 한다. 속성이 셋이므로 두 개짜리 릴레이션 두 개로 나누는 방법은 세 가지뿐이다(p.60).</p>
@@ -4061,8 +4061,8 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 </tbody></table></div>
 <p>따라서 D3만 무손실(non-additive) 분해이고, D3을 선택해야 한다. 교수님은 쪼갠 뒤 다시 합쳤을 때 원래 데이터가 복구되지 않는 분해는 "반드시 막아야 한다"고 강조했다.</p>
 <p class="memo">p.60의 "all three FDs lose FD1"은 "all three decompositions lose FD1"의 뜻이다.</p>
-<div class="exam"><strong>시험 포인트</strong> NJB = (R1 ∩ R2) → (R1 − R2) 또는 (R1 ∩ R2) → (R2 − R1)이 F<sup>+</sup>에 있으면 무손실. TEACH는 교집합이 Instructor인 D3만 통과. 무손실 조인 = 필수, FD 보존 = 가능하면.</div>
-<div class="trap"><strong>헷갈림 주의</strong> BCNF 분해에서 희생할 수 있는 것 = FD 보존(TEACH의 FD1). 희생할 수 없는 것 = 무손실 조인. 두 성질의 우선순위를 바꿔 쓰지 않기.</div>
+<div class="exam"><strong>시험 포인트</strong> NJB = (R1 ∩ R2) → (R1 − R2) 또는 (R1 ∩ R2) → (R2 − R1)이 F<sup>+</sup>에 있으면 무손실. TEACH는 교집합이 Instructor인 D3만 통과.<br>무손실 조인 = 필수, FD 보존 = 가능하면.</div>
+<div class="trap"><strong>헷갈림 주의</strong> BCNF 분해에서 희생할 수 있는 것 = FD 보존(TEACH의 FD1).<br>희생할 수 없는 것 = 무손실 조인.<br>두 성질의 우선순위를 바꿔 쓰지 않기.</div>
 
 <h3>14-5 BCNF 분해 알고리즘</h3>
 <p>NJB 검사는 분해한 결과가 무손실인지 판정한다. BCNF 분해 알고리즘은 분해할 때부터 무손실 조건을 적용한다(p.62).</p>
@@ -4205,14 +4205,14 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>분해 후 비키가 키를 결정하는 종속도 없으므로 BCNF까지 만족함(실습 풀이)</li>
 </ul>
 <p class="memo">실습 풀이 녹취록에서 "primary key가 composite이기 때문에 2NF는 통과"라고 말한 부분은 말실수이다. SaleID는 단일 속성 키이므로 부분 종속이 생길 수 없어 2NF를 만족한다.</p>
-<div class="exam"><strong>시험 포인트</strong> 실습 네 문제 = 이상 현상 3종(ProductInventory) / 다치 값 → 1NF 위반(BOOK) / 복합키 일부 종속 → 2NF 위반(StudentEnrollment) / 비키 → 비키 → 3NF 위반, 최고 정규형 2NF(ProductSales). 판정 이유와 분해 결과 테이블을 함께 쓸 수 있어야 함.</div>
+<div class="exam"><strong>시험 포인트</strong> 실습 네 문제 = 이상 현상 3종(ProductInventory) / 다치 값 → 1NF 위반(BOOK) / 복합키 일부 종속 → 2NF 위반(StudentEnrollment) / 비키 → 비키 → 3NF 위반, 최고 정규형 2NF(ProductSales).<br>판정 이유와 분해 결과 테이블을 함께 쓸 수 있어야 함.</div>
 </section>
 
 <!-- ============ CH16 ============ -->
 
 <section id="ch16">
 <h2><span class="n">16</span>디스크 저장과 기본 파일 구조</h2>
-<div class="sum"><b class="t">한 줄 요약</b>저장 계층과 테이블 → 파일 → 페이지 → 레코드 구조를 다룸. 레코드는 고정 길이·구분자·필드 이름=값 형식으로 표현하고, 페이지는 밀집 배치·비트맵·슬롯 페이지로 관리함. 슬롯 페이지 = 슬롯 배열이 레코드 오프셋을 가리키고 레코드는 페이지 끝에서 역순으로 쌓임.<br>힙 파일과 정렬 파일의 구조·연산과 비용 모델을 다룸. 힙 파일은 리스트나 페이지 디렉터리로 빈 공간을 관리하고, 정렬 파일은 이진 탐색으로 빨리 찾음. 등치 검색 = 힙 B/2·정렬 log2 B, 삽입 = 힙 2*D·정렬 (log2 B)*D + B*D.<br>디스크 페이지를 메모리로 옮기는 버퍼 관리와 교체 정책을 다룸. 더티 비트로 수정 여부를 알고 write back하며, pin_count가 0인 프레임만 LRU·CLOCK·MRU로 교체함. 순차 플러딩에서는 LRU 적중률이 0%가 되어 MRU가 유리함.<br>과제5에서 힙 파일·정렬 파일을 Java로 구현하는 요구사항과 형식을 다룸. 레코드 254바이트, 4KB 페이지에 비트맵 헤더와 슬롯 16개, 디렉터리 = (오프셋, 빈 슬롯 수). 힙 파일 = 선형 스캔·패킹 ✘, 정렬 파일 = 이진 탐색·패킹 ✔.</div>
+<div class="sum"><b class="t">한 줄 요약</b>저장 계층과 테이블 → 파일 → 페이지 → 레코드 구조를 다룸.<br>레코드는 고정 길이·구분자·필드 이름=값 형식으로 표현하고, 페이지는 밀집 배치·비트맵·슬롯 페이지로 관리함.<br>슬롯 페이지 = 슬롯 배열이 레코드 오프셋을 가리키고 레코드는 페이지 끝에서 역순으로 쌓임.<br>힙 파일과 정렬 파일의 구조·연산과 비용 모델을 다룸.<br>힙 파일은 리스트나 페이지 디렉터리로 빈 공간을 관리하고, 정렬 파일은 이진 탐색으로 빨리 찾음.<br>등치 검색 = 힙 B/2·정렬 log2 B, 삽입 = 힙 2*D·정렬 (log2 B)*D + B*D.<br>디스크 페이지를 메모리로 옮기는 버퍼 관리와 교체 정책을 다룸.<br>더티 비트로 수정 여부를 알고 write back하며, pin_count가 0인 프레임만 LRU·CLOCK·MRU로 교체함.<br>순차 플러딩에서는 LRU 적중률이 0%가 되어 MRU가 유리함.<br>과제5에서 힙 파일·정렬 파일을 Java로 구현하는 요구사항과 형식을 다룸.<br>레코드 254바이트, 4KB 페이지에 비트맵 헤더와 슬롯 16개, 디렉터리 = (오프셋, 빈 슬롯 수).<br>힙 파일 = 선형 스캔·패킹 ✘, 정렬 파일 = 이진 탐색·패킹 ✔.</div>
 <h3>16-0 물리 설계로 넘어가기</h3>
 <p>16장은 테이블이 디스크에 어떻게 저장되는지 다룬다. 설계·SQL·정규화·트랜잭션에서 본 논리 구조를 물리 저장으로 연결한다. 강의자료 part 1의 주제는 디스크 저장(Disk Storage)과 기본 파일 구조(Basic File Structures)다(p.1).</p>
 <p>강의 목차는 다음과 같다(p.2). 이번 단위는 앞의 세 항목을 다루고, 힙 파일·정렬 파일과 비용 모델은 다음 단위에서 이어진다.</p>
@@ -4430,8 +4430,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <figcaption><b>그림 16-3</b> 저장 장치 계층 구조 = cache → main memory → flash memory → magnetic disk → optical disk → magnetic tapes, 위로 갈수록 접근 빠름 · 아래로 갈수록 용량당 비용 저렴, 초록 = DB가 저장되는 2차 저장 장치</figcaption>
 </figure>
 <p>그림 16-3에서 위로 갈수록 상자가 작아지는데, 용량이 작고 비싸지만 접근이 빠르다는 뜻이다. 아래로 갈수록 같은 가격에 더 큰 용량(More capacity per dollar)을 얻지만 느려진다. 플래시 메모리는 SSD, 자기 디스크는 HDD에 해당한다.</p>
-<div class="ex"><p>어느 한 장치만 쓰면 속도와 용량·가격을 동시에 만족할 수 없다. 그래서 각 계층의 장점을 섞어, 자주 쓰는 데이터는 빠른 위 계층에 두고 대부분의 데이터는 싸고 큰 아래 계층에 둔다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 1차 = CPU가 직접 접근(캐시·RAM), 휘발성. 2차 = HDD·SSD, 비휘발성 → DB 저장 위치. 3차 = 테이프·광디스크, 가장 싸고 느림. 플래시 메모리(SSD)는 1차가 아니라 2차.</div>
+<div class="ex"><p>어느 한 장치만 쓰면 속도와 용량·가격을 동시에 만족할 수 없다.<br>그래서 각 계층의 장점을 섞어, 자주 쓰는 데이터는 빠른 위 계층에 두고 대부분의 데이터는 싸고 큰 아래 계층에 둔다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 1차 = CPU가 직접 접근(캐시·RAM), 휘발성. 2차 = HDD·SSD, 비휘발성 → DB 저장 위치. 3차 = 테이프·광디스크, 가장 싸고 느림.<br>플래시 메모리(SSD)는 1차가 아니라 2차.</div>
 
 <h3>16-1 현대 저장 계층과 접근 시간</h3>
 <p>교과서의 계층 구조는 오래된 형태이고, 요즘 저장 계층은 더 세분화되어 있다. 강의자료는 삼성의 자료(Source: Samsung)로 새로운 메모리 계층(New memory hierarchy)을 소개한다(p.8).</p>
@@ -4458,8 +4458,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <figcaption><b>그림 16-4</b> 저장 장치별 접근 지연 = 메모리·SSD·HDD·테이프 순 실제 지연(ns)과 사람 시간 비유 비교</figcaption>
 </figure>
 <p>그림 16-4에서 DRAM은 100 ns(100초)인데 HDD는 2,000,000 ns(약 3.3주)이다. 메모리와 디스크 사이에 이만큼 큰 차이가 있으므로, DBMS는 데이터를 메모리에 잘 올려 쓰고 디스크 접근 횟수를 최대한 줄이는 것을 목표로 한다.</p>
-<div class="ex"><p>같은 데이터를 한 번 읽는 데 메모리는 약 1분 40초(100초), HDD는 약 3주가 걸린다고 생각하면 된다. 디스크를 한 번 덜 가는 것이 메모리 연산 수만 번보다 값질 수 있는 이유이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 디스크(HDD·SSD) 접근 ≫ 메모리 접근 → DB 성능의 핵심 = 디스크 I/O 횟수 줄이기 + 메모리(버퍼) 잘 쓰기. 현대 계층(HBM·CXL)은 시험 범위 아님(교수님 언급).</div>
+<div class="ex"><p>같은 데이터를 한 번 읽는 데 메모리는 약 1분 40초(100초), HDD는 약 3주가 걸린다고 생각하면 된다.<br>디스크를 한 번 덜 가는 것이 메모리 연산 수만 번보다 값질 수 있는 이유이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 디스크(HDD·SSD) 접근 ≫ 메모리 접근 → DB 성능의 핵심 = 디스크 I/O 횟수 줄이기 + 메모리(버퍼) 잘 쓰기.<br>현대 계층(HBM·CXL)은 시험 범위 아님(교수님 언급).</div>
 
 <h3>16-1 영속 데이터와 디스크 저장</h3>
 <p>데이터베이스가 다루는 데이터는 대부분 오랜 기간 유지되어야 하는 <span class="k">영속 데이터</span>(persistent data)이다. 영속 데이터는 전원이 꺼져도 사라지지 않는 비휘발성(non-volatile) 저장소, 즉 자기 디스크나 SSD 같은 2차 저장 장치에 저장한다(p.10).</p>
@@ -4476,7 +4476,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>레코드는 효율적 접근(efficient access)을 위해 디스크에 잘 배치(well-placed)되어야 함 → 빠른 검색, 디스크 공간 절약</li>
 </ul>
 <p>영속 데이터와 대비되는 개념은 <span class="k">일시 데이터</span>(transient data)이다. 일시 데이터는 휘발성(volatile)이며 프로그램이 실행되는 동안에만 존재한다. 예를 들어 <code>malloc()</code>으로 동적 할당한 메모리는 프로그램이 끝나면 사라진다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 영속 데이터(persistent) = 비휘발성, 프로그램·전원이 꺼져도 남음 → DB 데이터, 2차 저장 장치. 일시 데이터(transient) = 휘발성, 실행 중에만 존재. 예) malloc() 메모리.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 영속 데이터(persistent) = 비휘발성, 프로그램·전원이 꺼져도 남음 → DB 데이터, 2차 저장 장치.<br>일시 데이터(transient) = 휘발성, 실행 중에만 존재.<br>예) malloc() 메모리.</div>
 
 <h3>16-1 1차 파일 구성과 보조 구성</h3>
 <p><span class="k">1차 파일 구성</span>(primary file organization)은 파일의 레코드가 디스크에 물리적으로 어떻게 배치되는지를 정하고, 그에 따라 레코드에 어떻게 접근할 수 있는지도 정한다(p.11).</p>
@@ -4519,7 +4519,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 </tbody></table></div>
 <p>그림 16-5의 다섯 가지 중 이번 강의는 힙 파일과 정렬 파일을 다루고, 트리 구조는 다음 수업에서 다룬다. 힙 파일은 끝에 덧붙이기만 하면 되므로 삽입이 빠르고, 정렬 파일은 정렬 상태를 유지하므로 검색이 빠르다.</p>
 <p><span class="k">보조 구성</span>(secondary organization, 보조 접근 구조 auxiliary access structure)은 1차 파일 구성에 쓴 필드와 다른 필드(alternate fields)로도 레코드를 효율적으로 찾게 해 주는 구조이며, 대부분 인덱스이다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 힙 파일의 "힙" ≠ 자료구조 시간의 힙(우선순위 큐). 여기서는 순서 없이 차곡차곡 쌓는다는 뜻(교수님 강조). 1차 구성 = 레코드의 물리적 배치 자체. 보조 구성 = 다른 필드로 찾기 위한 추가 구조(인덱스).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 힙 파일의 "힙" ≠ 자료구조 시간의 힙(우선순위 큐).<br>여기서는 순서 없이 차곡차곡 쌓는다는 뜻(교수님 강조). 1차 구성 = 레코드의 물리적 배치 자체.<br>보조 구성 = 다른 필드로 찾기 위한 추가 구조(인덱스).</div>
 
 <h3>16-1 파일·페이지·레코드 계층</h3>
 <p>DBMS의 저장 관리는 데이터를 디스크 파일에 배치하는 일과 디스크·메모리 사이에서 데이터를 옮기는 일로 나뉜다(p.12). 여기서는 파일 표현을, 버퍼 관리에서는 메모리 관리와 데이터 이동을 다룬다.</p>
@@ -4626,8 +4626,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>메모리에서 페이지 관리 = 버퍼 관리자(buffer manager) → DBMS의 상위 계층은 메모리에 있는 페이지만 다룸</li>
 </ul>
 <p>파일은 크기가 같은 페이지 단위로 관리된다. 페이지 크기는 더 클 수도 있지만 보통 4KB로 생각하면 되고, 이 수업에서는 <span class="k">페이지</span>(page)와 <span class="k">블록</span>(block)을 같은 뜻으로 쓴다. 레코드는 테이블의 튜플 하나를 말한다.</p>
-<div class="eg"><p>테이블 ⊃ 파일 ⊃ 페이지 ⊃ 레코드(튜플)의 포함 관계이다. 이번 단위는 레코드 구조와 페이지 구조를, 다음 단위는 파일 구조를 다룬다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 테이블 → 1개 이상 파일 → 여러 페이지 → 여러 레코드. 페이지 = 블록(수업에서 같은 용어). 디스크의 페이지 = 디스크 공간 관리자, 메모리의 페이지 = 버퍼 관리자.</div>
+<div class="eg"><p>테이블 ⊃ 파일 ⊃ 페이지 ⊃ 레코드(튜플)의 포함 관계이다.<br>이번 단위는 레코드 구조와 페이지 구조를, 다음 단위는 파일 구조를 다룬다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 테이블 → 1개 이상 파일 → 여러 페이지 → 여러 레코드.<br>페이지 = 블록(수업에서 같은 용어).<br>디스크의 페이지 = 디스크 공간 관리자, 메모리의 페이지 = 버퍼 관리자.</div>
 
 <h3>16-4 레코드와 레코드 타입</h3>
 <p>16.4절(Placing File Records on Disk)은 파일 레코드를 디스크에 배치하는 방법을 다룬다(p.16). 먼저 그림 16-6의 ②·③, 레코드를 바이트로 표현하는 부분부터 본다(p.17).</p>
@@ -4653,7 +4653,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
     char department[20];
 } ;</code></pre>
 <p>위 구조체에서 name은 30바이트, ssn은 9바이트 문자열이고, salary와 job_code는 4바이트 정수, department는 20바이트 문자열이다. 따라서 이 다섯 필드의 합은 30 + 9 + 4 + 4 + 20 = 67바이트이다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 레코드 = 실제 값들의 묶음(한 행). 레코드 타입(형식) = 필드 이름 + 데이터 타입(틀). 값과 틀을 구분.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 레코드 = 실제 값들의 묶음(한 행).<br>레코드 타입(형식) = 필드 이름 + 데이터 타입(틀).<br>값과 틀을 구분.</div>
 
 <h3>16-4 고정 길이 레코드와 가변 길이 레코드</h3>
 <p>레코드는 길이에 따라 두 가지로 나뉜다. 파일의 모든 레코드 크기가 같으면 고정 길이, 레코드마다 크기가 다르면 가변 길이이다(p.19).</p>
@@ -4766,9 +4766,9 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>종료 기호 → 레코드의 끝을 표시(Terminates record)</li>
 <li>다른 표기 = 필드 이름 대신 필드 번호 사용. <code>&lt;(1, 'Smith, John'), (2, '123456789'), (5, 'Computer')&gt;</code> → Department가 5번 필드</li>
 </ul>
-<div class="ex"><p>설문지에서 몇 문항을 비워 두고 답을 차례로 적으면, 채점자는 세 번째 답이 몇 번 문항의 답인지 알 수 없다. 그래서 "5번 = Computer"처럼 문항 번호(필드 이름)를 함께 적는 것이 형식 3이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 고정 길이 = 필드 시작 위치 계산 가능. 가변 길이 필드 = 구분자로 필드 끝 표시. 선택적 필드 = 필드 이름(번호)=값 + 필드 구분자 + 레코드 종료 기호(구분자 3종). 교수님은 이렇게 표현할 수 있다는 정도만 알면 된다고 설명함.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 형식 2의 구분자 1종 = 필드 끝만 표시. 형식 3의 구분자 3종 = 이름/값 구분(=) + 필드 구분 + 레코드 종료. 선택적 필드가 있으면 순서로 필드를 알 수 없어 이름(번호)이 필요함.</div>
+<div class="ex"><p>설문지에서 몇 문항을 비워 두고 답을 차례로 적으면, 채점자는 세 번째 답이 몇 번 문항의 답인지 알 수 없다.<br>그래서 "5번 = Computer"처럼 문항 번호(필드 이름)를 함께 적는 것이 형식 3이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 고정 길이 = 필드 시작 위치 계산 가능.<br>가변 길이 필드 = 구분자로 필드 끝 표시.<br>선택적 필드 = 필드 이름(번호)=값 + 필드 구분자 + 레코드 종료 기호(구분자 3종).<br>교수님은 이렇게 표현할 수 있다는 정도만 알면 된다고 설명함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 형식 2의 구분자 1종 = 필드 끝만 표시.<br>형식 3의 구분자 3종 = 이름/값 구분(=) + 필드 구분 + 레코드 종료.<br>선택적 필드가 있으면 순서로 필드를 알 수 없어 이름(번호)이 필요함.</div>
 
 <h3>16-4 페이지 헤더와 페이지 레이아웃</h3>
 <p>레코드 다음은 페이지 구조이다. 그림 16-6의 ④ 슬롯 페이지(Slotted Page)에 해당하는 부분이다(p.21~22). 페이지는 맨 앞의 <span class="k">헤더</span>(header)와 레코드가 들어가는 데이터 영역으로 나뉜다.</p>
@@ -4814,7 +4814,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>페이지 배치 선택지 = 레코드 길이(고정·가변) × <span class="k">페이지 패킹</span>(packed·unpacked)</li>
 </ul>
 <p>중간 레코드를 지우면 그 자리에 구멍이 생긴다. 구멍을 허용하면 <span class="k">비밀집 배치</span>(unpacked), 구멍을 메워 빈틈없이 유지하면 <span class="k">밀집 배치</span>(packed)이다.</p>
-<div class="exam"><strong>시험 포인트</strong> 레코드 id = (페이지 번호, 페이지 안 위치). 페이지 배치 = 레코드 길이(고정/가변) × 패킹(packed/unpacked) 조합. 헤더 = 레코드 수, 빈 공간, 다음 페이지 포인터, 비트맵·슬롯 표.</div>
+<div class="exam"><strong>시험 포인트</strong> 레코드 id = (페이지 번호, 페이지 안 위치).<br>페이지 배치 = 레코드 길이(고정/가변) × 패킹(packed/unpacked) 조합.<br>헤더 = 레코드 수, 빈 공간, 다음 페이지 포인터, 비트맵·슬롯 표.</div>
 
 <h3>16-4 고정 길이 레코드의 밀집 배치</h3>
 <p>가장 간단한 경우는 고정 길이 레코드를 빈틈없이(densely) 채우는 밀집 배치이다. 레코드 길이가 모두 같으므로 몇 번째 레코드인지만 알면 위치를 계산할 수 있다(p.25).</p>
@@ -4854,7 +4854,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>추가 = 끝에 덧붙이기만 하면 됨(just append) → 쉬움</li>
 </ul>
 <p>그림 16-10의 레코드를 찾으려면 먼저 파일의 메타데이터로 Page 2의 시작 주소를 알아낸다. 그다음 레코드 영역 시작 주소에 "레코드 번호 × 레코드 길이"를 더하면 레코드의 시작 주소가 된다. 레코드 길이가 고정이기 때문에 가능한 계산이다.</p>
-<div class="ex"><p>헤더가 8바이트이면 레코드 영역은 9번째 바이트부터 시작한다. 레코드 길이가 71바이트이고 번호를 0부터 센다면 네 번째 레코드(번호 3)는 페이지 시작에서 8 + 3 × 71 = 221바이트 떨어진 곳에서 시작한다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>헤더가 8바이트이면 레코드 영역은 9번째 바이트부터 시작한다.<br>레코드 길이가 71바이트이고 번호를 0부터 센다면 네 번째 레코드(번호 3)는 페이지 시작에서 8 + 3 × 71 = 221바이트 떨어진 곳에서 시작한다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <p>문제는 삭제이다(p.26). 밀집 배치를 유지하려면 지운 자리를 메워야 하므로 레코드를 재배열(re-arrange)해야 한다. 아래 그림은 레코드 3을 지우는 예이다.</p>
 <figure class="fig" data-fig="ch16-u03-fig11">
 <svg viewBox="0 0 360 240" role="img" aria-label="밀집 배치에서 레코드 3 삭제 후 레코드 4 이동과 id 갱신" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto">
@@ -4901,7 +4901,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>레코드 id 포인터를 모두 갱신해야 함 → 그 포인터가 다른 파일에 있으면 비용이 커질 수 있음</li>
 </ul>
 <p>그림 16-11에서는 레코드 4 하나만 옮기지만, 레코드 3 뒤에 n개가 있으면 n개를 모두 한 칸씩 앞으로 옮겨야 한다. 그래서 밀집 배치의 삭제는 오버헤드가 크다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 밀집 배치 = 추가 쉬움(끝에 붙이기), 삭제 비쌈(뒤 레코드 이동 + 레코드 id 변경). 레코드 id가 바뀐다는 점이 핵심 문제.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 밀집 배치 = 추가 쉬움(끝에 붙이기), 삭제 비쌈(뒤 레코드 이동 + 레코드 id 변경).<br>레코드 id가 바뀐다는 점이 핵심 문제.</div>
 
 <h3>16-4 고정 길이 레코드의 비밀집 배치와 비트맵</h3>
 <p>밀집 배치의 삭제 비용을 피하려면 구멍을 허용하는 비밀집 배치를 쓴다. 이때 헤더에 <span class="k">비트맵</span>(bitmap)을 두어 각 <span class="k">슬롯</span>(slot), 즉 레코드 자리에 레코드가 있는지 표시한다(p.27).</p>
@@ -4999,8 +4999,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <figcaption><b>그림 16-13</b> 비밀집 배치에서 레코드 삭제 = 해당 비트만 0으로 지움(1 1 0 1 0 0 0), 다른 레코드는 이동하지 않음</figcaption>
 </figure>
 <p>그림 16-13처럼 레코드 3을 지울 때는 데이터를 지울 필요도 없이 비트맵의 세 번째 비트를 1에서 0으로 바꾸면 끝난다(Clear its bit in the bitmap). 다른 레코드는 움직이지 않으므로 레코드 id도 바뀌지 않는다. 레코드를 읽을 때는 비트맵을 먼저 보고 비트가 1인 슬롯만 읽으면 된다.</p>
-<div class="ex"><p>삭제 후 비트맵이 1 1 0 1 0 0 0이 되었다고 가정한다. 새 레코드를 넣으면 비트맵을 앞에서부터 훑다가 0인 세 번째 칸을 만나므로, 세 번째 슬롯에 레코드를 넣고 비트를 다시 1로 바꾼다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 고정 길이 비밀집 = 비트맵. 삽입 = 첫 빈 슬롯(0) 찾기, 삭제 = 비트 0으로(clear bit). 레코드 이동·id 변경 없음. 고정 길이라 빈 슬롯에 새 레코드가 꼭 맞으므로 패킹 없이도 공간 낭비 없음.</div>
+<div class="ex"><p>삭제 후 비트맵이 1 1 0 1 0 0 0이 되었다고 가정한다.<br>새 레코드를 넣으면 비트맵을 앞에서부터 훑다가 0인 세 번째 칸을 만나므로, 세 번째 슬롯에 레코드를 넣고 비트를 다시 1로 바꾼다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 고정 길이 비밀집 = 비트맵.<br>삽입 = 첫 빈 슬롯(0) 찾기, 삭제 = 비트 0으로(clear bit).<br>레코드 이동·id 변경 없음.<br>고정 길이라 빈 슬롯에 새 레코드가 꼭 맞으므로 패킹 없이도 공간 낭비 없음.</div>
 
 <h3>16-4 가변 길이 레코드와 슬롯 페이지</h3>
 <p>가변 길이 레코드는 슬롯 페이지에 저장한다. 레코드 번호에 일정한 길이를 곱하는 대신, 각 레코드의 시작 위치를 따로 기록해 삽입과 삭제에 대응한다(p.29).</p>
@@ -5096,8 +5096,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>레코드 접근 = 슬롯 배열에서 시작 주소를 얻은 뒤 그 위치로 감</li>
 </ul>
 <p>그림 16-15에서 슬롯 1, 2, 3은 각각 Record #1, #2, #3의 시작 위치를 가리키고, 슬롯 4~7은 비어 있다. 슬롯 배열은 비트맵과 비슷한 역할을 하지만, 0·1 비트 대신 정수(오프셋)를 저장해 레코드가 어디서 시작하는지까지 알려 준다.</p>
-<div class="eg"><p>비트맵은 "이 자리에 레코드가 있다/없다"만 알려 주고, 슬롯 배열은 "이 레코드는 몇 번째 바이트에서 시작한다"까지 알려 준다. 길이가 제각각인 레코드에는 시작 위치 정보가 꼭 필요하다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 비트맵(고정 길이·비밀집) = 슬롯마다 1비트, 사용 여부만. 슬롯 배열(슬롯 페이지) = 슬롯마다 오프셋(정수), 시작 위치까지. 슬롯 페이지는 고정·가변 길이 모두 가능.</div>
+<div class="eg"><p>비트맵은 "이 자리에 레코드가 있다/없다"만 알려 주고, 슬롯 배열은 "이 레코드는 몇 번째 바이트에서 시작한다"까지 알려 준다.<br>길이가 제각각인 레코드에는 시작 위치 정보가 꼭 필요하다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 비트맵(고정 길이·비밀집) = 슬롯마다 1비트, 사용 여부만.<br>슬롯 배열(슬롯 페이지) = 슬롯마다 오프셋(정수), 시작 위치까지.<br>슬롯 페이지는 고정·가변 길이 모두 가능.</div>
 
 <h3>16-4 슬롯 페이지의 삭제와 삽입</h3>
 <p>슬롯 페이지에서는 슬롯 배열만 고치면 다른 레코드를 가리키는 포인터를 건드리지 않고 레코드를 지울 수 있다. 삽입은 빈 공간 포인터를 이용해 빈 공간에 레코드를 넣는다(p.31).</p>
@@ -5187,12 +5187,12 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 </ul>
 <p>그림 16-16에서 슬롯 2가 비워지고 Record #2가 있던 자리가 빈 공간(점선 상자)으로 남는다. 슬롯 1과 3은 그대로 Record #1과 #3을 가리킨다.</p>
 <p>그런데 가변 길이 레코드에서는 이런 구멍을 그대로 두면 <span class="k">단편화</span>(fragmentation)가 생긴다. 빈 공간을 모두 더하면 충분해도 연속된 공간이 없으면 큰 레코드를 넣지 못한다. 레코드는 연속된 공간에 저장되어야 하기 때문이다.</p>
-<div class="ex"><p>Record #2를 지워 생긴 구멍과 원래의 빈 공간이 각각 10바이트라고 가정한다. 합은 20바이트지만 15바이트 레코드는 어느 쪽에도 들어가지 않는다. Record #3을 끝 쪽으로 옮겨 구멍을 메우면(패킹) 연속된 20바이트가 생겨 저장할 수 있다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>Record #2를 지워 생긴 구멍과 원래의 빈 공간이 각각 10바이트라고 가정한다.<br>합은 20바이트지만 15바이트 레코드는 어느 쪽에도 들어가지 않는다. Record #3을 끝 쪽으로 옮겨 구멍을 메우면(패킹) 연속된 20바이트가 생겨 저장할 수 있다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <p>고정 길이 레코드에서는 이런 문제가 없다. 빈 슬롯의 크기와 새 레코드의 크기가 항상 같아서 구멍을 정확히 채울 수 있기 때문이다. 반면 가변 길이에서는 패킹이 중요해지며, 패킹 여부는 설계에 따라 다를 수 있다.</p>
 <p>삽입할 때는 헤더의 빈 공간 포인터를 보고 빈 공간에 레코드를 저장한 뒤, 남은 슬롯(그림에서는 4번)에 그 시작 위치와 길이를 기록한다. 그다음 빈 공간 포인터를 새 레코드 쪽 경계로 고쳐 두면 다음 레코드가 들어올 자리를 알 수 있다.</p>
 <p class="memo">교수님은 "레코드가 끝난 주소를 헤더에 업데이트한다"고 설명했다. 레코드를 앞에서부터 채운다고 보면 끝난 주소가 되고, 강의자료 p.30·32처럼 페이지 끝에서부터 채우면 새 레코드의 시작 위치(그림 16-16의 #4 시작)가 된다. 어느 쪽이든 빈 공간 포인터 = 다음 레코드를 넣을 빈 공간의 경계라는 점은 같다.</p>
-<div class="exam"><strong>시험 포인트</strong> 슬롯 페이지 삭제 = 슬롯 포인터만 null → 다른 레코드 id 불변. 삽입 = 빈 공간에 저장 → 다음 빈 슬롯에 (포인터, 길이) → 빈 공간 포인터 갱신. 가변 길이 + 비밀집 → 단편화 → 패킹이 중요함(교수님 강조).</div>
-<div class="trap"><strong>헷갈림 주의</strong> 고정 길이 비밀집(비트맵) = 패킹 없이도 단편화 없음. 가변 길이(슬롯 페이지) = 구멍을 두면 단편화 → 패킹 필요. 슬롯 페이지에서 레코드를 옮겨도 슬롯 오프셋만 고치면 레코드 id(페이지, 슬롯 번호)는 그대로.</div>
+<div class="exam"><strong>시험 포인트</strong> 슬롯 페이지 삭제 = 슬롯 포인터만 null → 다른 레코드 id 불변.<br>삽입 = 빈 공간에 저장 → 다음 빈 슬롯에 (포인터, 길이) → 빈 공간 포인터 갱신.<br>가변 길이 + 비밀집 → 단편화 → 패킹이 중요함(교수님 강조).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 고정 길이 비밀집(비트맵) = 패킹 없이도 단편화 없음.<br>가변 길이(슬롯 페이지) = 구멍을 두면 단편화 → 패킹 필요.<br>슬롯 페이지에서 레코드를 옮겨도 슬롯 오프셋만 고치면 레코드 id(페이지, 슬롯 번호)는 그대로.</div>
 
 <h3>16-4 슬롯 배열의 확장</h3>
 <p>레코드 크기에 따라 한 페이지에 들어가는 개수가 달라진다. 레코드마다 슬롯이 하나씩 필요하므로 슬롯 수를 미리 고정하기 어렵다. 필요할 때 슬롯 배열을 늘린다(p.32).</p>
@@ -5248,8 +5248,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>그리고 슬롯 수(count)를 갱신함</li>
 </ul>
 <p>그림 16-17처럼 슬롯과 레코드가 반대 방향에서 자라므로, 둘 사이의 빈 공간을 함께 쓰다가 서로 만나는 순간 페이지가 가득 찬다. 레코드를 앞에서부터 채웠다면 레코드 바로 뒤에 슬롯을 늘릴 자리가 없었을 것이다. 이것이 슬롯 페이지가 레코드를 페이지 끝에서부터 역순으로 저장하는 이유이다.</p>
-<div class="ex"><p>책장 양쪽 끝에서 각각 책을 꽂아 들어오는 것과 같다. 왼쪽에는 목록 카드(슬롯), 오른쪽에는 책(레코드)을 꽂으면, 어느 쪽이 더 많이 필요할지 몰라도 가운데 빈칸을 남김없이 쓸 수 있다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 레코드를 페이지 끝에서 역순으로 저장하는 이유 = 페이지당 레코드 수를 몰라 슬롯을 동적으로 늘려야 하기 때문. 슬롯은 앞→안쪽, 레코드는 뒤→안쪽. 둘이 만나면 페이지 가득 참.</div>
+<div class="ex"><p>책장 양쪽 끝에서 각각 책을 꽂아 들어오는 것과 같다.<br>왼쪽에는 목록 카드(슬롯), 오른쪽에는 책(레코드)을 꽂으면, 어느 쪽이 더 많이 필요할지 몰라도 가운데 빈칸을 남김없이 쓸 수 있다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 레코드를 페이지 끝에서 역순으로 저장하는 이유 = 페이지당 레코드 수를 몰라 슬롯을 동적으로 늘려야 하기 때문.<br>슬롯은 앞→안쪽, 레코드는 뒤→안쪽.<br>둘이 만나면 페이지 가득 참.</div>
 
 <h3>16-6 힙 파일의 개념과 삽입·검색</h3>
 <p><span class="k">힙 파일(heap file)</span>은 레코드를 정해진 순서 없이 저장하는 파일 구성이다. 앞에서 본 페이지를 모아 파일을 만드는 가장 단순한 방법이다(p.33).</p>
@@ -5328,8 +5328,8 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 </ul>
 <p class="memo">p.35는 마지막 블록 주소를 "file buffer"에 둔다고 적었다. 교재(Elmasri)는 같은 내용을 파일 헤더(file header)에 둔다고 설명한다. 어느 쪽이든 마지막 블록을 바로 찾아갈 수 있게 주소를 기억해 둔다는 뜻이다.</p>
 <p>교수님은 중간에 빈 자리가 있으면 거기에 넣고, 없으면 파일 끝에 계속 덧붙인다고 설명했다. 넣는 논리가 단순하니 삽입은 빠르지만, 찾을 때는 모든 페이지를 차례로 훑어야 하므로 느리다.</p>
-<div class="ex"><p>힙 파일은 서류를 받은 순서대로 상자에 쌓아 두는 것과 같다. 새 서류를 넣을 때는 맨 위에 올리기만 하면 되지만, 특정 서류를 찾으려면 위에서부터 한 장씩 넘겨 봐야 한다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 힙 파일 = 삽입 순서대로 파일 끝에 추가 → 삽입 효율적. 검색 = 선형 탐색 → 평균 B/2, 최악 B 블록. 교수님 강조 핵심 = "삽입은 효율적, 검색은 전수 조사라 비효율적".</div>
+<div class="ex"><p>힙 파일은 서류를 받은 순서대로 상자에 쌓아 두는 것과 같다.<br>새 서류를 넣을 때는 맨 위에 올리기만 하면 되지만, 특정 서류를 찾으려면 위에서부터 한 장씩 넘겨 봐야 한다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 힙 파일 = 삽입 순서대로 파일 끝에 추가 → 삽입 효율적.<br>검색 = 선형 탐색 → 평균 B/2, 최악 B 블록.<br>교수님 강조 핵심 = "삽입은 효율적, 검색은 전수 조사라 비효율적".</div>
 
 <h3>16-6 힙 파일의 삭제와 재구성</h3>
 <p>힙 파일에서 레코드를 지우는 방법은 두 가지이다. 블록을 실제로 고쳐 쓰는 방법과 삭제 표시만 남기는 방법이 있으며, 어느 쪽이든 결국 빈 공간을 되찾는 재구성이 필요하다(p.36).</p>
@@ -5349,7 +5349,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 </ul>
 <p>두 방법 모두 삭제된 레코드가 차지하던 공간이 남는다. 그래서 주기적으로 파일을 <span class="k">재구성(reorganization)</span>해 남은 레코드를 빈틈없이 다시 채우는(packing) 작업이 필요하다.</p>
 <p class="memo">교수님은 삭제 표시자를 앞에서 본 비트맵처럼 파일 헤더 등에 두고 "이 레코드가 지워졌다"고 표시만 하는 방식으로 설명했다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 삭제 표시자 = 표시만 바꿈 → 공간은 그대로 남음. 공간 회수 = 주기적 재구성(packing) 필요. 두 삭제 방법 모두 재구성 필요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 삭제 표시자 = 표시만 바꿈 → 공간은 그대로 남음.<br>공간 회수 = 주기적 재구성(packing) 필요.<br>두 삭제 방법 모두 재구성 필요.</div>
 
 <h3>16-6 연결 리스트로 구현한 힙 파일</h3>
 <p>힙 파일을 실제로 구현하는 방법으로 연결 리스트(list)와 페이지 디렉터리(page directory) 두 가지를 본다. 페이지에 헤더가 있듯이 파일에도 <span class="k">헤더 페이지(header page)</span>가 있고, 나머지는 데이터 페이지이다(p.37).</p>
@@ -5400,7 +5400,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <li>삽입 시 가득 찬 페이지 리스트는 볼 필요 없음 → 빈 공간 리스트만 따라감</li>
 </ul>
 <p>그림 16-19의 "Any problem?"이 묻는 문제는 20바이트 레코드를 넣을 공간이 있는 페이지를 어떻게 찾느냐이다. 빈 공간 리스트의 페이지를 하나씩 디스크에서 읽어 "20바이트 있니?"라고 물어야 하므로, 결국 페이지를 선형으로 탐색하게 된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 리스트 방식의 문제 = 빈 공간 페이지를 찾으려고 데이터 페이지를 하나씩 디스크에서 읽어야 함(선형 탐색). 가득 찬 페이지를 건너뛰는 것은 장점이지 문제가 아님.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 리스트 방식의 문제 = 빈 공간 페이지를 찾으려고 데이터 페이지를 하나씩 디스크에서 읽어야 함(선형 탐색).<br>가득 찬 페이지를 건너뛰는 것은 장점이지 문제가 아님.</div>
 
 <h3>16-6 페이지 디렉터리로 구현한 힙 파일</h3>
 <p>페이지 디렉터리 방식은 리스트 방식의 탐색 문제를 줄인다. 헤더 페이지에 포인터 두 개만 두는 대신, 데이터 페이지마다 항목을 하나씩 두고 그 페이지의 빈 공간 크기를 적어 둔다(p.38).</p>
@@ -5461,7 +5461,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 </ul>
 <p>교수님은 페이지가 4KB라면 리스트 방식은 데이터 페이지마다 4KB씩 계속 읽어야 하지만, 디렉터리 방식은 헤더 4KB 한 번만 읽고 메모리에서 어느 페이지로 갈지 정할 수 있다고 설명했다. 목표는 디스크 I/O 횟수를 줄이는 것이다.</p>
 <div class="eg"><p>리스트 방식은 빈자리를 알려면 방문을 하나씩 열어 봐야 하고, 디렉터리 방식은 안내판 한 장에서 모든 방의 빈자리를 한꺼번에 본다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 페이지 디렉터리 = 페이지마다 빈 바이트 수를 헤더에 기록. 장점 = 헤더 페이지 1번 로드로 여러 페이지의 빈 공간 파악 → 리스트보다 I/O 적음.</div>
+<div class="exam"><strong>시험 포인트</strong> 페이지 디렉터리 = 페이지마다 빈 바이트 수를 헤더에 기록.<br>장점 = 헤더 페이지 1번 로드로 여러 페이지의 빈 공간 파악 → 리스트보다 I/O 적음.</div>
 
 <h3>16-6 삽입 I/O 비용 비교</h3>
 <p>두 구현 방식의 차이를 20바이트 레코드 하나를 넣는 예로 비교한다. 상자 안의 수는 그 페이지의 빈 바이트 수이고, 두 방식 모두 공간이 충분한 마지막 페이지(빈 공간 25바이트)에 넣는다(p.39~40).</p>
@@ -5608,7 +5608,7 @@ SaleID → SalesRepID → SalesRepName</code></pre>
 <figcaption><b>그림 16-23</b> 정렬 파일 블록 배치 = Name 기준 오름차순, 블록 1부터 블록 n까지 순서대로 저장</figcaption>
 </figure>
 <p>그림 16-23처럼 Block 1의 Aaron, Ed부터 Block n의 Zimmer, Byron까지 이름 순서가 블록 경계를 넘어 이어진다. 그래서 어떤 이름이 몇 번째 블록쯤에 있는지 짐작할 수 있고, 이 성질이 이진 탐색의 바탕이 된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 정렬 필드 = 정렬 기준이 되는 아무 필드. 정렬 키 = 정렬 필드가 키 필드(값이 유일)인 경우.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 정렬 필드 = 정렬 기준이 되는 아무 필드.<br>정렬 키 = 정렬 필드가 키 필드(값이 유일)인 경우.</div>
 
 <h3>16-7 정렬 파일의 장점과 이진 탐색</h3>
 <p>정렬 파일은 힙 파일보다 읽기와 검색에서 유리하다. 이미 정렬되어 있으므로 정렬 키 순서로 읽거나 키 값으로 찾는 일이 빠르다(p.43).</p>
@@ -5636,7 +5636,7 @@ while (u &gt;= l) {
 <li>둘 다 아니면 K는 블록 i 범위 안 → 블록 안에서 같은 키가 있으면 찾음(found), 없으면 없음(not found)</li>
 </ul>
 <p>한 번 비교할 때마다 탐색 범위가 절반으로 줄어든다. 그래서 선형 탐색이 O(B)인 데 비해 이진 탐색은 O(log<sub>2</sub> B) 수준으로 줄어든다.</p>
-<div class="exam"><strong>시험 포인트</strong> 정렬 파일 장점 = 키 순서 읽기 효율적(정렬 불필요), 다음 레코드에 추가 블록 접근 없음, 이진 탐색 가능. 선형 탐색 O(B) → 이진 탐색 O(log<sub>2</sub> B).</div>
+<div class="exam"><strong>시험 포인트</strong> 정렬 파일 장점 = 키 순서 읽기 효율적(정렬 불필요), 다음 레코드에 추가 블록 접근 없음, 이진 탐색 가능.<br>선형 탐색 O(B) → 이진 탐색 O(log<sub>2</sub> B).</div>
 
 <h3>16-7 정렬 파일의 삽입과 삭제</h3>
 <p>정렬 파일은 레코드를 추가하거나 지운 뒤에도 물리적 순서를 유지해야 한다. 순서를 맞추기 위해 레코드를 옮기는 만큼 삽입과 삭제 비용이 커진다(p.44).</p>
@@ -5654,8 +5654,8 @@ while (u &gt;= l) {
 </ul>
 <p>교수님은 삽입 위치를 찾는 탐색보다 공간을 만드는 일이 더 문제라고 설명했다. 가장 단순한 방법은 뒤의 레코드를 한 칸씩 밀어 자리를 만드는 것이지만, 밀 때마다 디스크 읽기·쓰기가 빈번하게 일어난다. 페이지를 포인터로 관리한다면 새 페이지를 할당하고 연결 포인터만 바꾸는 방법도 있다.</p>
 <p>삭제 표시자를 쓰면 페이지 중간에 구멍이 생기므로, 그 공간을 효율적으로 쓰려면 결국 패킹(packing)을 해야 한다.</p>
-<div class="ex"><p>이름순으로 꽂힌 책장에 새 책을 넣으려면 자리를 찾은 뒤 뒤쪽 책을 모두 한 칸씩 밀어야 한다. 힙 파일이라면 맨 끝 빈칸에 꽂기만 하면 된다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 정렬 파일 = 검색 빠름, 삽입·삭제 느림(정렬 순서 유지). 힙 파일 = 삽입 빠름, 검색 느림. 장단점이 정반대.</div>
+<div class="ex"><p>이름순으로 꽂힌 책장에 새 책을 넣으려면 자리를 찾은 뒤 뒤쪽 책을 모두 한 칸씩 밀어야 한다.<br>힙 파일이라면 맨 끝 빈칸에 꽂기만 하면 된다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 정렬 파일 = 검색 빠름, 삽입·삭제 느림(정렬 순서 유지).<br>힙 파일 = 삽입 빠름, 검색 느림.<br>장단점이 정반대.</div>
 
 <h3>16-7 파일 구성 선택과 비용 모델</h3>
 <p>어떤 파일 구성이 유리한지는 검색, 삽입 등 자주 하는 연산에 따라 달라진다. 비용 모델은 그 차이를 수치로 비교하는 도구다(p.45~46).</p>
@@ -5687,7 +5687,7 @@ while (u &gt;= l) {
 <li>힙 파일 = 삽입은 항상 파일 끝에 덧붙임</li>
 <li>정렬 파일 = 밀집(packed), 삭제 후 파일을 압축(빈 공간 없음) / 검색 키 기준으로 정렬됨</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> B = 블록 수, R = 블록당 레코드 수, D = 블록 읽기/쓰기 평균 시간. 가정 = 균등 무작위·평균 경우, 순차/무작위 I/O·프리페치·메모리 비용 무시, 힙은 끝에 삽입, 정렬은 packed.</div>
+<div class="exam"><strong>시험 포인트</strong> B = 블록 수, R = 블록당 레코드 수, D = 블록 읽기/쓰기 평균 시간.<br>가정 = 균등 무작위·평균 경우, 순차/무작위 I/O·프리페치·메모리 비용 무시, 힙은 끝에 삽입, 정렬은 packed.</div>
 
 <h3>16-7 힙 파일의 등치 검색 비용</h3>
 <p>비용 계산에 쓸 예시 파일은 블록 5개, 블록당 레코드 2개이다. 같은 열 개의 정수 키를 힙 파일과 정렬 파일에 각각 담았다(p.49).</p>
@@ -5765,8 +5765,8 @@ while (u &gt;= l) {
 <li>T(i) = 키가 i번째 페이지에 있을 때 읽는 페이지 수 = i(순차 탐색)</li>
 <li>평균 읽는 페이지 수 = Σ<sub>i=1..B</sub> T(i)P(i) = Σ<sub>i=1..B</sub> i·(1/B) = B(B+1)/2B ≈ <span class="k">B/2</span></li>
 </ul>
-<div class="ex"><p>B = 5이면 키가 1~5번째 페이지에 있을 확률이 각각 1/5이므로 평균은 (1+2+3+4+5)/5 = 3페이지이다. 근사식 B/2 = 2.5와 가깝고, B가 커질수록 정확한 값 (B+1)/2와 B/2의 차이는 무시할 만해진다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 힙 파일 등치 검색 = 평균 B/2 페이지 읽기. 교수님 강조: 시그마 계산 과정은 외울 필요 없고 시험에 나오지 않음 → 결과 "B/2"만 기억.</div>
+<div class="ex"><p>B = 5이면 키가 1~5번째 페이지에 있을 확률이 각각 1/5이므로 평균은 (1+2+3+4+5)/5 = 3페이지이다.<br>근사식 B/2 = 2.5와 가깝고, B가 커질수록 정확한 값 (B+1)/2와 B/2의 차이는 무시할 만해진다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 힙 파일 등치 검색 = 평균 B/2 페이지 읽기.<br>교수님 강조: 시그마 계산 과정은 외울 필요 없고 시험에 나오지 않음 → 결과 "B/2"만 기억.</div>
 
 <h3>16-7 정렬 파일의 이진 탐색 비용</h3>
 <p>정렬 파일에서는 이진 탐색을 쓸 수 있다. 이 예에서는 이해를 돕기 위해 p.49와 달리 블록 15개(1~15)로 바꿔 키 9를 찾는다(p.51).</p>
@@ -5922,9 +5922,9 @@ while (u &gt;= l) {
 <li>평균 읽기 횟수 = Σ<sub>i=1..log<sub>2</sub>B</sub> i·2<sup>i−1</sup>/B = (1/B)Σ<sub>i=1..log<sub>2</sub>B</sub> i·2<sup>i−1</sup> = log<sub>2</sub>B − (B−1)/B ≈ <span class="k">log<sub>2</sub> B</span></li>
 <li>트리 전체 깊이 = log<sub>2</sub> B</li>
 </ul>
-<div class="ex"><p>B = 15이면 평균 읽기 횟수는 (1·1 + 2·2 + 3·4 + 4·8)/15 = 49/15 ≈ 3.27회이다. 같은 15블록을 힙 파일로 찾으면 평균 (15+1)/2 = 8회이므로 정렬 파일이 훨씬 적게 읽는다.</p></div>
+<div class="ex"><p>B = 15이면 평균 읽기 횟수는 (1·1 + 2·2 + 3·4 + 4·8)/15 = 49/15 ≈ 3.27회이다.<br>같은 15블록을 힙 파일로 찾으면 평균 (15+1)/2 = 8회이므로 정렬 파일이 훨씬 적게 읽는다.</p></div>
 <p class="memo">녹취록에서 교수님이 중간에 "8 다음 10, 그다음 12"라고 말한 부분이 있으나, 슬라이드 화살표 번호(8 → 12 → 10 → 9)와 이진 탐색 규칙에 따르면 8 → 12 → 10 → 9 순서가 맞다.</p>
-<div class="exam"><strong>시험 포인트</strong> 정렬 파일 등치 검색 = 평균 log<sub>2</sub> B 페이지 읽기. 교수님 강조: 이진 탐색 과정·기댓값 계산은 외울 필요 없고 시험에 나오지 않음 → 결과 "log<sub>2</sub> B"만 기억.</div>
+<div class="exam"><strong>시험 포인트</strong> 정렬 파일 등치 검색 = 평균 log<sub>2</sub> B 페이지 읽기.<br>교수님 강조: 이진 탐색 과정·기댓값 계산은 외울 필요 없고 시험에 나오지 않음 → 결과 "log<sub>2</sub> B"만 기억.</div>
 
 <h3>16-7 연산별 비용 비교</h3>
 <p>마지막으로 다섯 가지 연산, 곧 모든 레코드 스캔, 레코드 하나 찾기(등치 검색), 범위로 찾기(범위 검색), 삽입, 삭제의 비용을 두 파일 구성에 대해 비교한다(p.53).</p>
@@ -5955,10 +5955,10 @@ while (u &gt;= l) {
 <tr><td>삭제</td><td>0.5*B*D + 1*D = 탐색 + 고친 페이지 쓰기 1</td><td>(log<sub>2</sub>B)*D + B*D = 탐색 + 빈 공간 없애려고 평균 B/2 페이지를 왼쪽으로 당기며 읽기·쓰기</td></tr>
 </tbody></table></div>
 <p>정렬 파일은 packed 상태를 유지한다고 가정했으므로, 삽입이나 삭제 뒤에는 뒤쪽 레코드를 평균 절반만큼 밀거나 당겨야 한다. 이때 각 페이지를 한 번 읽고 한 번 써야 하므로 2 × (B/2) × D = B*D가 된다.</p>
-<div class="ex"><p>p.49의 예(B = 5, D = 5ms)에 넣으면 전체 스캔은 둘 다 25ms이다. 등치 검색은 힙 12.5ms, 정렬 약 11.6ms(log<sub>2</sub>5 ≈ 2.32)이고, 삽입은 힙 10ms, 정렬 약 36.6ms이다. B가 작은 예라 검색 차이는 작지만 B가 커질수록 B/2와 log<sub>2</sub> B의 차이가 크게 벌어진다. 숫자는 슬라이드 식에 예시 값을 넣어 계산한 것이다.</p></div>
+<div class="ex"><p>p.49의 예(B = 5, D = 5ms)에 넣으면 전체 스캔은 둘 다 25ms이다.<br>등치 검색은 힙 12.5ms, 정렬 약 11.6ms(log<sub>2</sub>5 ≈ 2.32)이고, 삽입은 힙 10ms, 정렬 약 36.6ms이다. B가 작은 예라 검색 차이는 작지만 B가 커질수록 B/2와 log<sub>2</sub> B의 차이가 크게 벌어진다.<br>숫자는 슬라이드 식에 예시 값을 넣어 계산한 것이다.</p></div>
 <p class="memo">p.54는 "Questions?" 쪽으로 강의가 끝난다.</p>
-<div class="exam"><strong>시험 포인트</strong> 비용 표 5행 암기. 전체 스캔 = 둘 다 B*D. 등치 검색 = 힙 0.5*B*D vs 정렬 (log<sub>2</sub>B)*D. 범위 검색 = 힙 B*D vs 정렬 ((log<sub>2</sub>B) + pages)*D. 삽입 = 힙 2*D vs 정렬 (log<sub>2</sub>B)*D + B*D. 삭제 = 힙 0.5*B*D + 1*D vs 정렬 (log<sub>2</sub>B)*D + B*D.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 힙 삽입 2*D = 읽기 1 + 쓰기 1(탐색 없음). 힙 삭제 = 탐색 0.5*B*D + 쓰기 1*D. 정렬 삽입·삭제의 B*D = 절반(B/2) 페이지 × 읽기·쓰기 2회 × D.</div>
+<div class="exam"><strong>시험 포인트</strong> 비용 표 5행 암기.<br>전체 스캔 = 둘 다 B*D. 등치 검색 = 힙 0.5*B*D vs 정렬 (log<sub>2</sub>B)*D. 범위 검색 = 힙 B*D vs 정렬 ((log<sub>2</sub>B) + pages)*D. 삽입 = 힙 2*D vs 정렬 (log<sub>2</sub>B)*D + B*D. 삭제 = 힙 0.5*B*D + 1*D vs 정렬 (log<sub>2</sub>B)*D + B*D.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 힙 삽입 2*D = 읽기 1 + 쓰기 1(탐색 없음).<br>힙 삭제 = 탐색 0.5*B*D + 쓰기 1*D. 정렬 삽입·삭제의 B*D = 절반(B/2) 페이지 × 읽기·쓰기 2회 × D.</div>
 
 <h3>16-3 디스크 지향 DBMS와 버퍼 관리</h3>
 <p>16장 part2의 <span class="k">버퍼 관리(buffer management)</span>는 디스크 페이지를 메모리로 가져와 관리하는 과정이다. 데이터베이스는 디스크에 저장되고 실제 연산은 메모리에서 일어나므로, 페이지를 읽고 쓰는 방식이 성능에 영향을 준다(p.1~2).</p>
@@ -6060,8 +6060,8 @@ while (u &gt;= l) {
 <figcaption><b>그림 16-30</b> 버퍼 풀과 디스크 파일의 페이지 주소 착시 = 메모리에 올라온 페이지 2, 5를 디스크 페이지처럼 주소 지정·수정, 빈 프레임 2개</figcaption>
 </figure>
 <p>그림 16-30처럼 디스크 파일의 페이지 2와 5가 버퍼 풀에 올라와 있고 나머지 두 칸은 빈 <span class="k">프레임(frame)</span>이다. 버퍼 관리의 목표는 슬라이드 문구 그대로 "The illusion of addressing and modifying disk pages in memory", 곧 디스크 페이지를 마치 메모리에서 바로 읽고 고치는 것 같은 <span class="k">착시(illusion)</span>를 주는 것이다.</p>
-<div class="ex"><p>버퍼 풀은 도서관 열람실 책상과 비슷하다. 서고(디스크)에 있는 책을 책상(메모리)에 몇 권만 꺼내 두고 읽는데, 책상이 가득 차면 다 본 책을 서고에 돌려놓아야 새 책을 펼칠 수 있다. 책상 정리를 대신해 주는 사서가 버퍼 관리자이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 저장 문제 2가지 = 디스크 위 표현(문제 1) + 메모리 관리와 디스크↔메모리 이동(문제 2). 버퍼 관리자 = 실행 엔진의 페이지 요청 처리, 버퍼 풀 관리, 디스크에 있는 것을 메모리에 있는 것처럼 보이게 함.</div>
+<div class="ex"><p>버퍼 풀은 도서관 열람실 책상과 비슷하다.<br>서고(디스크)에 있는 책을 책상(메모리)에 몇 권만 꺼내 두고 읽는데, 책상이 가득 차면 다 본 책을 서고에 돌려놓아야 새 책을 펼칠 수 있다.<br>책상 정리를 대신해 주는 사서가 버퍼 관리자이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 저장 문제 2가지 = 디스크 위 표현(문제 1) + 메모리 관리와 디스크↔메모리 이동(문제 2).<br>버퍼 관리자 = 실행 엔진의 페이지 요청 처리, 버퍼 풀 관리, 디스크에 있는 것을 메모리에 있는 것처럼 보이게 함.</div>
 
 <h3>16-3 더티 페이지 처리</h3>
 <p>버퍼 관리자가 답해야 할 질문은 더티 페이지 처리(handling dirty pages)와 페이지 교체(page replacement) 두 가지이다(p.6). 먼저 메모리에서 수정된 페이지를 어떻게 다룰지 본다.</p>
@@ -6112,8 +6112,8 @@ while (u &gt;= l) {
 <li>버퍼 관리자는 수정 여부를 어떻게 아는가 → 페이지마다 <span class="k">더티 비트(dirty bit)</span> 1개를 둠</li>
 <li>더티 페이지는 어떻게 처리하는가 → 디스크 관리자(disk manager)를 통해 디스크에 <span class="k">다시 씀(write back)</span></li>
 </ul>
-<div class="eg"><p>더티 페이지는 "메모리에서 고쳤지만 아직 디스크에는 반영하지 않은 페이지"이다. 그래서 내보내기 전에 꼭 디스크에 써야 한다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 더티 = 메모리에 올린 뒤 수정됨 → 디스크와 다름 → write back 필요. 클린 = 수정 없음 → 디스크와 같음 → 그냥 버려도 됨. 더티 비트 ≠ 핀 카운트(사용 중 여부).</div>
+<div class="eg"><p>더티 페이지는 "메모리에서 고쳤지만 아직 디스크에는 반영하지 않은 페이지"이다.<br>그래서 내보내기 전에 꼭 디스크에 써야 한다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 더티 = 메모리에 올린 뒤 수정됨 → 디스크와 다름 → write back 필요.<br>클린 = 수정 없음 → 디스크와 같음 → 그냥 버려도 됨.<br>더티 비트 ≠ 핀 카운트(사용 중 여부).</div>
 
 <h3>16-3 버퍼 관리자 상태와 핀 카운트</h3>
 <p>버퍼 관리자는 버퍼 풀과 함께 각 프레임의 상태를 적은 메타데이터를 갖고 있다. 이 메타데이터를 보고 더티 페이지와 사용 중인 페이지를 구분한다(p.9).</p>
@@ -6189,8 +6189,8 @@ while (u &gt;= l) {
 <li>버퍼 풀이 가득 찼을 때 어느 페이지를 바꾸는가 → <span class="k">페이지 교체 정책</span>(page replacement policy)</li>
 </ul>
 <p>교수님은 사용 중인 페이지는 교체 대상으로 삼지 않으므로 페이지가 현재 사용 중인지 추적하는 것이 중요하다고 강조했다. 또 어떤 페이지를 교체하느냐에 따라 DBMS 성능이 크게 달라지므로 교체 대상을 잘 고르는 알고리즘이 필요하다.</p>
-<div class="ex"><p>핀 카운트는 회의실 문에 붙은 "사용 중" 명찰 수와 같다. 명찰이 하나라도 붙어 있으면 청소(교체)하지 않고, 사람들이 모두 나가 명찰이 0개가 되어야 비로소 정리할 수 있다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 메타데이터 열 = Frame ID, Page ID, Dirty?, Pin Count. 버퍼 풀·메타데이터 = DBMS 부팅 시 malloc. Frame ID ≠ Page ID(서로 독립). 사용 중 판단 = 핀 카운트, 교체 대상 선택 = 교체 정책.</div>
+<div class="ex"><p>핀 카운트는 회의실 문에 붙은 "사용 중" 명찰 수와 같다.<br>명찰이 하나라도 붙어 있으면 청소(교체)하지 않고, 사람들이 모두 나가 명찰이 0개가 되어야 비로소 정리할 수 있다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 메타데이터 열 = Frame ID, Page ID, Dirty?, Pin Count. 버퍼 풀·메타데이터 = DBMS 부팅 시 malloc. Frame ID ≠ Page ID(서로 독립).<br>사용 중 판단 = 핀 카운트, 교체 대상 선택 = 교체 정책.</div>
 
 <h3>16-3 페이지 요청 처리 절차</h3>
 <p>버퍼 관리자는 요청받은 페이지가 버퍼 풀에 있는지 먼저 확인한다. 페이지가 없으면 사용 가능한 프레임을 찾고, 교체할 페이지의 더티 여부를 확인한 뒤 새 페이지를 읽어 온다(p.12).</p>
@@ -6206,7 +6206,7 @@ while (u &gt;= l) {
 <li>순차 스캔처럼 요청을 예측할 수 있음 → 페이지를 미리 읽어 둘 수 있음(<span class="k">프리페치(pre-fetch)</span>), 한 번에 여러 페이지 가능</li>
 </ul>
 <p>풀에 있는 경우는 핀 카운트만 올리면 되는 쉬운 경우이고, 성능을 떨어뜨리는 쪽은 풀에 없는 경우이다. 교수님은 범위 검색처럼 다음에 읽을 페이지가 예측되면 프리페치로 "풀에 없는 경우"를 줄여 성능을 크게 높일 수 있다고 설명했다.</p>
-<div class="exam"><strong>시험 포인트</strong> 풀에 없을 때 순서 = pin_count 0인 프레임 선택 → 더티면 write back 후 clean 표시 → 요청 페이지 읽기 → pin 후 주소 반환. 풀에 있을 때 = pin_count++ 후 주소 반환. 예측 가능한 순차 스캔 = 프리페치.</div>
+<div class="exam"><strong>시험 포인트</strong> 풀에 없을 때 순서 = pin_count 0인 프레임 선택 → 더티면 write back 후 clean 표시 → 요청 페이지 읽기 → pin 후 주소 반환.<br>풀에 있을 때 = pin_count++ 후 주소 반환.<br>예측 가능한 순차 스캔 = 프리페치.</div>
 
 <h3>16-3 페이지 교체 예</h3>
 <p>p.13~15는 페이지 7 읽기 요청이 들어왔지만 버퍼 풀에 페이지 7이 없어서 교체가 일어나는 과정을 세 단계로 보여 준다. 교체 정책으로 프레임 2가 희생 대상으로 정해졌다고 가정한 시나리오이다.</p>
@@ -6371,7 +6371,7 @@ while (u &gt;= l) {
 <figcaption><b>그림 16-36</b> 페이지 교체 3/3 = 디스크 페이지 7을 프레임 2에 적재·고정(pin)한 뒤 포인터 반환</figcaption>
 </figure>
 <p>그림 16-36처럼 디스크의 페이지 7을 프레임 2에 적재하고 고정(pin)한 뒤, 요청한 쪽에 페이지 7의 주소를 돌려준다(Return pointer to page 7). 이제 버퍼 풀은 페이지 1, 7, 3, 6, 4, 5가 된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 희생 대상의 페이지가 더티 → write back 후 교체. 클린 → 디스크에 쓰지 않고 그냥 덮어씀. 새로 올린 페이지 = 바로 pin(pin_count 1) 상태로 반환됨.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 희생 대상의 페이지가 더티 → write back 후 교체.<br>클린 → 디스크에 쓰지 않고 그냥 덮어씀.<br>새로 올린 페이지 = 바로 pin(pin_count 1) 상태로 반환됨.</div>
 
 <h3>16-3 요청자의 마무리와 두 질문의 답</h3>
 <p>페이지 사용을 마친 요청자는 페이지를 수정했는지 알리고 사용을 마쳤음을 표시한다. 버퍼 관리자는 이 정보를 바탕으로 페이지 상태를 갱신한다(p.16).</p>
@@ -6458,9 +6458,9 @@ while (u &gt;= l) {
   <figcaption><b>그림 16-38</b> LRU 교체 대상 고르기 = Pin Count 0인 프레임 중 Last Used 최솟값(프레임 6, 15) 교체, 전체 최솟값인 프레임 4(11)는 고정되어 제외, 최솟값을 찾는 비용이 커서 근사 방식인 CLOCK 정책을 씀</figcaption>
 </figure>
 <p>그림 16-38의 화살표는 Last Used가 가장 작은 두 행인 프레임 4(11)와 프레임 6(15)을 가리킨다. 슬라이드에는 화살표의 뜻이 적혀 있지 않지만, 교수님은 최솟값인 프레임 4는 Pin Count가 2라 제외되고 Pin Count가 0인 것 중 가장 오래된 프레임 6이 교체 대상이 된다고 설명했다. 이는 p.19 규칙과도 맞는다.</p>
-<div class="ex"><p>LRU는 옷장에서 가장 오래 안 입은 옷부터 버리는 방식이다. 자주 입는 옷(인기 페이지)은 계속 남지만, 무엇을 가장 오래 안 입었는지 알려면 옷마다 마지막으로 입은 날짜를 적어 두고 매번 전부 비교해야 한다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> LRU = pin_count 0인 프레임 중 Last Used 최솟값 교체. p.19 표의 교체 대상 = 프레임 6(Last Used 15). 프레임 4(11)는 Pin Count 2라 제외. LRU 장점 = 시간 지역성, 단점 = find min 비용 → CLOCK으로 근사.</div>
-<div class="trap"><strong>헷갈림 주의</strong> Last Used가 가장 작은 프레임 ≠ 무조건 교체 대상. 고정(pin_count &gt; 0)된 프레임은 먼저 제외한 뒤 최솟값을 찾음.</div>
+<div class="ex"><p>LRU는 옷장에서 가장 오래 안 입은 옷부터 버리는 방식이다.<br>자주 입는 옷(인기 페이지)은 계속 남지만, 무엇을 가장 오래 안 입었는지 알려면 옷마다 마지막으로 입은 날짜를 적어 두고 매번 전부 비교해야 한다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> LRU = pin_count 0인 프레임 중 Last Used 최솟값 교체. p.19 표의 교체 대상 = 프레임 6(Last Used 15).<br>프레임 4(11)는 Pin Count 2라 제외. LRU 장점 = 시간 지역성, 단점 = find min 비용 → CLOCK으로 근사.</div>
+<div class="trap"><strong>헷갈림 주의</strong> Last Used가 가장 작은 프레임 ≠ 무조건 교체 대상.<br>고정(pin_count &gt; 0)된 프레임은 먼저 제외한 뒤 최솟값을 찾음.</div>
 
 <h3>16-3 CLOCK 정책의 상태</h3>
 <p><span class="k">CLOCK 정책</span>은 LRU의 시각 정보를 비트 하나로 줄여 근사하는 방법이다. 프레임을 시계처럼 둥글게 배치하고 바늘을 돌리며 교체 대상을 찾는다(p.21~22).</p>
@@ -6531,7 +6531,7 @@ while (u &gt;= l) {
 <p>그림 16-40에서는 LRU의 Last Used 열이 사라지고 Ref. Bit 열이 생겼으며, 따로 Clock Hand = 1이 있다. Clock Hand가 1이면 지금 프레임 1을 교체 대상으로 검사하고 있다는 뜻이다. 프레임 1, 2, 3, 6의 참조 비트는 1, 프레임 4, 5는 0이다.</p>
 <p class="memo">p.23 표는 프레임 2의 Pin Count를 0으로 적었지만 p.9·p.10 표에서는 1이다. 뒤의 p.24 예에서 교수님은 프레임 2를 핀 카운트 1인 사용 중 프레임으로 설명했다.</p>
 <div class="eg"><p>LRU는 "언제 마지막으로 썼는가"를 시각으로 기록하고, CLOCK은 "최근에 쓴 적이 있는가"만 0/1로 기록한다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> LRU 상태 = Last Used(시각). CLOCK 상태 = Ref. Bit(1비트) + Clock Hand(검사할 프레임 번호 1개). 참조 비트 1 = 최근 참조됨 ≠ 고정(pinned).</div>
+<div class="trap"><strong>헷갈림 주의</strong> LRU 상태 = Last Used(시각). CLOCK 상태 = Ref. Bit(1비트) + Clock Hand(검사할 프레임 번호 1개).<br>참조 비트 1 = 최근 참조됨 ≠ 고정(pinned).</div>
 
 <h3>16-3 CLOCK 교체 과정</h3>
 <p>p.24~27은 페이지 7 읽기 요청이 들어왔을 때 CLOCK이 교체 대상을 찾는 과정을 단계별로 보여 준다. 바늘이 가리키는 프레임마다 "고정되었는가, 참조 비트가 1인가"를 차례로 검사한다.</p>
@@ -6730,9 +6730,9 @@ while (u &gt;= l) {
 <li>Return pointer = 요청한 쪽에 페이지 주소를 돌려줌</li>
 </ul>
 <p class="memo">p.24~27 그림의 핀 위치(프레임 1, 2)와 참조 비트는 p.22 그림(프레임 6에 핀)·p.23 표(프레임 4의 Pin Count 2, Clock Hand 1)와 맞지 않는다. 교수님은 그림을 프레임 번호로 읽어 프레임 2 건너뜀 → 프레임 3 비트 지움 → 프레임 4 교체 순서로 설명했으므로, 시험에서는 검사 규칙을 기준으로 판단하면 된다.</p>
-<div class="ex"><p>CLOCK은 경비원이 원형 복도를 돌며 방마다 "최근 사용" 스티커를 확인하는 것과 같다. 스티커가 붙은 방은 스티커만 떼고 지나가고, 사람이 있는 방은 그냥 지나간다. 사람도 없고 스티커도 없는 첫 방을 비운다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> CLOCK 검사 순서 = ① pin_count &gt; 0 → skip ② 고정 안 됨 + ref bit 1 → 0으로 지우고 skip ③ 고정 안 됨 + ref bit 0 → 교체. 교체 후 = Set pinned → Set ref bit → Advance clock → Return pointer. 별명 = second chance.</div>
-<div class="trap"><strong>헷갈림 주의</strong> ref bit 1인 프레임 = 바로 교체 ✘, 비트만 0으로 지우고 넘어감 ✔. 새로 올린 페이지의 ref bit = 1로 설정(0 ✘). 바늘 = 교체한 프레임에 머물지 않고 다음 프레임으로 이동.</div>
+<div class="ex"><p>CLOCK은 경비원이 원형 복도를 돌며 방마다 "최근 사용" 스티커를 확인하는 것과 같다.<br>스티커가 붙은 방은 스티커만 떼고 지나가고, 사람이 있는 방은 그냥 지나간다.<br>사람도 없고 스티커도 없는 첫 방을 비운다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> CLOCK 검사 순서 = ① pin_count &gt; 0 → skip ② 고정 안 됨 + ref bit 1 → 0으로 지우고 skip ③ 고정 안 됨 + ref bit 0 → 교체.<br>교체 후 = Set pinned → Set ref bit → Advance clock → Return pointer. 별명 = second chance.</div>
+<div class="trap"><strong>헷갈림 주의</strong> ref bit 1인 프레임 = 바로 교체 ✘, 비트만 0으로 지우고 넘어감 ✔. 새로 올린 페이지의 ref bit = 1로 설정(0 ✘).<br>바늘 = 교체한 프레임에 머물지 않고 다음 프레임으로 이동.</div>
 
 <h3>16-3 순차 플러딩과 MRU</h3>
 <p>LRU와 CLOCK이 항상 최선인 것은 아니다. 두 정책은 인기 페이지에 반복 접근하는 시간 지역성에서는 잘 맞지만, 큰 파일을 반복해서 스캔하면 성능이 크게 떨어진다(p.28).</p>
@@ -6899,7 +6899,7 @@ while (u &gt;= l) {
 <tr><td>9번까지 적중</td><td colspan="2">0 / 9</td><td colspan="2">4 / 9</td></tr>
 </table></div>
 <p class="memo">위 표의 4~9번 행은 슬라이드(p.29는 7번 접근까지, p.30은 9번 접근까지)를 같은 규칙으로 이어서 직접 계산한 것이다. 16번 접근 전체 결과(0/16, 8/16)도 같은 방식으로 계산했다.</p>
-<div class="exam"><strong>시험 포인트</strong> 순차 플러딩 = 버퍼보다 큰 파일을 반복 순차 스캔 → LRU 적중률 0%. MRU = 가장 최근에 쓴 페이지 교체 → 순차 플러딩에서 LRU보다 훨씬 좋음. 프레임 3개·A B C D 반복 → 9번 접근 LRU 0, MRU 4 적중. 교수님 강조 = 정책 선택은 접근 패턴에 따라 달라짐.</div>
+<div class="exam"><strong>시험 포인트</strong> 순차 플러딩 = 버퍼보다 큰 파일을 반복 순차 스캔 → LRU 적중률 0%. MRU = 가장 최근에 쓴 페이지 교체 → 순차 플러딩에서 LRU보다 훨씬 좋음.<br>프레임 3개·A B C D 반복 → 9번 접근 LRU 0, MRU 4 적중.<br>교수님 강조 = 정책 선택은 접근 패턴에 따라 달라짐.</div>
 <div class="trap"><strong>헷갈림 주의</strong> LRU = 가장 오래전에 쓴 것 교체(시간 지역성에 유리). MRU = 가장 최근에 쓴 것 교체(반복 순차 스캔에 유리). CLOCK = LRU 근사이므로 순차 플러딩에 약한 점도 LRU와 비슷함.</div>
 
 <h3>16-8 과제5 개요와 파일 구성</h3>
@@ -6939,7 +6939,7 @@ while (u &gt;= l) {
 <tr><td>수정 금지(DO NOT modify)</td><td>PageDirectory.java, PageInfo.java, Page.java, Record.java</td><td>레코드·페이지·디렉터리 형식 고정</td></tr>
 </table></div>
 <p>실습 소스 폴더(comp332-assignment5/src)에도 이 9개 파일이 그대로 있다. 슬라이드 목록에는 없지만 폴더 최상위에는 기준 출력 파일 두 개(HeapFileBasicTest_ReferenceOutput.txt, SortedFileBasicTest_ReferenceOutput.txt)가 함께 들어 있으며, 이 파일들은 16-8 테스트 방법에서 다시 다룬다.</p>
-<div class="exam"><strong>시험 포인트</strong> 수정 대상 = HeapFile.java·SortedFile.java 2개. 수정 금지 = PageDirectory·PageInfo·Page·Record 4개. 테스트 = BasicTest 2개 + PerformanceTest.</div>
+<div class="exam"><strong>시험 포인트</strong> 수정 대상 = HeapFile.java·SortedFile.java 2개.<br>수정 금지 = PageDirectory·PageInfo·Page·Record 4개.<br>테스트 = BasicTest 2개 + PerformanceTest.</div>
 
 <h3>16-8 구현할 네 가지 함수</h3>
 <p>과제의 첫 번째 일은 HeapFile.java와 SortedFile.java에 같은 이름의 함수 네 개를 구현하는 것이다. 두 클래스가 같은 함수 이름을 쓰므로 테스트 코드는 같은 방식으로 호출하면서 파일 구성만 바꿔 비교할 수 있다(p.3).</p>
@@ -6990,8 +6990,8 @@ public void insertRecord(Record record) throws IOException {
 </table></div>
 <p>힙 파일은 비트맵의 비트 하나만 0으로 바꾸면 삭제가 끝나므로 빠르다. 대신 빈 슬롯이 페이지 곳곳에 남는다. 정렬 파일은 레코드를 옮기는 비용이 들지만 빈틈이 없어 공간을 덜 쓰고, 정렬 순서도 그대로 유지된다.</p>
 <p>두 기준 출력을 보면 차이가 그대로 드러난다. 힙 파일은 지운 자리가 X로 남고, 정렬 파일은 남은 레코드가 앞으로 당겨져 빈 페이지까지 없어진다(16-8 힙 파일·정렬 파일의 기대 동작에서 자세히 본다).</p>
-<div class="ex"><p>힙 파일의 삭제는 영화관에서 관객이 나간 좌석에 "빈자리" 표만 붙이는 것과 같다. 정렬 파일의 삭제는 줄 서 있는 사람 중 한 명이 빠지면 뒷사람들이 한 칸씩 앞으로 당겨 서는 것과 같다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 힙 파일 = 패킹 ✘(삭제 효율 우선). 정렬 파일 = 패킹 ✔(저장 공간 효율 우선). "삭제가 빠른 쪽이 패킹을 함"으로 거꾸로 외우지 않기.</div>
+<div class="ex"><p>힙 파일의 삭제는 영화관에서 관객이 나간 좌석에 "빈자리" 표만 붙이는 것과 같다.<br>정렬 파일의 삭제는 줄 서 있는 사람 중 한 명이 빠지면 뒷사람들이 한 칸씩 앞으로 당겨 서는 것과 같다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 힙 파일 = 패킹 ✘(삭제 효율 우선).<br>정렬 파일 = 패킹 ✔(저장 공간 효율 우선). "삭제가 빠른 쪽이 패킹을 함"으로 거꾸로 외우지 않기.</div>
 
 <h3>16-8 보고서와 테스트 방법</h3>
 <p>구현을 마치면 두 파일로 간단한 실험을 하고 짧은 보고서를 써야 한다. 실험은 제공된 PerformanceTest.java로 성능을 재기만 해도 된다(p.5).</p>
@@ -7014,7 +7014,7 @@ public void insertRecord(Record record) throws IOException {
 <li>.zip 파일 하나만 제출, 이름 = assignment5-Your_Student_ID.zip(학번으로 바꿈)</li>
 <li>압축 안의 파일 3개 = (1) HeapFile.java (2) SortedFile.java (3) Report.pdf</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 제출 = 단일 zip에 HeapFile.java·SortedFile.java·Report.pdf 3개. 보고서 = 코드 설명 + 성능 분석 + 실험 결과 그래프. 기준 출력 txt 2개로 결과 비교.</div>
+<div class="exam"><strong>시험 포인트</strong> 제출 = 단일 zip에 HeapFile.java·SortedFile.java·Report.pdf 3개.<br>보고서 = 코드 설명 + 성능 분석 + 실험 결과 그래프.<br>기준 출력 txt 2개로 결과 비교.</div>
 
 <h3>16-8 성능 테스트 코드 분석</h3>
 <p>PerformanceTest.java는 같은 키들로 두 파일에 삽입·검색·범위 검색을 하고 걸린 시간과 디스크 I/O 횟수를 출력한다. 보고서의 성능 분석과 그래프는 이 출력으로 만든다(p.5~6).</p>
@@ -7059,7 +7059,7 @@ HeapFile Pages:</code></pre>
 <li>3단계 실행 = 테스트 클래스(예) HeapFileBasicTest) 옆 초록색 ▶ 버튼 → Run 'HeapFileBasicT...main()' 선택, 또는 Ctrl+Shift+F10</li>
 </ul>
 <p>▶ 버튼 메뉴에는 Run 외에도 Debug, Run with Coverage, Profile with 'IntelliJ Profiler', Modify Run Configuration...이 함께 나온다(p.13).</p>
-<div class="tip"><strong>팁</strong> 테스트는 hf_basic_test.dat 같은 데이터 파일을 현재 작업 폴더에 만들고, 시작과 끝에 지운다. 실행 도중 예외로 멈추면 파일이 남을 수 있지만 다음 실행이 시작할 때 다시 지우므로 결과에는 영향이 없다.</div>
+<div class="tip"><strong>팁</strong> 테스트는 hf_basic_test.dat 같은 데이터 파일을 현재 작업 폴더에 만들고, 시작과 끝에 지운다.<br>실행 도중 예외로 멈추면 파일이 남을 수 있지만 다음 실행이 시작할 때 다시 지우므로 결과에는 영향이 없다.</div>
 
 <h3>16-8 레코드 형식</h3>
 <p>부록의 두 번째 부분(Technical Details and Implementation Guidelines)은 구현에 필요한 형식을 정한다. 과제의 레코드는 단순화한 구조로, <span class="k">고정 형식(fixed-format)</span>이면서 <span class="k">고정 길이(fixed-length)</span>인 레코드이다(p.14~15).</p>
@@ -7226,13 +7226,13 @@ HeapFile Pages:</code></pre>
 int bitIndex = slotIndex % 8;  // Determine which bit in the byte
 return (header[byteIndex] &amp; (1 &lt;&lt; bitIndex)) != 0; // Check if the bit is set</code></pre>
 <p><code>setSlotUsed(slotIndex, true)</code>는 같은 위치에 <code>|=</code>로 비트를 1로 만들고, <code>false</code>면 <code>&amp;= ~</code>로 0으로 지운다. Page의 <code>insertRecord(slotIndex, record)</code>는 이미 쓰는 슬롯이면 예외를 던지고, <code>deleteRecord(slotIndex)</code>는 레코드를 null로 바꾸고 비트를 0으로 만든다.</p>
-<div class="ex"><p>슬롯 0, 2, 3을 쓰고 있다면 header[0]의 비트 0, 2, 3이 1이므로 header[0] = 1 + 4 + 8 = 13이다. 슬롯 9를 쓰면 9 / 8 = 1, 9 % 8 = 1이므로 header[1]의 비트 1이 1이 되어 header[1] = 2이다.</p></div>
+<div class="ex"><p>슬롯 0, 2, 3을 쓰고 있다면 header[0]의 비트 0, 2, 3이 1이므로 header[0] = 1 + 4 + 8 = 13이다.<br>슬롯 9를 쓰면 9 / 8 = 1, 9 % 8 = 1이므로 header[1]의 비트 1이 1이 되어 header[1] = 2이다.</p></div>
 <ul>
 <li><code>toByteArray()</code> = 헤더 2바이트 → 슬롯 0~15 순서로 씀, 빈 슬롯은 254바이트 0으로 채움 → 항상 4096바이트</li>
 <li><code>printAllRecords()</code> = 슬롯 순서대로 키를 쉼표로 출력, 빈 슬롯은 X</li>
 <li><code>getNumberOfRecords()</code> = 비트가 1인 슬롯 수</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 페이지 = 4096바이트, 슬롯 16개. HEADER_SIZE = ceil(16/8) = 2바이트. 비트 1 = 사용 중, 0 = 빈 슬롯. 슬롯 i → header[i/8]의 i%8번째 비트.</div>
+<div class="exam"><strong>시험 포인트</strong> 페이지 = 4096바이트, 슬롯 16개. HEADER_SIZE = ceil(16/8) = 2바이트.<br>비트 1 = 사용 중, 0 = 빈 슬롯.<br>슬롯 i → header[i/8]의 i%8번째 비트.</div>
 
 <h3>16-8 페이지 디렉터리</h3>
 <p>페이지마다 빈 슬롯이 몇 개인지 알려면 원래는 페이지를 하나씩 읽어 봐야 한다. 과제는 이를 피하려고 <span class="k">페이지 디렉터리(page directory)</span>로 페이지별 빈 슬롯 수를 따로 관리한다(p.17).</p>
@@ -7302,7 +7302,7 @@ public class HeapFileBasicTest {
 </ul>
 <p class="memo">PageInfo.java에는 offset 8바이트 + freeSlots 4바이트 = 12바이트로 바꾸는 <code>toByteArray()</code>도 있다. 하지만 .pd 파일은 PageDirectory가 Java 직렬화로 쓰므로 항목당 12바이트로 저장되지는 않는다.</p>
 <p>freeSlots만 보면 꽉 찬 페이지는 읽지 않고 건너뛸 수 있다. 이는 16-6절에서 본 페이지 디렉터리 방식 힙 파일이 연결 리스트 방식보다 I/O가 적은 이유와 같다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 디렉터리 항목 = (파일 오프셋, 빈 슬롯 수) ≠ 레코드의 키. 데이터 파일(.dat) ≠ 디렉터리 파일(.pd), 두 파일 모두 갱신 필요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 디렉터리 항목 = (파일 오프셋, 빈 슬롯 수) ≠ 레코드의 키.<br>데이터 파일(.dat) ≠ 디렉터리 파일(.pd), 두 파일 모두 갱신 필요.</div>
 
 <h3>16-8 힙 파일의 기대 동작</h3>
 <p>힙 파일은 레코드를 순서 없이 두므로 모든 연산이 첫 페이지부터의 선형 스캔으로 이루어진다. p.18은 세 연산이 어떻게 동작해야 하는지 정한다.</p>
@@ -7351,8 +7351,8 @@ Page 0: 1,20,3,X,5,60,7,80,9,100,11,120,13,140,15,160</code></pre>
 <li>재삽입 = 첫 페이지부터 처음 만나는 빈 슬롯을 채움 → 20이 Page 0의 슬롯 1로 들어감</li>
 <li>범위 검색 10~50 출력 순서 = 20, 11, 13, 15, 17, 19, 21, 23 → 키 순서가 아니라 페이지·슬롯 순서</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 힙 파일 삽입 = 첫 페이지부터 선형 스캔, 첫 빈 슬롯, 다 차면 새 페이지. 검색 = 처음~끝 선형 스캔. 삭제 = 비트맵 비트를 0으로, 패킹 ✘.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 힙 파일 범위 검색 결과 = 정렬되지 않음(저장 위치 순서). 정렬 파일 범위 검색 결과 = 키 순서.</div>
+<div class="exam"><strong>시험 포인트</strong> 힙 파일 삽입 = 첫 페이지부터 선형 스캔, 첫 빈 슬롯, 다 차면 새 페이지.<br>검색 = 처음~끝 선형 스캔.<br>삭제 = 비트맵 비트를 0으로, 패킹 ✘.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 힙 파일 범위 검색 결과 = 정렬되지 않음(저장 위치 순서).<br>정렬 파일 범위 검색 결과 = 키 순서.</div>
 
 <h3>16-8 정렬 파일의 기대 동작</h3>
 <p>정렬 파일은 레코드를 키 순서로 유지해야 하므로 삽입과 삭제 때 레코드를 옮기는 일이 생긴다. 그 대가로 검색은 이진 탐색으로 빨라진다(p.19).</p>
@@ -7381,29 +7381,29 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <li>15 검색 → Found Record Key: 15. 범위 검색 40~80 → 55, 70, 75(키 순서)</li>
 </ul>
 <p class="memo">p.19는 "페이지 안의 빈틈"을 없앤다고만 적었지만, 기준 출력은 페이지를 넘어 레코드를 당기고 빈 페이지를 없앤다. 결과를 기준 출력과 맞추려면 파일 전체를 빈틈없이 유지해야 한다.</p>
-<div class="tip"><strong>팁</strong> 기준 출력처럼 마지막 페이지를 빼고 모든 페이지가 16개로 꽉 차 있으면, k번째 레코드(0부터)는 페이지 k / 16의 슬롯 k % 16에 있다. 이렇게 파일 전체를 하나의 정렬 배열로 보고 이진 탐색하거나, 페이지의 첫·끝 키로 페이지를 먼저 이진 탐색한 뒤 페이지 안에서 다시 이진 탐색하면 된다.</div>
-<div class="ex"><p>정렬 파일 검색은 사전에서 단어를 찾는 것과 같다. 가운데를 펼쳐 찾는 단어가 앞쪽인지 뒤쪽인지 보고 절반을 버리기를 되풀이하므로, 처음부터 한 장씩 넘기는 힙 파일보다 훨씬 적게 펼쳐 본다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 정렬 파일 삽입 = 올바른 위치 찾기 → 정렬 순서 유지 → 페이지가 차면 공간 만들기. 검색 = 이진 탐색. 삭제 = 제거 후 남은 레코드 이동(패킹 필수).</div>
-<div class="trap"><strong>헷갈림 주의</strong> 정렬 파일 = 검색 빠름(이진 탐색), 삽입·삭제 느림(레코드 이동). 힙 파일 = 삽입·삭제 빠름, 검색 느림(선형 스캔).</div>
+<div class="tip"><strong>팁</strong> 기준 출력처럼 마지막 페이지를 빼고 모든 페이지가 16개로 꽉 차 있으면, k번째 레코드(0부터)는 페이지 k / 16의 슬롯 k % 16에 있다.<br>이렇게 파일 전체를 하나의 정렬 배열로 보고 이진 탐색하거나, 페이지의 첫·끝 키로 페이지를 먼저 이진 탐색한 뒤 페이지 안에서 다시 이진 탐색하면 된다.</div>
+<div class="ex"><p>정렬 파일 검색은 사전에서 단어를 찾는 것과 같다.<br>가운데를 펼쳐 찾는 단어가 앞쪽인지 뒤쪽인지 보고 절반을 버리기를 되풀이하므로, 처음부터 한 장씩 넘기는 힙 파일보다 훨씬 적게 펼쳐 본다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 정렬 파일 삽입 = 올바른 위치 찾기 → 정렬 순서 유지 → 페이지가 차면 공간 만들기.<br>검색 = 이진 탐색.<br>삭제 = 제거 후 남은 레코드 이동(패킹 필수).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 정렬 파일 = 검색 빠름(이진 탐색), 삽입·삭제 느림(레코드 이동).<br>힙 파일 = 삽입·삭제 빠름, 검색 느림(선형 스캔).</div>
 </section>
 
 <!-- ============ CH17 ============ -->
 
 <section id="ch17">
 <h2><span class="n">17</span>인덱스 구조</h2>
-<div class="sum"><b class="t">한 줄 요약</b>인덱스의 필요성과 비용, B+트리의 구조와 삽입을 다룸. B+트리 = 높이 균형 m-way 탐색 트리, 값은 리프에만 두고 리프끼리 연결해 범위 검색이 빠름. 삽입 시 리프 분할은 copy up, 내부 노드 분할은 push up, 루트 분할 → 높이 +1.<br>B+트리 삭제 규칙과 네 가지 예제를 다룸. 항목 수 &lt; (m−1)/2이면 언더플로 → 같은 부모의 rich sibling에서 재분배, 안 되면 병합 후 부모 항목 삭제(재귀). 리프 병합은 부모 키 삭제, 내부 병합은 pull-down, 루트가 비면 높이 −1.</div>
+<div class="sum"><b class="t">한 줄 요약</b>인덱스의 필요성과 비용, B+트리의 구조와 삽입을 다룸. B+트리 = 높이 균형 m-way 탐색 트리, 값은 리프에만 두고 리프끼리 연결해 범위 검색이 빠름.<br>삽입 시 리프 분할은 copy up, 내부 노드 분할은 push up, 루트 분할 → 높이 +1.<br>B+트리 삭제 규칙과 네 가지 예제를 다룸.<br>항목 수 &lt; (m−1)/2이면 언더플로 → 같은 부모의 rich sibling에서 재분배, 안 되면 병합 후 부모 항목 삭제(재귀).<br>리프 병합은 부모 키 삭제, 내부 병합은 pull-down, 루트가 비면 높이 −1.</div>
 <h3>17-0 인덱스가 필요한 이유</h3>
 <p>17장은 파일 인덱스와 물리적 데이터베이스 설계를 다룬다(p.1). 인덱스는 16장에서 본 힙 파일이나 정렬 파일처럼 이미 정해진 <span class="k">1차 구성(primary organization)</span> 위에 추가해 레코드를 빠르게 찾는 구조다(p.2).</p>
 <p class="memo">슬라이드에는 절 번호가 없다. 이 노트는 인덱스 개요를 17-0으로, B+트리 부분을 교재의 해당 절 번호에 맞춰 17-3으로 묶는다.</p>
 <p>이 장의 초점은 <span class="k">B+트리(B+Tree)</span> 하나이다. B+트리는 가장 널리 쓰이는 인덱스 구조이며, 순서를 보존하는 인덱스를 지원하는 현대 DBMS는 효율성 때문에 거의 모두 B+트리에 의존한다(p.2). 교수님도 상용 DBMS를 포함해 거의 모든 DBMS에 B+트리가 구현되어 있다고 설명했다.</p>
 <p><span class="k">인덱스(index, 색인)</span>는 추가로 두는 보조 접근 구조(extra auxiliary access structure)이다. 특정 검색 조건에 맞는 레코드를 더 빨리 찾기 위해 쓴다(p.3). 슬라이드는 교재 1215쪽의 Index(찾아보기) 쪽을 예로 들며 "왜 거기 있을까?"라고 묻는다.</p>
-<div class="ex"><p>교재 뒤의 찾아보기에는 "Algorithms, concurrency control → timestamp ordering (TO), 793"처럼 주제와 쪽 번호가 적혀 있다(p.3). 타임스탬프 순서 알고리즘을 보고 싶으면 793쪽으로 바로 넘기면 된다. 찾아보기가 없으면 책 전체를 처음부터 뒤져야 한다. DBMS의 인덱스도 같은 역할을 해서, 원하는 레코드가 있는 디스크 블록으로 바로 안내한다.</p></div>
+<div class="ex"><p>교재 뒤의 찾아보기에는 "Algorithms, concurrency control → timestamp ordering (TO), 793"처럼 주제와 쪽 번호가 적혀 있다(p.3).<br>타임스탬프 순서 알고리즘을 보고 싶으면 793쪽으로 바로 넘기면 된다.<br>찾아보기가 없으면 책 전체를 처음부터 뒤져야 한다. DBMS의 인덱스도 같은 역할을 해서, 원하는 레코드가 있는 디스크 블록으로 바로 안내한다.</p></div>
 <p>인덱스가 항상 이득인 것은 아니다. 교수님은 책의 찾아보기와 같은 이유로 두 가지 오버헤드가 생긴다고 강조했다.</p>
 <ul>
 <li>저장 공간 = 찾아보기에 별도 종이가 필요하듯, 인덱스도 별도 파일에 저장되어 저장 공간을 더 씀</li>
 <li>동기화 비용 = 책 내용을 고치면 찾아보기의 쪽 번호도 고쳐야 하듯, 레코드를 삽입·삭제·수정할 때마다 인덱스도 함께 갱신해야 함</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 인덱스 = 검색 속도를 높이는 보조 접근 구조. 장점 = 특정 레코드에 빠르게 접근. 단점 = 별도 저장 공간 + 원본 테이블과 동기화하는 비용.</div>
+<div class="exam"><strong>시험 포인트</strong> 인덱스 = 검색 속도를 높이는 보조 접근 구조.<br>장점 = 특정 레코드에 빠르게 접근.<br>단점 = 별도 저장 공간 + 원본 테이블과 동기화하는 비용.</div>
 
 <h3>17-0 인덱스 파일과 보조 접근 경로</h3>
 <p>인덱스는 디스크에 별도 파일로 저장되며, 레코드에 이르는 <span class="k">보조 접근 경로</span>(secondary access path)를 제공한다. 인덱스를 추가해도 데이터 파일에 있는 레코드의 물리적 배치는 그대로다(p.4).</p>
@@ -7415,7 +7415,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 </ul>
 <p>인덱싱 필드를 조건으로 검색할 때는 인덱스를 먼저 조회한다. 그 결과 얻은 포인터를 따라 데이터 파일의 디스크 블록 하나 이상에 접근한다(p.4). 교수님은 SQL에서 한 칼럼뿐 아니라 여러 칼럼을 조합해 인덱스를 만들 수 있다고 설명했다.</p>
 <div class="eg"><p>인덱스는 데이터 파일을 다시 정렬하지 않고, 옆에 "어디에 무엇이 있는지" 적은 파일을 하나 더 두는 방법이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 인덱스를 만들어도 데이터 파일 레코드의 물리적 위치는 바뀌지 않음. 바뀌는 것은 접근 경로가 하나 더 생긴다는 점. 1차 구성(힙·정렬 파일) ≠ 인덱스(보조 접근 구조).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 인덱스를 만들어도 데이터 파일 레코드의 물리적 위치는 바뀌지 않음.<br>바뀌는 것은 접근 경로가 하나 더 생긴다는 점. 1차 구성(힙·정렬 파일) ≠ 인덱스(보조 접근 구조).</div>
 
 <h3>17-3 B+트리의 특징</h3>
 <p>B+트리는 노드의 키를 기준으로 자식 쪽 탐색 범위를 나누는 <span class="k">m-way 탐색 트리</span>다. m은 한 노드가 가질 수 있는 최대 자식 수다. 이진 탐색 트리의 2-way 방식을 m개까지 확장한 형태다(p.5).</p>
@@ -7428,7 +7428,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <li><span class="k">등치 검색(equality search)</span>과 <span class="k">범위 검색(range search)</span>을 모두 효율적으로 지원함</li>
 </ul>
 <p>교수님은 정렬 파일과 비교해 설명했다. 정렬 파일은 이진 탐색으로 검색이 빠르지만 삽입이 매우 느렸다. B+트리는 검색뿐 아니라 삽입과 삭제도 로그 시간에 끝난다. 높이가 균형을 이루므로 어느 리프를 찾든 탐색 비용이 일정하게 유지된다.</p>
-<div class="ex"><p>m = 100이고 리프 페이지가 1,000,000개라면 log<sub>100</sub> 1,000,000 = 3이다. 리프 페이지가 백만 개여도 루트에서 세 단계 정도만 내려가면 원하는 리프에 닿는다는 뜻이다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>m = 100이고 리프 페이지가 1,000,000개라면 log<sub>100</sub> 1,000,000 = 3이다.<br>리프 페이지가 백만 개여도 루트에서 세 단계 정도만 내려가면 원하는 리프에 닿는다는 뜻이다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <p>아래 그림에서 B+트리의 탐색용 항목과 리프의 데이터 항목을 구분할 수 있다.</p>
 <figure class="fig" data-fig="ch17-u07-fig01">
 <svg viewBox="0 0 500 230" style="max-width:500px;width:100%;height:auto" role="img" aria-label="B+Tree의 색인 층과 데이터 층 도식">
@@ -7449,7 +7449,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 </figure>
 <p>그림 17-1처럼 위쪽 <span class="k">색인 항목(index entries)</span>은 직접 탐색(direct search)에 쓰이고, 아래쪽 <span class="k">데이터 항목(data entries)</span>은 리프끼리 연결된 <span class="k">순차 집합(sequence set)</span>을 이룬다. 범위 검색은 이 연결 덕분에 빨라진다. 하한값을 한 번 찾은 뒤 옆 리프로 쭉 이동하면서 범위 안의 값을 모두 모으면 끝나기 때문이다.</p>
 <div class="exam"><strong>시험 포인트</strong> B+트리 = m-way 탐색 트리, 높이 균형, 루트 제외 최소 50% 점유, (m−1)/2 ≤ 키 수 ≤ m−1, 삽입·삭제 log<sub>m</sub> N. 범위 검색이 빠른 이유 = 리프가 정렬된 채 서로 연결됨.</div>
-<div class="trap"><strong>헷갈림 주의</strong> m = 자식(포인터) 수의 최댓값, 키 수의 최댓값 = m − 1. N = 레코드 수가 아니라 리프 페이지 수. 최소 50% 점유 규칙에서 루트는 예외.</div>
+<div class="trap"><strong>헷갈림 주의</strong> m = 자식(포인터) 수의 최댓값, 키 수의 최댓값 = m − 1. N = 레코드 수가 아니라 리프 페이지 수.<br>최소 50% 점유 규칙에서 루트는 예외.</div>
 
 <h3>17-3 노드의 종류와 탐색</h3>
 <p>B+트리의 노드는 위치에 따라 세 가지로 나뉜다. 탐색이 시작되는 맨 위가 <span class="k">루트 노드(root node)</span>, 맨 아래가 <span class="k">리프 노드(leaf node)</span>, 그 사이가 <span class="k">내부 노드(inner node)</span>이다. 내부 노드는 비리프 노드(non-leaf node)라고도 부른다.</p>
@@ -7500,7 +7500,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <li>31 등치 검색 = 루트 20과 비교 → 31 ≥ 20이므로 오른쪽 → 35와 비교 → 31 &lt; 35이므로 왼쪽 → 리프 [20 31]에서 31 찾음</li>
 <li>10~20 범위 검색 = 하한 10을 먼저 찾음(루트 20보다 작아 왼쪽 → 내부 10에서 10 이상이므로 오른쪽 → 리프 [10]) → 연결된 옆 리프 [20 31]로 이동 → 31이 상한 20을 넘으므로 탐색 종료 → 결과 10, 20</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 범위 검색 = 하한값을 루트부터 한 번만 찾고, 그다음은 리프 연결을 따라 옆으로 이동. 상한을 넘는 키를 만나면 종료.</div>
+<div class="exam"><strong>시험 포인트</strong> 범위 검색 = 하한값을 루트부터 한 번만 찾고, 그다음은 리프 연결을 따라 옆으로 이동.<br>상한을 넘는 키를 만나면 종료.</div>
 
 <h3>17-3 노드의 키·값 배열</h3>
 <p>B+트리의 모든 노드는 키/값 쌍의 배열로 이루어진다(p.7). 키는 인덱스 대상 속성에서 나오고, 값은 노드가 내부 노드인지 리프 노드인지에 따라 달라진다. 배열은 항상 키 순서로 정렬된 상태를 유지한다.</p>
@@ -7587,7 +7587,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 </table></div>
 <p>내부 노드에서 키 하나는 양쪽 포인터의 범위를 가른다. 루트 20의 왼쪽 포인터는 20 미만(&lt;20), 오른쪽 포인터는 20 이상(≥20)을 가리킨다. 같은 방식으로 내부 노드 10은 &lt;10과 ≥10, 내부 노드 35는 &lt;35와 ≥35로 나눈다. 리프끼리는 양방향 포인터로 연결되어 있다.</p>
 <p>교수님은 p.8의 내부 노드에 키 2개와 포인터 3개가 있으므로 자식이 최대 3개인 3-way 탐색 트리이며, 키 개수는 m − 1 = 2라고 설명했다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 내부 노드의 값 = 자식 노드 포인터, 리프 노드의 값 = 레코드 포인터(또는 기본키). 키 = k인 포인터 경계는 왼쪽 &lt;k, 오른쪽 ≥k(같은 값은 오른쪽).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 내부 노드의 값 = 자식 노드 포인터, 리프 노드의 값 = 레코드 포인터(또는 기본키).<br>키 = k인 포인터 경계는 왼쪽 &lt;k, 오른쪽 ≥k(같은 값은 오른쪽).</div>
 
 <h3>17-3 B-트리와 B+트리</h3>
 <p>1971년에 처음 나온 원래의 <span class="k">B-트리(B-Tree)</span>는 트리의 모든 노드에 키와 값을 저장했다(p.9). 각 키가 트리에 한 번만 나오므로 공간 효율은 더 좋다. B+트리는 이를 발전시킨 구조로, 값을 리프 노드에만 저장하고 내부 노드는 탐색 과정을 안내하는 역할만 한다.</p>
@@ -7600,7 +7600,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 </table></div>
 <p>내부 노드의 키는 탐색만 도우므로 실제 테이블에 없는 값이어도 된다. p.6의 내부 노드 35는 어느 리프에도 없지만, 리프 [20 31]과 [38 44]를 구분하기에 충분하므로 문제가 없다고 교수님은 설명했다. DBMS가 B+트리를 주로 쓰는 이유는 범위 검색을 잘 지원하기 때문이다.</p>
 <div class="exam"><strong>시험 포인트</strong> B-트리 = 모든 노드에 키·값, 공간 효율 ✔. B+트리 = 값은 리프에만, 내부 노드는 탐색 안내, 리프 연결로 범위 검색 ✔. 내부 노드 키는 실제 데이터에 없어도 됨.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 공간 효율이 더 좋은 쪽 = B-트리. 범위 검색이 더 좋은 쪽 = B+트리. "B+트리가 모든 면에서 낫다" ✘.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 공간 효율이 더 좋은 쪽 = B-트리.<br>범위 검색이 더 좋은 쪽 = B+트리. "B+트리가 모든 면에서 낫다" ✘.</div>
 
 <h3>17-3 B+트리 삽입 규칙</h3>
 <p>B+트리의 검색은 간단하지만 삽입과 삭제는 조금 복잡하다. 삽입은 새 키가 들어갈 리프를 먼저 찾는 데서 시작하고, 그 리프에 자리가 없을 때만 노드를 쪼갠다. 슬라이드의 삽입 절차는 다음과 같다(p.10).</p>
@@ -7616,9 +7616,9 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <li>내부 노드를 분할할 때도 항목을 고르게 재분배하지만, 가운데 키는 <span class="k">밀어 올림(push up)</span></li>
 </ol>
 <p>새 노드를 만들면 그 노드를 가리키는 포인터도 부모에 있어야 탐색할 수 있다. 그래서 분할이 일어나면 부모에 키를 하나 추가하는 작업이 따라온다. 부모도 가득 차 있으면 같은 과정을 부모에서 다시 반복한다.</p>
-<div class="eg"><p>리프를 쪼갤 때는 가운데 키를 위에 복사만 하고 리프에도 그대로 남긴다. 내부 노드를 쪼갤 때는 가운데 키를 위로 옮기고 아래에는 남기지 않는다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 리프 분할 = 가운데 키 copy up(리프에도 남음). 내부 노드 분할 = 가운데 키 push up(아래에 남지 않음). 분할 후 새 노드를 가리키는 항목을 부모에 삽입.</div>
-<div class="trap"><strong>헷갈림 주의</strong> copy up ≠ push up. 리프에는 모든 데이터가 있어야 하므로 리프의 키는 위로 올라가도 사라지면 안 됨. 내부 노드의 키는 탐색 안내용이므로 한 곳에만 있으면 됨.</div>
+<div class="eg"><p>리프를 쪼갤 때는 가운데 키를 위에 복사만 하고 리프에도 그대로 남긴다.<br>내부 노드를 쪼갤 때는 가운데 키를 위로 옮기고 아래에는 남기지 않는다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 리프 분할 = 가운데 키 copy up(리프에도 남음).<br>내부 노드 분할 = 가운데 키 push up(아래에 남지 않음).<br>분할 후 새 노드를 가리키는 항목을 부모에 삽입.</div>
+<div class="trap"><strong>헷갈림 주의</strong> copy up ≠ push up. 리프에는 모든 데이터가 있어야 하므로 리프의 키는 위로 올라가도 사라지면 안 됨.<br>내부 노드의 키는 탐색 안내용이므로 한 곳에만 있으면 됨.</div>
 
 <h3>17-3 삽입 예제: 리프 분할과 키 복사</h3>
 <p>첫 번째 예제는 리프가 가득 찼을 때 리프를 쪼개고 부모에 키를 추가하는 과정이다. 이 트리의 노드에는 키를 3개까지 넣을 수 있다. 아래 그림은 출발 트리이다(p.11).</p>
@@ -7825,7 +7825,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <figcaption><b>그림 17-7</b> 6 삽입 완료: 부모에 키 9 추가, 루트 [4 | 9 | 12], 범위 &lt;4 · [4,9) · [9,12) · ≥12, leaf 1 3 · 5 6 · 9 10 · 12 13</figcaption>
 </figure>
 <p>그림 17-7에서 루트는 [4 9 12]가 되고 범위는 &lt;4, [4,9), [9,12), ≥12로 바뀐다. 9는 루트에 복사되었지만 리프 [9 10]에도 그대로 남아 있다. 이것이 리프 분할의 copy up이다.</p>
-<div class="ex"><p>책장 한 칸이 꽉 차서 책을 더 꽂을 수 없으면 칸을 하나 더 만들어 책을 반씩 나눠 꽂는다. 그다음 안내판에 "9번부터는 새 칸"이라고 적어 둬야 새 칸의 책을 찾을 수 있다. 부모에 9를 추가하는 일이 바로 이 안내판 갱신이다.</p></div>
+<div class="ex"><p>책장 한 칸이 꽉 차서 책을 더 꽂을 수 없으면 칸을 하나 더 만들어 책을 반씩 나눠 꽂는다.<br>그다음 안내판에 "9번부터는 새 칸"이라고 적어 둬야 새 칸의 책을 찾을 수 있다.<br>부모에 9를 추가하는 일이 바로 이 안내판 갱신이다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> [5 9 10]에 6 삽입 → [5 6] | [9 10]로 분할 → 9를 부모로 copy up → 루트 [4 9 12]. 녹취록 강조 = 리프가 바뀌면 그 범위에 맞춰 부모 키도 고쳐야 탐색이 제대로 됨.</div>
 
 <h3>17-3 삽입 예제: 분할 없는 삽입</h3>
@@ -8085,7 +8085,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <figcaption><b>그림 17-11</b> leaf 분할 = 13 14 15 17을 두 노드로 나눌 새 빈 leaf 생성 → 분할 노드의 키를 재배분</figcaption>
 </figure>
 <p>그림 17-11 다음 단계에서 13, 14, 15, 16, 17 다섯 키는 [13 14 15]와 [16 17]로 나뉜다(p.23). 그런데 새 리프 [16 17]은 어떤 부모도 가리키지 않는 <span class="k">고아 노드(orphan node)</span>이다. 부모에 새 키를 넣어야 이 노드를 찾아갈 수 있다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 리프 분할만으로 삽입이 끝나지 않음. 새 리프를 가리키는 키·포인터 쌍을 부모에 넣기 전까지 새 리프는 고아 노드라서 탐색으로 도달할 수 없음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 리프 분할만으로 삽입이 끝나지 않음.<br>새 리프를 가리키는 키·포인터 쌍을 부모에 넣기 전까지 새 리프는 고아 노드라서 탐색으로 도달할 수 없음.</div>
 
 <h3>17-3 삽입 예제: 루트 분할과 높이 증가</h3>
 <p>분할된 리프 [16 17]을 연결하려면 키 16과 해당 리프의 포인터를 부모에 넣어야 한다. 부모인 루트 [5 9 13 19]가 가득 차 있으므로 루트도 분할한다. 루트가 분할되면 트리 높이가 한 단계 늘어난다.</p>
@@ -8338,7 +8338,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 </table></div>
 <p>교수님은 이 과정을 부모 쪽으로 같은 작업을 재귀적으로 반복하는 것으로 설명했다. 루트까지 분할되면 B+트리의 높이가 하나 늘어나고, 모든 리프의 깊이는 여전히 같다. B+트리는 아래로 자라지 않고 루트 쪽, 즉 위로 자라기 때문에 높이 균형이 유지된다.</p>
 <div class="exam"><strong>시험 포인트</strong> 16 삽입 최종 = 루트 [13], 내부 [5 9]·[16 19], 리프 1 3 | 5 7 | 9 11 | 13 14 15 | 16 17 | 20 21 23. 부모가 가득 차면 재귀적으로 분할, 루트 분할 → 높이 +1.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 트리 높이가 늘어나는 경우 = 루트가 분할될 때뿐. 리프 분할만으로는 높이가 변하지 않음. 최종 트리에서 13은 내부 노드에 없음(push up), 16은 내부 노드와 리프 모두에 있음(copy up).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 트리 높이가 늘어나는 경우 = 루트가 분할될 때뿐.<br>리프 분할만으로는 높이가 변하지 않음.<br>최종 트리에서 13은 내부 노드에 없음(push up), 16은 내부 노드와 리프 모두에 있음(copy up).</div>
 
 <h3>17-3 B+트리 삭제 규칙</h3>
 <p>삭제 후 노드의 키가 최소 개수보다 적어지면 형제 노드와 키를 나누거나 두 노드를 합친다. 삽입할 때 넘친 노드를 분할하는 것처럼 삭제할 때는 빈 노드를 조정해 높이 균형을 유지한다. 삭제 비용도 삽입과 같은 log<sub>m</sub> N이다.</p>
@@ -8363,8 +8363,8 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <tr><td>언더플로 + rich sibling 없음</td><td>병합</td><td>항목 하나 삭제 → 부모도 언더플로 가능</td></tr>
 </table></div>
 <div class="eg"><p>삭제로 노드가 너무 비면 먼저 옆 형제에게 하나 빌리고, 빌릴 수 없으면 형제와 한 노드로 합친다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 삭제 순서 = 리프 찾기 → 삭제 → 반 이상이면 끝 → 언더플로면 재분배 먼저, 실패하면 병합 → 병합했으면 부모 항목 삭제. 언더플로 기준 = 항목 수 &lt; (m−1)/2.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 형제 = 이웃 + 같은 부모. 리프 층에서 옆에 있어도 부모가 다르면 빌리거나 병합할 대상이 아님. rich sibling = 하나를 내준 뒤에도 최소 기준을 지키는 형제.</div>
+<div class="exam"><strong>시험 포인트</strong> 삭제 순서 = 리프 찾기 → 삭제 → 반 이상이면 끝 → 언더플로면 재분배 먼저, 실패하면 병합 → 병합했으면 부모 항목 삭제.<br>언더플로 기준 = 항목 수 &lt; (m−1)/2.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 형제 = 이웃 + 같은 부모.<br>리프 층에서 옆에 있어도 부모가 다르면 빌리거나 병합할 대상이 아님. rich sibling = 하나를 내준 뒤에도 최소 기준을 지키는 형제.</div>
 
 <h3>17-3 삭제 예제: 형제에게서 빌리기</h3>
 <p>첫 번째 예제는 언더플로가 생겼을 때 형제에게서 키를 빌려 해결하는 가장 간단한 경우이다. 노드마다 칸이 3개이므로 m = 4인 B+트리이고, 최대 키 수는 3이다.</p>
@@ -8589,7 +8589,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 </figure>
 <p>그림 17-17처럼 루트가 [4 12]가 되면 오른쪽 포인터의 범위가 ≥12로 바뀌고, 리프 [1 3], [5 9], [12 14]의 범위가 모두 맞는다. 교수님은 리프의 데이터가 바뀌었기 때문에 그 범위에 맞춰 부모의 키 값도 고쳐야 검색이 제대로 된다고 강조했다.</p>
 <div class="exam"><strong>시험 포인트</strong> 6 삭제 결과 = 루트 [4 12], 리프 [1 3] | [5 9] | [12 14]. 오른쪽 rich sibling에서 9를 빌림 → 부모 키 9 → 12로 갱신(Need to update parent node).</div>
-<div class="trap"><strong>헷갈림 주의</strong> 빌리기만 하고 부모 키를 그대로 두면 검색 범위가 어긋남. 오른쪽 형제에게서 빌리면 부모 키 = 오른쪽 형제의 새 첫 키로 바뀜. 왼쪽 [1 3]은 내주면 1개가 되므로 rich sibling 아님.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 빌리기만 하고 부모 키를 그대로 두면 검색 범위가 어긋남.<br>오른쪽 형제에게서 빌리면 부모 키 = 오른쪽 형제의 새 첫 키로 바뀜.<br>왼쪽 [1 3]은 내주면 1개가 되므로 rich sibling 아님.</div>
 
 <h3>17-3 삭제 예제: 빌린 뒤 부모 키 갱신</h3>
 <p>두 번째 예제는 높이가 3인 새 트리에서 같은 재분배를 한 번 더 확인한다. 노드마다 칸이 4개이므로 m = 5이고, 루트가 아닌 노드는 키가 최소 (5−1)/2 = 2개 있어야 한다.</p>
@@ -8916,7 +8916,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <figcaption><b>그림 17-20</b> 17 빌린 뒤 형제 리프 첫 키 19 = 우측 내부 노드 구분 키 17 → 19 갱신 필요</figcaption>
 </figure>
 <p>그림 17-20의 최종 트리에서 오른쪽 내부 노드는 [19 21]이 되고, 리프 [13 17], [19 20], [21 23]의 범위가 [13,19), [19,21), ≥21로 다시 맞는다. 교수님은 이 경우에도 바뀐 데이터에 맞춰 범위를 잘 검색할 수 있도록 부모의 키 값을 고쳐야 한다고 설명했다.</p>
-<div class="ex"><p>15가 있던 리프 [13 15]의 왼쪽에는 리프 [9 11]이 붙어 있다. 그러나 [9 11]의 부모는 [5 9]이고 [13 15]의 부모는 [17 21]이므로 둘은 형제가 아니다. 그래서 이 예제에서 빌려 올 수 있는 후보는 같은 부모 아래의 오른쪽 리프 [17 19 20]뿐이다.</p></div>
+<div class="ex"><p>15가 있던 리프 [13 15]의 왼쪽에는 리프 [9 11]이 붙어 있다.<br>그러나 [9 11]의 부모는 [5 9]이고 [13 15]의 부모는 [17 21]이므로 둘은 형제가 아니다.<br>그래서 이 예제에서 빌려 올 수 있는 후보는 같은 부모 아래의 오른쪽 리프 [17 19 20]뿐이다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 15 삭제 결과 = 오른쪽 내부 노드 [19 21], 리프 … | 13 17 | 19 20 | 21 23. 빌려 온 키 = 형제의 가장 작은 키 17, 갱신된 부모 키 = 형제의 새 첫 키 19.</div>
 
 <h3>17-3 삭제 예제: 리프 병합과 내부 노드 언더플로</h3>
@@ -9232,7 +9232,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <tr><td>내부 [5 9] + [19]</td><td>[5 9 13 19]</td><td>13을 끌어내림(pull-down)</td></tr>
 </table></div>
 <div class="exam"><strong>시험 포인트</strong> 19 삭제 최종 = 루트 [5 9 13 19], 리프 1 3 | 5 7 | 9 11 | 13 17 | 20 21 23. 내부 노드 병합 = 부모 키 pull-down, 루트가 비면 제거 → 높이 −1.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 리프 병합 = 부모 키를 그냥 삭제(21). 내부 노드 병합 = 부모 키를 아래로 끌어내림(13). 삽입의 copy up(리프 분할)·push up(내부 분할)과 짝을 이룸. 높이가 줄어드는 경우 = 루트가 비어 사라질 때뿐.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 리프 병합 = 부모 키를 그냥 삭제(21).<br>내부 노드 병합 = 부모 키를 아래로 끌어내림(13).<br>삽입의 copy up(리프 분할)·push up(내부 분할)과 짝을 이룸.<br>높이가 줄어드는 경우 = 루트가 비어 사라질 때뿐.</div>
 
 <h3>17-3 삭제 예제: 병합 뒤 내부 노드 재분배</h3>
 <p>네 번째 예제는 리프 병합 뒤 부모가 언더플로가 되는 상황까지는 예제 3과 같지만, 내부 노드의 형제에게 여유가 있어 재분배로 끝나는 경우이다. 교수님은 앞의 예제들이 모든 경우를 다루지는 않으므로 경우를 하나 더 본다고 설명했다.</p>
@@ -9713,7 +9713,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <tr><td>2</td><td>내부 [19]</td><td>재분배(왼쪽 [5 9 13]이 rich)</td><td>[17 19], 리프 [13 15]가 따라옴</td></tr>
 </table></div>
 <div class="exam"><strong>시험 포인트</strong> 19 삭제 최종 = 루트 [13], 내부 [5 9]·[17 19], 리프 1 3 | 5 7 | 9 11 | 13 15 | 17 18 | 20 21 23. 내부 노드 재분배 = 키와 포인터(자식)를 함께 옮김, 높이 변화 없음.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 예제 3과 예제 4 = 같은 19 삭제·같은 리프 병합. 차이는 내부 노드 형제의 여유 → [5 9](2개)면 병합·pull-down·높이 감소, [5 9 13](3개)이면 재분배·높이 유지.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 예제 3과 예제 4 = 같은 19 삭제·같은 리프 병합.<br>차이는 내부 노드 형제의 여유 → [5 9](2개)면 병합·pull-down·높이 감소, [5 9 13](3개)이면 재분배·높이 유지.</div>
 
 <h3>17-3 B+트리 삭제 정리</h3>
 <p>B+트리에서 키를 삭제한 뒤에는 언더플로부터 확인한다. 언더플로가 없으면 종료하고, 있으면 재분배하거나 병합한다. 병합은 부모까지 이어질 수 있다. 강의자료는 이 네 예제 뒤 질문 쪽(Questions?)으로 끝난다(p.52).</p>
@@ -9732,14 +9732,14 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <tr><td>부모 영향</td><td>키 추가(copy up·push up)</td><td>키 갱신 또는 삭제·pull-down</td></tr>
 <tr><td>높이 변화</td><td>루트 분할 → +1</td><td>루트가 비어 제거 → −1</td></tr>
 </table></div>
-<div class="exam"><strong>시험 포인트</strong> 언더플로 처리 = 재분배 먼저, 병합은 두 번째. 재분배 → 부모 키 갱신, 병합 → 부모 항목 삭제(재귀). 트리 높이는 루트에서만 변함.</div>
+<div class="exam"><strong>시험 포인트</strong> 언더플로 처리 = 재분배 먼저, 병합은 두 번째.<br>재분배 → 부모 키 갱신, 병합 → 부모 항목 삭제(재귀).<br>트리 높이는 루트에서만 변함.</div>
 </section>
 
 <!-- ============ CH19 ============ -->
 
 <section id="ch19">
 <h2><span class="n">19</span>질의 처리와 질의 최적화</h2>
-<div class="sum"><b class="t">한 줄 요약</b>SQL을 관계 대수 트리로 바꿔 계획 공간을 만들고 동치 규칙·휴리스틱·조인 알고리즘으로 비용을 줄이는 질의 최적화를 다룸. 선택·투영 푸시다운과 교차곱 피하기가 핵심 휴리스틱임. PNLJ = [R] + [R]×[S], BNLJ = [R] + ⌈[R]/(B−2)⌉×[S] 계산이 중요함.<br>단순 질의 하나에 선택 푸시다운, 조인 순서 변경, 구체화, BNLJ, 투영 캐스케이드를 차례로 적용해 계획 1~8의 I/O를 계산함. 비용은 500,500에서 1,500까지 줄어듦. 바깥 루프의 선택은 안쪽 스캔을 건너뛰지만 안쪽 선택은 구체화가 있어야 효과가 있음.</div>
+<div class="sum"><b class="t">한 줄 요약</b>SQL을 관계 대수 트리로 바꿔 계획 공간을 만들고 동치 규칙·휴리스틱·조인 알고리즘으로 비용을 줄이는 질의 최적화를 다룸.<br>선택·투영 푸시다운과 교차곱 피하기가 핵심 휴리스틱임. PNLJ = [R] + [R]×[S], BNLJ = [R] + ⌈[R]/(B−2)⌉×[S] 계산이 중요함.<br>단순 질의 하나에 선택 푸시다운, 조인 순서 변경, 구체화, BNLJ, 투영 캐스케이드를 차례로 적용해 계획 1~8의 I/O를 계산함.<br>비용은 500,500에서 1,500까지 줄어듦.<br>바깥 루프의 선택은 안쪽 스캔을 건너뛰지만 안쪽 선택은 구체화가 있어야 효과가 있음.</div>
 <h3>19-0 질의 최적화의 위치와 예제 스키마</h3>
 <p><span class="k">질의 최적화(query optimization)</span>는 SQL 질의의 결과를 유지하면서 실행 비용을 줄이는 과정이다. 19장에서는 관계 대수식을 바꿔 DBMS가 더 빠르게 실행할 계획을 만드는 방법을 다룬다(p.1).</p>
 <p>다음 그림은 지금까지 배운 DBMS 계층 구조에서 이번 장이 어디에 있는지를 보여 준다(p.2).</p>
@@ -10003,8 +10003,8 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <li>최소한의 목표 = 정말 나쁜 계획 피하기</li>
 <li>이번 수업 = 계획 공간 감 잡기 + 예제 질의 하나로 문제 감각 익히기(세부 사항은 덜 중요)</li>
 </ul>
-<div class="ex"><p>교수님은 아주 간단한 질의도 계획에 따라 I/O 횟수가 수백 배 차이 날 수 있다고 설명했다. 최적의 계획을 정확히 못 찾더라도 이런 수백 배 손해를 보는 계획만 피해도 최적화의 효과는 크다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 최적화가 실제로 찾는 것 = 추정 비용이 가장 작은 계획. 실제 비용이 가장 작은 계획 ≠ 항상 찾을 수 있음(경우의 수가 너무 많고 비용 예측이 틀릴 수 있음).</div>
+<div class="ex"><p>교수님은 아주 간단한 질의도 계획에 따라 I/O 횟수가 수백 배 차이 날 수 있다고 설명했다.<br>최적의 계획을 정확히 못 찾더라도 이런 수백 배 손해를 보는 계획만 피해도 최적화의 효과는 크다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 최적화가 실제로 찾는 것 = 추정 비용이 가장 작은 계획.<br>실제 비용이 가장 작은 계획 ≠ 항상 찾을 수 있음(경우의 수가 너무 많고 비용 예측이 틀릴 수 있음).</div>
 
 <h3>19-1 계획 공간과 선택의 동치 규칙</h3>
 <p>계획 공간은 <span class="k">논리적 동치(logical equivalences)</span>와 물리적 동치(physical equivalences)로 넓힌다. 먼저 논리적 동치, 즉 관계 대수식을 결과가 같은 다른 식으로 바꾸는 규칙을 본다(p.8~9).</p>
@@ -10016,7 +10016,7 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <tr><td><span class="k">선택 교환법칙(commutative)</span></td><td>σ<sub>c1</sub>(σ<sub>c2</sub>(R)) = σ<sub>c2</sub>(σ<sub>c1</sub>(R))</td><td>조건 검사 순서를 바꿔도 결과 같음</td></tr>
 </table></div>
 <p>캐스케이드의 오른쪽 식은 가장 안쪽의 c<sub>n</sub>을 모든 튜플에 먼저 검사하고, 그다음 c<sub>n−1</sub>, … 마지막에 c<sub>1</sub>을 검사한다는 뜻이다. 두 성질 덕분에 선택을 여러 개로 쪼개 순서를 바꾸거나 트리 아래쪽으로 내려보낼 수 있다.</p>
-<div class="ex"><p>σ<sub>bid=100 ∧ rating&gt;5</sub>(…)는 σ<sub>bid=100</sub>(σ<sub>rating&gt;5</sub>(…))로 쪼갤 수 있고, 교환법칙으로 σ<sub>rating&gt;5</sub>(σ<sub>bid=100</sub>(…))로 순서를 바꿀 수도 있다. 세 식 모두 결과는 같다.</p></div>
+<div class="ex"><p>σ<sub>bid=100 ∧ rating&gt;5</sub>(…)는 σ<sub>bid=100</sub>(σ<sub>rating&gt;5</sub>(…))로 쪼갤 수 있고, 교환법칙으로 σ<sub>rating&gt;5</sub>(σ<sub>bid=100</sub>(…))로 순서를 바꿀 수도 있다.<br>세 식 모두 결과는 같다.</p></div>
 
 <h3>19-1 투영과 교차곱의 동치 규칙</h3>
 <p>투영(π)은 캐스케이드만 성립한다. 가장 마지막에 실행되는 투영이 최종 출력 열을 정하므로, 중간에 투영을 끼워 넣어도 그 열만 살아 있으면 결과가 같다(p.11).</p>
@@ -10050,8 +10050,8 @@ Page 1: 175,190,195,210,215,230,235,X,X,X,X,X,X,X,X,X</code></pre>
 <tr><td>S ⋈<sub>S.b=T.b ∧ S.a=R.a</sub> (T × R)</td><td>✔ OK</td><td>사라진 조건을 바깥 조인에 AND로 추가 → 결과 같음, 대신 비싼 교차곱 필요</td></tr>
 </table></div>
 <p>교차곱은 조건 없이 두 테이블의 모든 행 쌍을 이어 붙이므로 결과가 커지고 계산·저장 비용이 크다. 그래서 결과가 같더라도 교차곱이 생기는 순서는 가능하면 피한다.</p>
-<div class="ex"><p>T와 R은 공통 열이 없다. 공통 열이 없는 두 테이블을 먼저 묶으려면 조건 없이 모든 행을 짝지을 수밖에 없고, 그 결과가 교차곱이다. 원래의 S.a=R.a 조건은 S가 들어온 뒤에야 검사할 수 있으므로 바깥 조인으로 옮겨야 한다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 조인을 교차곱으로만 바꾸기(S ⋈ (T × R)) = 조건 소실 → 결과 다름. 교차곱으로 바꾸고 원래 조건을 바깥 조인에 AND로 추가해야 동치 ✔.</div>
+<div class="ex"><p>T와 R은 공통 열이 없다.<br>공통 열이 없는 두 테이블을 먼저 묶으려면 조건 없이 모든 행을 짝지을 수밖에 없고, 그 결과가 교차곱이다.<br>원래의 S.a=R.a 조건은 S가 들어온 뒤에야 검사할 수 있으므로 바깥 조인으로 옮겨야 한다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 조인을 교차곱으로만 바꾸기(S ⋈ (T × R)) = 조건 소실 → 결과 다름.<br>교차곱으로 바꾸고 원래 조건을 바깥 조인에 AND로 추가해야 동치 ✔.</div>
 
 <h3>19-1 조인 순서</h3>
 <p>조인 순서도 마찬가지로 어떤 순서에는 교차곱이 들어가고 어떤 순서에는 들어가지 않는다(p.14). 아래 질의는 R(a,z), S(a,b), T(b,y)를 R.a = S.a, S.b = T.b로 조인한다.</p>
@@ -10090,7 +10090,7 @@ AND    S.b = T.b;</code></pre>
 <li>선택 = 싼 연산, 조인 = 비싼 연산</li>
 <li>선택을 먼저 처리 → 조인에 들어가는 중간 입력 크기 ↓ → 전체 처리 효율 ↑</li>
 </ul>
-<div class="ex"><p>조인은 두 테이블을 묶어 잠재적으로 더 큰 결과를 만드는 비싼 연산이다. 조인할 행 수를 미리 줄여 두면 비교할 쌍의 수가 함께 줄어든다. 예를 들어 Sailors에서 rating&gt;5인 선원만 남기면 조인 상대가 그만큼 줄어든다.</p></div>
+<div class="ex"><p>조인은 두 테이블을 묶어 잠재적으로 더 큰 결과를 만드는 비싼 연산이다.<br>조인할 행 수를 미리 줄여 두면 비교할 쌍의 수가 함께 줄어든다.<br>예를 들어 Sailors에서 rating&gt;5인 선원만 남기면 조인 상대가 그만큼 줄어든다.</p></div>
 
 <h3>19-2 투영 푸시다운</h3>
 <p>두 번째 휴리스틱인 <span class="k">투영 푸시다운(projection pushdown)</span>은 이후 연산자를 계산하는 데 필요한 열만 남기는 것이다(p.18). 열이 많은 테이블일수록 필요한 열만 가져오면 데이터가 크게 준다.</p>
@@ -10109,7 +10109,7 @@ AND    S.b = T.b;</code></pre>
 <li>선택·투영 휴리스틱의 공통 아이디어 = 조인 전에 선택·투영을 최대한 일찍 수행 → 이후 연산자 입력 크기 ↓(교수님 강조)</li>
 <li>Sailors 쪽 투영 = π<sub>sname,sid</sub> → sid(조인 조건)와 sname(최종 출력)을 둘 다 남겨야 함</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> 푸시다운한 투영에서 조인 열(sid)을 빼면 조인 불가. 투영 푸시다운 = 최종 출력 열 + 이후 조인·선택에 쓰는 열을 함께 유지.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 푸시다운한 투영에서 조인 열(sid)을 빼면 조인 불가.<br>투영 푸시다운 = 최종 출력 열 + 이후 조인·선택에 쓰는 열을 함께 유지.</div>
 
 <h3>19-2 교차곱 피하기</h3>
 <p>세 번째 휴리스틱은 조건을 적용할 수 있을 때 세타 조인(theta-join)을 쓰는 것이다. 교차곱은 입력의 모든 행을 짝짓기 때문에 대부분의 경우 중간 결과가 커진다(p.19).</p>
@@ -10135,7 +10135,7 @@ AND    S.b = T.b;</code></pre>
 </table></div>
 <p>전체 테이블 스캔은 테이블을 처음부터 끝까지 차례로 읽는 가장 기본적인 접근이다. 인덱스가 있으면 동등 검색을 할 수 있고, 동등 검색이 안 되더라도 인덱스를 끝까지 훑는 편이 원래 테이블을 훑는 것보다 싸다고 교수님이 설명했다.</p>
 <p>비동등 조인은 조인 조건에 부등호처럼 등호가 아닌 비교가 들어간 세타 조인이다. 동등 조인은 SQL의 일반적인 내부 조인처럼 등호 조건만 쓰며, 인덱스 중첩 루프 조인과 정렬 병합 조인 같은 더 효율적인 알고리즘을 쓸 수 있다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 논리적 동치 = 연산자 순서·결합 변경(관계 대수 규칙). 물리적 동치 = 순서 그대로, 연산자 구현 알고리즘 변경(스캔 방식, 조인 알고리즘).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 논리적 동치 = 연산자 순서·결합 변경(관계 대수 규칙).<br>물리적 동치 = 순서 그대로, 연산자 구현 알고리즘 변경(스캔 방식, 조인 알고리즘).</div>
 
 <h3>19-3 비용 표기와 예제 스키마</h3>
 <p>조인 알고리즘의 비용을 비교하려면 테이블 크기를 나타내는 표기가 필요하다. 이 장은 페이지 수, 페이지당 레코드 수, 레코드 수의 세 가지 표기를 쓴다(p.22).</p>
@@ -10152,7 +10152,7 @@ AND    S.b = T.b;</code></pre>
 <tr><td>Sailors(sid: int, sname: string, rating: int, age: int)</td><td>[S] = 500</td><td>p<sub>S</sub> = 80</td><td>|S| = 40,000</td></tr>
 </table></div>
 <div class="ex"><p>Reserves는 페이지 1000개에 페이지마다 레코드 100개가 들어가므로 |R| = 100 × 1000 = 100,000이다. Sailors도 80 × 500 = 40,000으로 표의 값과 맞는다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> [R] = 페이지 수, |R| = 레코드 수. 조인 비용 공식의 [R], [S]는 레코드 수가 아니라 페이지 수(I/O 단위가 페이지).</div>
+<div class="trap"><strong>헷갈림 주의</strong> [R] = 페이지 수, |R| = 레코드 수.<br>조인 비용 공식의 [R], [S]는 레코드 수가 아니라 페이지 수(I/O 단위가 페이지).</div>
 
 <h3>19-4 중첩 루프 조인</h3>
 <p>가장 기본적인 조인 알고리즘인 <span class="k">중첩 루프 조인(nested loop join)</span>은 R ⋈<sub>θ</sub> S를 이중 루프로 계산한다. R의 레코드마다 S의 모든 레코드와 짝지어 조건 θ를 검사하고, 만족하면 결과 버퍼에 넣는다(p.23).</p>
@@ -10312,7 +10312,7 @@ AND    S.b = T.b;</code></pre>
 <figcaption><b>그림 19-7</b> 조인 = 교차곱 후 선택(σ sid=sid) → 일치하는 2행만 남김</figcaption>
 </figure>
 <p>그림 19-7에서 교차곱 6행 가운데 두 sid가 같은 행(22 Dustin, 58 Rusty)만 σ<sub>sid=sid</sub>로 골라 R ⋈<sub>sid=sid</sub> S의 2행이 된다. 의사코드로 보면 if θ(r,s) 검사를 통과한 쌍만 결과 버퍼에 넣는 것이다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 교차곱 = 조건 없이 모든 쌍(|R| × |S|행). 조인 = 교차곱 중 θ를 만족하는 쌍만. 의사코드 차이 = if θ(r,s) 검사 유무.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 교차곱 = 조건 없이 모든 쌍(|R| × |S|행).<br>조인 = 교차곱 중 θ를 만족하는 쌍만.<br>의사코드 차이 = if θ(r,s) 검사 유무.</div>
 
 <h3>19-4 페이지 중첩 루프 조인(PNLJ)</h3>
 <p>디스크는 레코드가 아니라 페이지 단위로 읽으므로, 실제 중첩 루프 조인은 페이지 단위로 동작한다. 이것이 <span class="k">페이지 중첩 루프 조인(PNLJ)</span>이다(p.26).</p>
@@ -10496,7 +10496,7 @@ AND    S.b = T.b;</code></pre>
 <tr><td>B = 102일 때</td><td>1000 + ⌈1000 / 100⌉ × 500 = 1000 + 10 × 500 = <b>6,000</b> I/O</td></tr>
 </table></div>
 <p>⌈ ⌉는 올림이다. 마지막 청크가 B − 2 페이지를 다 채우지 못해도 S를 한 번 더 훑어야 하므로, 나누어떨어지지 않으면 올림해야 한다. PNLJ의 501,000과 비교하면 같은 조인을 약 80분의 1의 I/O로 처리한다.</p>
-<div class="ex"><p>B = 52라면 R 청크는 50페이지이고 청크 수는 ⌈1000 / 50⌉ = 20개이다. 비용은 1000 + 20 × 500 = 11,000 I/O가 된다. 버퍼가 많을수록 청크가 커지고 S를 읽는 횟수가 줄어든다.</p></div>
+<div class="ex"><p>B = 52라면 R 청크는 50페이지이고 청크 수는 ⌈1000 / 50⌉ = 20개이다.<br>비용은 1000 + 20 × 500 = 11,000 I/O가 된다.<br>버퍼가 많을수록 청크가 커지고 S를 읽는 횟수가 줄어든다.</p></div>
 <p class="memo">여기서 블록(block)은 저장 장치에서 페이지와 같은 뜻으로 쓰던 블록과 다르다. BNLJ의 블록은 페이지 여러 개를 묶은 단위(청크)라고 교수님이 주의를 주었다.</p>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
@@ -10504,7 +10504,7 @@ AND    S.b = T.b;</code></pre>
 <li>B − 2인 이유 = 버퍼 B개 중 S 입력 1개 + 출력 1개 제외</li>
 <li>[R] = 1000, [S] = 500, B = 102 → 6,000</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> BNLJ의 블록 = 여러 페이지 묶음(청크) ≠ 디스크 블록(= 페이지). 나누는 값은 B가 아니라 B − 2.</div>
+<div class="trap"><strong>헷갈림 주의</strong> BNLJ의 블록 = 여러 페이지 묶음(청크) ≠ 디스크 블록(= 페이지).<br>나누는 값은 B가 아니라 B − 2.</div>
 
 <h3>19-4 PNLJ와 BNLJ 비교</h3>
 <p>p.28의 예에서는 R이 4페이지, S가 3페이지, 버퍼가 B = 4다. 아래 그림의 칸 안 숫자를 따라가면 PNLJ와 BNLJ의 페이지 처리 순서와 I/O 비용을 비교할 수 있다.</p>
@@ -10677,7 +10677,7 @@ AND    S.b = T.b;</code></pre>
 <li>BNLJ = 메모리를 더 써서 S 페이지 재사용 횟수 ↑ → 디스크 읽기 ↓(교수님 강조)</li>
 <li>p.28 계산 = PNLJ 16, BNLJ 10</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> BNLJ가 줄이는 것 = 안쪽 루프(S) 페이지를 디스크에서 가져오는 횟수. 튜플 비교 횟수는 그대로이고, R을 읽는 비용 [R]도 그대로.</div>
+<div class="trap"><strong>헷갈림 주의</strong> BNLJ가 줄이는 것 = 안쪽 루프(S) 페이지를 디스크에서 가져오는 횟수.<br>튜플 비교 횟수는 그대로이고, R을 읽는 비용 [R]도 그대로.</div>
 
 <h3>19-5 기타 조인 알고리즘</h3>
 <p>PNLJ와 BNLJ 말고도 동등 조인에만 쓸 수 있는 인덱스 중첩 루프 조인과 정렬 병합 조인이 있다. 수업에서는 인덱스 중첩 루프 조인만 간단히 다룬다(p.29).</p>
@@ -10825,7 +10825,7 @@ WHERE R.sid = S.sid
 <li>인덱스를 쓰지 않음</li>
 <li>최적화 목표 = 같은 답을 내면서 더 빠른 계획 찾기</li>
 </ul>
-<div class="ex"><p>계획 1은 Sailors 500페이지를 하나 읽을 때마다 Reserves 1000페이지를 전부 다시 읽는다. 선원 명단 한 장을 볼 때마다 예약 장부 1000장을 처음부터 넘기는 셈이다. 이후 계획들은 이 "다시 넘기는 횟수"와 "넘기는 장부 두께"를 줄이는 방향으로 바뀐다.</p></div>
+<div class="ex"><p>계획 1은 Sailors 500페이지를 하나 읽을 때마다 Reserves 1000페이지를 전부 다시 읽는다.<br>선원 명단 한 장을 볼 때마다 예약 장부 1000장을 처음부터 넘기는 셈이다.<br>이후 계획들은 이 "다시 넘기는 횟수"와 "넘기는 장부 두께"를 줄이는 방향으로 바뀐다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>계획 1 = 500 + 500 × 1000 = 500,500 I/O</li>
@@ -11050,7 +11050,7 @@ WHERE R.sid = S.sid
 <li>계획 3 = 250,500 I/O(계획 2와 같음)(교수님 강조)</li>
 <li>이유 = 안쪽 루프 선택은 매번 전체 스캔이 필요(힙 파일, 평균 O(N))</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> 선택 푸시다운은 항상 I/O를 줄이는 것이 아님. 바깥 루프 쪽 = 안쪽 스캔을 건너뜀 → 효과 ✔, 안쪽 루프 쪽 = 스캔 중 필터만 함 → 효과 ✘(구체화를 더해야 효과 있음).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 선택 푸시다운은 항상 I/O를 줄이는 것이 아님.<br>바깥 루프 쪽 = 안쪽 스캔을 건너뜀 → 효과 ✔, 안쪽 루프 쪽 = 스캔 중 필터만 함 → 효과 ✘(구체화를 더해야 효과 있음).</div>
 
 <h3>19-7 조인 순서 변경: 계획 4</h3>
 <p>조인은 교환법칙에 따라 순서를 바꿔도 결과가 같다. 하지만 구현은 이중 루프이므로 어느 쪽이 바깥 루프가 되느냐에 따라 성능이 크게 달라진다(p.43). 트리 표기에서는 조인의 왼쪽 자식이 바깥 루프이다.</p>
@@ -11191,7 +11191,7 @@ WHERE R.sid = S.sid
 <figcaption><b>그림 19-17</b> 결정 3 = 계획 3(250,500 IOs)과 계획 4(6,000 IOs) 비교 → 조인 순서만 바꿔 I/O가 크게 줄어듦</figcaption>
 </figure>
 <p>그림 19-17처럼 두 계획의 연산자는 같고 바깥·안쪽 위치만 다른데 250,500 I/O가 6,000 I/O가 된다. p.47의 진행 정리에는 "조인 순서 변경(6,000)"이 추가되고, 다음 단계로 구체화를 예고한다.</p>
-<div class="ex"><p>계획 3은 걸러 내는 비율이 1/2인 Sailors를 바깥에 두어 안쪽 스캔을 절반만 건너뛰었다. 계획 4는 걸러 내는 비율이 1/100인 Reserves를 바깥에 두어 안쪽 스캔을 99%나 건너뛴다. 선택이 강하게 걸리는 테이블을 바깥 루프에 두는 것이 유리하다는 뜻이다.</p></div>
+<div class="ex"><p>계획 3은 걸러 내는 비율이 1/2인 Sailors를 바깥에 두어 안쪽 스캔을 절반만 건너뛰었다.<br>계획 4는 걸러 내는 비율이 1/100인 Reserves를 바깥에 두어 안쪽 스캔을 99%나 건너뛴다.<br>선택이 강하게 걸리는 테이블을 바깥 루프에 두는 것이 유리하다는 뜻이다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>계획 4 = 1000 + 10 × 500 = 6,000 I/O</li>
@@ -11374,13 +11374,13 @@ WHERE R.sid = S.sid
 <figcaption><b>그림 19-19</b> 결정 4 = 계획 4(6,000 IOs)와 계획 5(4,250 IOs) 비교 → Materialized 노드 삽입만으로 같은 조인 순서에서 I/O 감소</figcaption>
 </figure>
 <p>그림 19-19처럼 조인 순서와 알고리즘은 그대로이고 Materialized 노드만 추가되었는데 6,000 I/O가 4,250 I/O가 된다.</p>
-<div class="ex"><p>구체화 전에는 500페이지를 10번 읽어 5,000 I/O가 들었다. 구체화 후에는 500페이지를 한 번 읽고(500) 250페이지를 한 번 쓴 뒤(250) 250페이지를 10번 읽는다(2,500). 합하면 3,250으로 5,000보다 작다. 임시 테이블은 반복해서 읽을수록 이득이 커진다.</p></div>
+<div class="ex"><p>구체화 전에는 500페이지를 10번 읽어 5,000 I/O가 들었다.<br>구체화 후에는 500페이지를 한 번 읽고(500) 250페이지를 한 번 쓴 뒤(250) 250페이지를 10번 읽는다(2,500).<br>합하면 3,250으로 5,000보다 작다.<br>임시 테이블은 반복해서 읽을수록 이득이 커진다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>계획 5 = 1000 + 500 + 250 + 10 × 250 = 4,250 I/O</li>
 <li>구체화 = 안쪽 루프에서 효과, 쓰기 비용(250)이 추가됨에 주의(교수님 강조)</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> 구체화 비용 = 원본 읽기(500) + 임시 테이블 쓰기(250). 쓰기 I/O를 빠뜨리면 4,000으로 잘못 계산함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 구체화 비용 = 원본 읽기(500) + 임시 테이블 쓰기(250).<br>쓰기 I/O를 빠뜨리면 4,000으로 잘못 계산함.</div>
 
 <h3>19-8 구체화 후 조인 순서 재변경: 계획 6</h3>
 <p>구체화 기법을 쓴 채로 조인 순서를 다시 뒤집어 볼 수 있다. 계획 6은 σ<sub>rating&gt;5</sub>(Sailors)를 바깥 루프로, σ<sub>bid=100</sub>(Reserves)를 구체화한 임시 테이블을 안쪽 루프로 둔다(p.52).</p>
@@ -11708,7 +11708,7 @@ WHERE R.sid = S.sid
 <figcaption><b>그림 19-23</b> 결정 7 = 계획 7(2,350 IOs)과 계획 8(1,500 IOs) 비교 → 프로젝션 캐스케이드와 입력 순서 변경으로 I/O 감소, 각 트리는 아래에서 위로 실행</figcaption>
 </figure>
 <p>그림 19-23처럼 2,350 I/O가 1,500 I/O로 줄어 계획 8이 이 예제의 최종 계획이 된다. 바깥 루프가 BNLJ 청크 하나에 들어가면 안쪽 테이블을 한 번만 읽으면 되므로 구체화도 필요 없다.</p>
-<div class="ex"><p>bid = 100인 예약은 1000페이지의 1/100인 10페이지, 즉 튜플 1,000개이다. sid만 남기면 1,000 × 4바이트 = 4,000바이트로, 한 페이지(40바이트 × 100개 = 4,000바이트)에 딱 들어간다. 그래서 Sailors를 한 번만 읽으면 조인이 끝난다.</p></div>
+<div class="ex"><p>bid = 100인 예약은 1000페이지의 1/100인 10페이지, 즉 튜플 1,000개이다. sid만 남기면 1,000 × 4바이트 = 4,000바이트로, 한 페이지(40바이트 × 100개 = 4,000바이트)에 딱 들어간다.<br>그래서 Sailors를 한 번만 읽으면 조인이 끝난다.</p></div>
 <div class="exam"><strong>시험 포인트</strong>
 <ul>
 <li>계획 8 = 1000 + 1 × 500 = 1,500 I/O</li>
@@ -11747,14 +11747,14 @@ WHERE R.sid = S.sid
 <li>각 단계의 기법(선택 푸시다운, 조인 순서, 구체화, BNLJ, 투영 캐스케이드)과 비용 식을 짝지어 기억</li>
 <li>19장 = 기말시험 이론 범위의 끝(교수님 안내)</li>
 </ul></div>
-<div class="trap"><strong>헷갈림 주의</strong> 논리적 동치 = 선택 푸시다운, 조인 순서, 투영 캐스케이드(연산자 순서·위치 변경). 물리적 동치 = PNLJ → BNLJ(알고리즘 변경). 구체화는 임시 테이블을 쓰는 실행 방식 변경.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 논리적 동치 = 선택 푸시다운, 조인 순서, 투영 캐스케이드(연산자 순서·위치 변경).<br>물리적 동치 = PNLJ → BNLJ(알고리즘 변경).<br>구체화는 임시 테이블을 쓰는 실행 방식 변경.</div>
 </section>
 
 <!-- ============ CH20 ============ -->
 
 <section id="ch20">
 <h2><span class="n">20</span>트랜잭션 처리</h2>
-<div class="sum"><b class="t">한 줄 요약</b>트랜잭션의 개념과 ACID, 상태 전이, 로그 기반 회복을 다룸. 원자성은 UNDO로, 지속성은 커밋 레코드를 기준으로 한 REDO로 보장됨. 커밋 레코드 있음 → REDO, 시작만 있고 커밋 없음 → UNDO를 꼭 기억.<br>스케줄과 직렬가능성, 잠금 기반 동시성 제어(2PL), SQL 격리 수준을 다룸. 직렬가능 ⇔ 의존성 그래프 비순환이며, 2PL은 확장 후 축소 규칙으로 직렬가능성을 보장하지만 교착상태는 못 막음. 격리 수준이 높을수록 문제는 적고 동시성은 낮음.</div>
+<div class="sum"><b class="t">한 줄 요약</b>트랜잭션의 개념과 ACID, 상태 전이, 로그 기반 회복을 다룸.<br>원자성은 UNDO로, 지속성은 커밋 레코드를 기준으로 한 REDO로 보장됨.<br>커밋 레코드 있음 → REDO, 시작만 있고 커밋 없음 → UNDO를 꼭 기억.<br>스케줄과 직렬가능성, 잠금 기반 동시성 제어(2PL), SQL 격리 수준을 다룸.<br>직렬가능 ⇔ 의존성 그래프 비순환이며, 2PL은 확장 후 축소 규칙으로 직렬가능성을 보장하지만 교착상태는 못 막음.<br>격리 수준이 높을수록 문제는 적고 동시성은 낮음.</div>
 <h3>20-1 트랜잭션 처리 시스템</h3>
 <p><span class="k">트랜잭션(transaction)</span>은 데이터베이스에서 여러 연산을 하나의 작업 단위로 묶은 것이다. 20장은 은행·예약 시스템처럼 여러 사용자가 동시에 작업할 때에도 결과를 올바르고 일관되게 유지하는 방법을 다룬다(p.1).</p>
 <p>강의자료의 전체 목차는 다음과 같다(p.2). 이 단위는 회복이 필요한 이유까지와 일관성·고립성의 개요를 다루고, 스케줄·동시성 제어·고립 수준은 뒤에서 이어진다.</p>
@@ -11815,7 +11815,7 @@ WHERE R.sid = S.sid
 </svg>
 <figcaption><b>그림 20-1</b> 다중 사용자 응용과 DB 사이 SQL 흐름 = 동시 사용자의 SQL 문들이 여러 줄로 DB에 들어감 → 트랜잭션 처리 시스템의 기본 구조</figcaption>
 </figure>
-<div class="eg"><p>트랜잭션은 "다 되거나, 하나도 안 되거나"인 작업 묶음이다. 교수님은 수업 첫머리에서 부분적으로만 성공하는 것은 허용하지 않는 개념이라고 정리했다.</p></div>
+<div class="eg"><p>트랜잭션은 "다 되거나, 하나도 안 되거나"인 작업 묶음이다.<br>교수님은 수업 첫머리에서 부분적으로만 성공하는 것은 허용하지 않는 개념이라고 정리했다.</p></div>
 
 <h3>20-1 동기 예제 1: 도중 장애</h3>
 <p>첫 예제는 계좌 잔액을 확인한 뒤 $25짜리 상품을 결제하는 응용이다(p.4). 결제부터 잔액 갱신까지 끝나면 결과가 맞지만, 중간에 멈추면 결제와 잔액이 서로 맞지 않을 수 있다.</p>
@@ -11928,7 +11928,7 @@ Write(A);          // Write balance: $75</code></pre>
 </svg>
 <figcaption><b>그림 20-3</b> Motivation Example #1 장애 시점 = Pay 이후 장애 발생 → DB 잔액 결과 미정(???), 쓰기 단계 미도달로 $100 그대로</figcaption>
 </figure>
-<div class="ex"><p>잔액이 $100인 사람이 $25짜리 물건을 샀는데 잔액이 갱신되지 않으면, 물건은 받고 잔액은 $100 그대로이다. 교수님 표현대로 $25가 "공짜로 생기는" 셈이다. 다섯 줄을 하나의 트랜잭션으로 묶으면 전부 반영되거나 전부 취소되므로 이런 상태가 남지 않는다.</p></div>
+<div class="ex"><p>잔액이 $100인 사람이 $25짜리 물건을 샀는데 잔액이 갱신되지 않으면, 물건은 받고 잔액은 $100 그대로이다.<br>교수님 표현대로 $25가 "공짜로 생기는" 셈이다.<br>다섯 줄을 하나의 트랜잭션으로 묶으면 전부 반영되거나 전부 취소되므로 이런 상태가 남지 않는다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 예제 1 = 실행 도중 장애(failure) 문제 → 일부만 반영된 상태가 남음 → 원자성(atomicity)과 회복(recovery)이 필요한 이유.</div>
 
 <h3>20-1 동기 예제 2: 동시 실행</h3>
@@ -12003,9 +12003,9 @@ Write(A);          // Write balance: $75</code></pre>
 <figcaption><b>그림 20-4</b> 두 응용의 잔액 갱신 = 둘 다 $100을 읽고 각자 $25 차감 → 최종 DB 값 $75, 두 차감이 한 번만 반영되는 불일치 (??? 표시)</figcaption>
 </figure>
 <p>그림 20-4의 끝에서 최종 DB 잔액은 $75가 된다(p.8). $25를 두 번 지불했으므로 올바른 잔액은 $50이어야 하는데, 한 흐름의 차감이 다른 흐름의 Write에 덮여 사라졌다.</p>
-<div class="ex"><p>잔액 $100인 계좌에서 두 사람이 동시에 $25씩 결제하면 계산상 $100 − $25 − $25 = $50이 남아야 한다. 하지만 둘 다 $100을 읽고 $75를 쓰면 DB에는 $75가 남고, $25만큼 돈이 사라진다.</p></div>
+<div class="ex"><p>잔액 $100인 계좌에서 두 사람이 동시에 $25씩 결제하면 계산상 $100 − $25 − $25 = $50이 남아야 한다.<br>하지만 둘 다 $100을 읽고 $75를 쓰면 DB에는 $75가 남고, $25만큼 돈이 사라진다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 예제 2 = 동시 실행(concurrency) 문제 → 기대값 $50, 실제 $75 → 고립성(isolation)과 동시성 제어가 필요한 이유.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 예제 1 = 한 흐름이 <b>도중에 실패</b>(장애·회복 문제). 예제 2 = 두 흐름이 모두 끝까지 실행됐는데 <b>서로 간섭</b>(동시성 문제). 원인이 다르므로 해결책도 다름.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 예제 1 = 한 흐름이 <b>도중에 실패</b>(장애·회복 문제).<br>예제 2 = 두 흐름이 모두 끝까지 실행됐는데 <b>서로 간섭</b>(동시성 문제).<br>원인이 다르므로 해결책도 다름.</div>
 
 <h3>20-2 트랜잭션의 정의와 모델</h3>
 <p>트랜잭션은 하나의 원자적 단위(atomic unit)로 실행되어야 하는 여러 동작의 나열이다(p.10). p.9의 절 표지는 이 부분이 교재 20.2절(트랜잭션과 시스템 개념)과 20.3절(트랜잭션의 바람직한 성질)에 해당한다고 밝힌다.</p>
@@ -12054,7 +12054,7 @@ Write(A);          // Write balance: $75</code></pre>
 6. S = S + 100     ← Not seen by the DBMS transaction manager!
 7. Write(S)
 8. End transaction</code></pre>
-<div class="exam"><strong>시험 포인트</strong> DBMS가 보는 트랜잭션 = 시작·끝 + Read·Write만. 이체 예의 3번(R = R – 100)·6번(S = S + 100) 같은 계산은 보이지 않음(교수님이 "read와 write로만 구성된 연산만 본다"고 설명함).</div>
+<div class="exam"><strong>시험 포인트</strong> DBMS가 보는 트랜잭션 = 시작·끝 + Read·Write만.<br>이체 예의 3번(R = R – 100)·6번(S = S + 100) 같은 계산은 보이지 않음(교수님이 "read와 write로만 구성된 연산만 본다"고 설명함).</div>
 
 <h3>20-2 트랜잭션 용어와 연산</h3>
 <p>트랜잭션을 자세히 다루기 전에 종류와 주요 용어를 정해 둔다(p.13). DBMS는 읽기와 쓰기만 보므로 트랜잭션의 종류도 이 두 연산으로 나뉜다.</p>
@@ -12070,7 +12070,7 @@ Write(A);          // Write balance: $75</code></pre>
 </table></div>
 <p>교수님은 데이터 항목이 셀 하나인지, 행인지, 테이블인지는 지금은 중요하지 않다고 설명했다. 트랜잭션에서는 DB를 "고유한 이름을 가진 데이터 항목의 집합"으로 단순하게 본다.</p>
 <div class="eg"><p>read_item(X)는 디스크(저장소)의 X를 메모리의 변수로 올리는 일이고, write_item(X)는 메모리의 변수 X를 저장소의 X에 내려 쓰는 일이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 읽기-쓰기 트랜잭션 = 쓰기가 하나라도 있으면 해당(읽기 없이 쓰기만 해도 "otherwise"에 속함). 세분도 = 데이터 항목의 <b>크기</b>이지 개수가 아님.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 읽기-쓰기 트랜잭션 = 쓰기가 하나라도 있으면 해당(읽기 없이 쓰기만 해도 "otherwise"에 속함).<br>세분도 = 데이터 항목의 <b>크기</b>이지 개수가 아님.</div>
 
 <h3>20-2 ACID 특성</h3>
 <p>모든 트랜잭션은 네 가지 성질을 반드시 가져야 하며, 머리글자를 따서 <span class="k">ACID</span>라고 한다(p.14). 슬라이드는 "[Important] These four properties MUST be possessed by any transaction."이라고 강조한다.</p>
@@ -12082,7 +12082,7 @@ Write(A);          // Write balance: $75</code></pre>
 <tr><td><span class="k">지속성</span>(Durability)</td><td>If a transaction commits, its effects persist</td><td>커밋된 효과는 어떤 장애에도 사라지면 안 됨</td></tr>
 </table></div>
 <p>교수님은 네 성질을 하나씩 보되, 앞으로 가장 많이 다룰 것은 고립성이라고 예고했다. 원자성·지속성은 회복과, 고립성은 동시성 제어와 이어진다.</p>
-<div class="exam"><strong>시험 포인트</strong> ACID 네 성질의 영어 이름·한글 이름·한 줄 정의를 짝지어 쓸 수 있어야 함. 슬라이드에 [Important] 표시 = 모든 트랜잭션이 <b>반드시</b> 가져야 하는 성질.</div>
+<div class="exam"><strong>시험 포인트</strong> ACID 네 성질의 영어 이름·한글 이름·한 줄 정의를 짝지어 쓸 수 있어야 함.<br>슬라이드에 [Important] 표시 = 모든 트랜잭션이 <b>반드시</b> 가져야 하는 성질.</div>
 
 <h3>20-2 원자성과 지속성</h3>
 <p>원자성과 지속성은 장애가 나도 DB를 올바른 상태로 되돌리는 회복과 관련된 성질이다(p.15). 계좌 R에서 S로 $100을 옮기는 8단계 이체 예로 두 성질을 설명한다.</p>
@@ -12097,8 +12097,8 @@ Write(A);          // Write balance: $75</code></pre>
 <li><span class="k">Undo</span> = 중단(aborted)·실패한 트랜잭션의 동작을 취소 → 원자성</li>
 <li><span class="k">Redo</span> = 커밋됐지만 아직 디스크에 반영(propagate)되지 않은 동작을 다시 실행 → 지속성</li>
 </ul>
-<div class="ex"><p>이체 도중 5번 앞에서 실패했다면, 로그를 거꾸로 따라가며 4번, 3번, 2번 순서로 취소한다(Undo). 반대로 로그에 "성공적으로 끝났다"는 기록이 있는데 DB에 반영되지 않은 쓰기가 있다면, 그 쓰기를 찾아 다시 실행한다(Redo). 교수님은 하드 디스크가 고장 나거나 전원이 나가도 커밋된 이체 효과는 반드시 남아야 한다고 설명했다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> Undo = 실패·중단 트랜잭션을 되돌림 → 원자성 보장. Redo = 커밋된 트랜잭션을 다시 반영 → 지속성 보장. 짝을 바꿔 쓰지 않기.</div>
+<div class="ex"><p>이체 도중 5번 앞에서 실패했다면, 로그를 거꾸로 따라가며 4번, 3번, 2번 순서로 취소한다(Undo).<br>반대로 로그에 "성공적으로 끝났다"는 기록이 있는데 DB에 반영되지 않은 쓰기가 있다면, 그 쓰기를 찾아 다시 실행한다(Redo).<br>교수님은 하드 디스크가 고장 나거나 전원이 나가도 커밋된 이체 효과는 반드시 남아야 한다고 설명했다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> Undo = 실패·중단 트랜잭션을 되돌림 → 원자성 보장. Redo = 커밋된 트랜잭션을 다시 반영 → 지속성 보장.<br>짝을 바꿔 쓰지 않기.</div>
 
 <h3>20-2 상태 관리 연산</h3>
 <p>DBMS의 회복 관리자(recovery manager)는 장애 후 복구에 필요한 정보를 남긴다. 아래 다섯 연산으로 트랜잭션의 시작과 종료, 읽기와 쓰기를 추적한다(p.16).</p>
@@ -12197,7 +12197,7 @@ Write(A);          // Write balance: $75</code></pre>
 <tr><td>6</td><td>물리적 문제·재해(catastrophe)</td><td>화재, 도난, 정전 등</td></tr>
 </table></div>
 <p>DBMS는 유형 1~4의 장애에서 빠르게 회복할 수 있을 만큼 충분한 정보를 유지해야 한다(p.19). 유형 1~4는 5·6보다 훨씬 흔하기 때문이다.</p>
-<div class="ex"><p>3번은 일부러 실패시키는 경우이다. 동기 예제 1에서 잔액을 읽었더니 $25보다 적다면, 응용 코드가 결제를 진행하지 않고 트랜잭션을 끝내야 한다. 교수님은 디스크 수명은 보통 길기 때문에 5번은 흔하지 않다고 덧붙였다.</p></div>
+<div class="ex"><p>3번은 일부러 실패시키는 경우이다.<br>동기 예제 1에서 잔액을 읽었더니 $25보다 적다면, 응용 코드가 결제를 진행하지 않고 트랜잭션을 끝내야 한다.<br>교수님은 디스크 수명은 보통 길기 때문에 5번은 흔하지 않다고 덧붙였다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 트랜잭션의 끝 = Committed 또는 Aborted 둘뿐. Aborted = 아무 영향 없음(교수님이 "노 이펙트, 이게 핵심"이라고 강조함). DBMS가 빠른 회복을 준비하는 장애 = 유형 1~4.</div>
 
 <h3>20-2 시스템 로그</h3>
@@ -12220,7 +12220,7 @@ Write(A);          // Write balance: $75</code></pre>
 <li>REDO = X를 new_value로 갱신. 갱신은 로그에 기록됐지만 new_value가 DB에 기록되기 전에 장애가 난 경우 가능. 앞으로 나아가는 동작(forward action)</li>
 </ul>
 <div class="eg"><p>write_item 레코드에 old_value와 new_value를 둘 다 적어 두는 이유는 UNDO에는 옛값이, REDO에는 새값이 필요하기 때문이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 로그 레코드 5종의 형식, 특히 [write_item, T, X, old_value, new_value]. UNDO = old_value로 복원(역방향), REDO = new_value로 갱신(정방향). 로그 = 순차·추가 전용 디스크 파일 + 메모리 로그 버퍼 + 주기적 백업.</div>
+<div class="exam"><strong>시험 포인트</strong> 로그 레코드 5종의 형식, 특히 [write_item, T, X, old_value, new_value]. UNDO = old_value로 복원(역방향), REDO = new_value로 갱신(정방향).<br>로그 = 순차·추가 전용 디스크 파일 + 메모리 로그 버퍼 + 주기적 백업.</div>
 
 <h3>20-2 트랜잭션의 커밋 시점</h3>
 <p>트랜잭션 T의 <span class="k">커밋 시점</span>(commit point)은 DB에 접근하는 모든 연산이 성공적으로 끝나고, 그 효과가 로그에 기록된 때이다(p.22). 이 시점을 지나면 T는 커밋됐다고 하며, T는 로그에 커밋 레코드 [commit, T]를 쓴다.</p>
@@ -12230,9 +12230,9 @@ Write(A);          // Write balance: $75</code></pre>
 <tr><td>[commit, T] 있음</td><td>로그 레코드로 DB에 효과를 다시 반영 → <b>REDO</b></td></tr>
 <tr><td>[start_transaction, T]는 있고 [commit, T]는 없음</td><td>회복 과정에서 DB에 준 효과를 취소 → <b>UNDO</b>(롤백, rollback)</td></tr>
 </table></div>
-<div class="ex"><p>장애 직후 로그에 [start_transaction, T1] … [commit, T1]과 [start_transaction, T2] … (커밋 없음)이 남아 있는 경우를 생각해 본다. T1은 커밋 레코드가 있으므로 REDO 대상이고, T2는 시작만 있고 커밋이 없으므로 UNDO(롤백) 대상이다. 트랜잭션 이름은 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 회복용 로그에서 가장 중요한 것 = 커밋(교수님이 "제일 중요한 게 커밋", "커밋 시점이 아주 중요한 역할"이라고 두 번 강조함). 커밋 레코드 있음 → REDO, 시작만 있고 커밋 없음 → UNDO.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 커밋 시점 = 연산 효과가 <b>로그</b>에 기록된 때(DB 디스크에 반영된 때 ✘). 그래서 커밋 뒤에도 DB에 아직 반영되지 않은 쓰기가 있을 수 있고, 이를 REDO로 채움.</div>
+<div class="ex"><p>장애 직후 로그에 [start_transaction, T1] … [commit, T1]과 [start_transaction, T2] … (커밋 없음)이 남아 있는 경우를 생각해 본다. T1은 커밋 레코드가 있으므로 REDO 대상이고, T2는 시작만 있고 커밋이 없으므로 UNDO(롤백) 대상이다.<br>트랜잭션 이름은 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 회복용 로그에서 가장 중요한 것 = 커밋(교수님이 "제일 중요한 게 커밋", "커밋 시점이 아주 중요한 역할"이라고 두 번 강조함).<br>커밋 레코드 있음 → REDO, 시작만 있고 커밋 없음 → UNDO.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 커밋 시점 = 연산 효과가 <b>로그</b>에 기록된 때(DB 디스크에 반영된 때 ✘).<br>그래서 커밋 뒤에도 DB에 아직 반영되지 않은 쓰기가 있을 수 있고, 이를 REDO로 채움.</div>
 
 <h3>20-2 일관성</h3>
 <p>트랜잭션은 일관된 DB 상태에서 시작해 끝난 뒤에도 DB를 일관된 상태로 유지해야 한다(p.23).</p>
@@ -12275,7 +12275,7 @@ Write(A);          // Write balance: $75</code></pre>
 <figcaption><b>그림 20-7</b> 일관성 있는 DB 상태(state 1) → Transaction → 다른 일관성 있는 DB 상태(state 2) · 무결성 제약(ICs)을 모두 만족하는 상태만 일관성 상태</figcaption>
 </figure>
 <p>교수님은 기본키, UNIQUE, CHECK, NOT NULL, ASSERTION처럼 테이블을 만들 때 거는 제약조건을 예로 들었다. 트랜잭션 실행 전에 모든 제약조건을 만족했다면 실행 뒤에도 모두 만족해야 하며, 어떤 제약조건도 위반하면 안 된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> DBMS가 자동으로 지키는 일관성 = 선언된 무결성 제약조건뿐. 예제 2처럼 제약조건은 어기지 않지만 값이 틀린 경우($75 ≠ $50)는 일관성 검사로 잡히지 않고 고립성(동시성 제어)으로 막아야 함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> DBMS가 자동으로 지키는 일관성 = 선언된 무결성 제약조건뿐.<br>예제 2처럼 제약조건은 어기지 않지만 값이 틀린 경우($75 ≠ $50)는 일관성 검사로 잡히지 않고 고립성(동시성 제어)으로 막아야 함.</div>
 
 <h3>20-2 고립성</h3>
 <p>고립성은 여러 트랜잭션이 동시에 실행될 때의 성질이다(p.24). DBMS는 많은 트랜잭션의 동작을 끼워 넣어(interleave) 실행하면서도 서로 간섭하지 않게 해야 한다.</p>
@@ -12287,8 +12287,8 @@ Write(A);          // Write balance: $75</code></pre>
 <li>사용자·프로그래머는 다른 동시 트랜잭션의 영향을 생각하지 않고 트랜잭션을 따로 떼어 생각하면 됨</li>
 </ul>
 <p>이 "직렬 순서로 실행한 것과 같은 결과"라는 조건이 뒤에 나오는 스케줄과 직렬가능성의 출발점이다.</p>
-<div class="ex"><p>예제 2의 두 결제를 하나씩 차례로 실행하면 $100 → $75 → $50이 된다. 고립성이 지켜지면 두 결제를 겹쳐 실행하더라도 최종 잔액은 이 직렬 실행 결과인 $50과 같아야 한다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 고립성 = 끼워 넣어 실행해도 결과가 <b>어떤</b> 직렬 순서의 실행 결과와 같음. 특정한 한 순서일 필요는 없음.</div>
+<div class="ex"><p>예제 2의 두 결제를 하나씩 차례로 실행하면 $100 → $75 → $50이 된다.<br>고립성이 지켜지면 두 결제를 겹쳐 실행하더라도 최종 잔액은 이 직렬 실행 결과인 $50과 같아야 한다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 고립성 = 끼워 넣어 실행해도 결과가 <b>어떤</b> 직렬 순서의 실행 결과와 같음.<br>특정한 한 순서일 필요는 없음.</div>
 
 <h3>20-2 실습: Oracle 트랜잭션 제어</h3>
 <p>8강 실습(comp332-lecture-08-lab.pdf, Transaction Exercise)은 Oracle에서 트랜잭션을 시작하고, 저장점을 만들고, 되돌리고, 커밋하는 과정을 직접 해 본다. 이 단위는 단일 트랜잭션 실습(lab p.1~12)을 다룬다.</p>
@@ -12388,9 +12388,9 @@ Database
 
 SQL&gt; COMMIT;
 Commit complete.</code></pre>
-<div class="tip"><strong>참고</strong> 슬라이드에는 없지만, 앞의 저장점으로 되돌리면 그 뒤에 만든 저장점은 지워진다. 예) ROLLBACK TO insert_1을 실행한 뒤에는 ROLLBACK TO update_1을 쓸 수 없다.</div>
+<div class="tip"><strong>참고</strong> 슬라이드에는 없지만, 앞의 저장점으로 되돌리면 그 뒤에 만든 저장점은 지워진다.<br>예) ROLLBACK TO insert_1을 실행한 뒤에는 ROLLBACK TO update_1을 쓸 수 없다.</div>
 <p>실습 자료의 나머지 부분(lab p.13~23)은 두 연결(T1, T2)로 더티 리드(Dirty Read), 반복 불가능한 읽기(Non-Repeatable Read), 객실 이중 예약(double booking)과 그 해결책(SERIALIZABLE, SELECT … FOR UPDATE)을 다룬다. 이 내용은 고립 수준을 다루는 뒷부분과 함께 정리한다.</p>
-<div class="exam"><strong>시험 포인트</strong> SAVEPOINT = 트랜잭션 안의 중간 지점 저장, ROLLBACK TO &lt;savepoint&gt; = 그 지점 이후만 취소, ROLLBACK = 전체 취소, COMMIT = 종료·영구 반영. Oracle에서 DDL 실행 → 트랜잭션 자동 종료. 실습 최종 결과 = bookname 'Database'로 커밋.</div>
+<div class="exam"><strong>시험 포인트</strong> SAVEPOINT = 트랜잭션 안의 중간 지점 저장, ROLLBACK TO &lt;savepoint&gt; = 그 지점 이후만 취소, ROLLBACK = 전체 취소, COMMIT = 종료·영구 반영. Oracle에서 DDL 실행 → 트랜잭션 자동 종료.<br>실습 최종 결과 = bookname 'Database'로 커밋.</div>
 
 <h3>20-5 트랜잭션의 스케줄</h3>
 <p>여러 트랜잭션을 동시에 실행할 때 연산들이 실제로 실행되는 순서를 <span class="k">스케줄(schedule)</span>이라고 한다(p.25~26). 동시성 문제를 따지려면 먼저 이 순서를 정확히 적을 수 있어야 한다.</p>
@@ -12408,8 +12408,8 @@ Commit complete.</code></pre>
 <tr><td><span class="k">전체 순서</span>(total ordering)</td><td>S의 어떤 두 연산을 골라도 하나가 반드시 다른 하나보다 먼저 일어남</td></tr>
 <tr><td><span class="k">부분 순서</span>(partial ordering)</td><td>시스템이 일부 연산 사이의 시간 순서를 정하지 않을 때 사용</td></tr>
 </table></div>
-<div class="ex"><p>T1과 T2의 연산을 한 줄로 세우는 방법은 아주 많고, 그중 특정한 순서 하나가 스케줄이다. 교수님은 순서가 딱 정해져 있어 바꿀 수 없는 것이 전체 순서, 순서를 바꿀 수 있는 연산이 있는 것이 부분 순서라고 풀어 설명했다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 스케줄 = 동시 트랜잭션 연산들의 실행 순서. 전체 순서 = 모든 두 연산의 선후가 정해짐, 부분 순서 = 일부 연산의 선후가 정해지지 않음(교수님이 짚은 부분).</div>
+<div class="ex"><p>T1과 T2의 연산을 한 줄로 세우는 방법은 아주 많고, 그중 특정한 순서 하나가 스케줄이다.<br>교수님은 순서가 딱 정해져 있어 바꿀 수 없는 것이 전체 순서, 순서를 바꿀 수 있는 연산이 있는 것이 부분 순서라고 풀어 설명했다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 스케줄 = 동시 트랜잭션 연산들의 실행 순서.<br>전체 순서 = 모든 두 연산의 선후가 정해짐, 부분 순서 = 일부 연산의 선후가 정해지지 않음(교수님이 짚은 부분).</div>
 
 <h3>20-5 직렬 스케줄</h3>
 <p>한 트랜잭션의 연산이 다른 트랜잭션의 연산과 섞이지 않고 연달아 실행되는 스케줄을 <span class="k">직렬 스케줄(serial schedule)</span>이라고 한다(p.27). 직렬 스케줄은 항상 옳지만, 실제 시스템에서 그대로 쓰기는 어렵다.</p>
@@ -12421,7 +12421,7 @@ Commit complete.</code></pre>
 <li>문제점 ② 다른 트랜잭션이 끝날 때까지 기다려야 함 → 실제로는 받아들일 수 없음</li>
 </ul>
 <p>그래서 직렬 스케줄과 "동등한(equivalent)" 스케줄이 무엇인지 정하고, 그런 스케줄은 섞여 실행되도록 허용하는 방법을 쓴다(p.27). 다만 어떤 스케줄이 직렬 스케줄과 동등한지 판단하기는 쉽지 않다.</p>
-<div class="ex"><p>트랜잭션이 T1, T2 두 개라면 직렬 스케줄은 T1을 모두 실행한 뒤 T2를 실행하는 것과, T2를 모두 실행한 뒤 T1을 실행하는 것 두 가지뿐이다. 교수님은 이 두 경우가 모두 직렬이라고 강조했다.</p></div>
+<div class="ex"><p>트랜잭션이 T1, T2 두 개라면 직렬 스케줄은 T1을 모두 실행한 뒤 T2를 실행하는 것과, T2를 모두 실행한 뒤 T1을 실행하는 것 두 가지뿐이다.<br>교수님은 이 두 경우가 모두 직렬이라고 강조했다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> 직렬 스케줄 = 항상 올바름, 하지만 동시성 ✘. 비직렬 스케줄 = 항상 틀린 것 ✘ → 직렬 스케줄과 동등하면(직렬가능) 올바름.</div>
 
 <h3>20-5 충돌 연산</h3>
@@ -12438,7 +12438,7 @@ Commit complete.</code></pre>
 <li>예) S: r1(X); w2(X); w1(X); r1(Y); w2(X); w1(Y); → r1(X)와 w2(X)는 읽기-쓰기 충돌, w2(X)와 w1(X)는 쓰기-쓰기 충돌</li>
 </ul>
 <p>슬라이드는 이런 충돌뿐 아니라 "그 밖의" 문제까지 해결하려면 정교한 <span class="k">동시성 제어(Concurrency Control)</span> 기법이 필요하다고 정리한다(p.28).</p>
-<div class="trap"><strong>헷갈림 주의</strong> 읽기-읽기(r1(X), r2(X)) = 충돌 ✘. 같은 트랜잭션 안의 r1(X), w1(X) = 충돌 ✘(조건 ① 위반). 세 조건 중 하나라도 빠지면 충돌 아님.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 읽기-읽기(r1(X), r2(X)) = 충돌 ✘. 같은 트랜잭션 안의 r1(X), w1(X) = 충돌 ✘(조건 ① 위반).<br>세 조건 중 하나라도 빠지면 충돌 아님.</div>
 
 <h3>20-5 충돌 연산 판정 예제</h3>
 <p>슬라이드는 T1: r1(X), w1(X), w1(Y)와 T2: r2(X), w2(X)에서 다섯 연산 쌍의 충돌 여부를 묻는다(p.29). 세 조건을 하나씩 대입하면 답이 나온다.</p>
@@ -12522,8 +12522,8 @@ Commit complete.</code></pre>
 <tr><td>C</td><td>비직렬(섞어 실행)</td><td>X = 92, Y = 93 → 직렬 결과와 다름</td></tr>
 <tr><td>D</td><td>비직렬, 직렬가능(Serializable)</td><td>X = 89, Y = 93 → 직렬 결과와 같음</td></tr>
 </table></div>
-<div class="ex"><p>올바른 X는 90 − 3 + 2 = 89이다. 스케줄 C에서는 T1과 T2가 모두 X = 90을 읽은 뒤 T1이 87을, 이어서 T2가 92를 쓴다. T1이 뺀 3이 T2의 쓰기에 덮여 사라지므로 X = 92가 된다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 스케줄 A·B(직렬) = X 89, Y 93. C = X 92(틀림), D = X 89(직렬가능). 비직렬이라도 D처럼 직렬 결과와 같으면 허용 가능.</div>
+<div class="ex"><p>올바른 X는 90 − 3 + 2 = 89이다.<br>스케줄 C에서는 T1과 T2가 모두 X = 90을 읽은 뒤 T1이 87을, 이어서 T2가 92를 쓴다. T1이 뺀 3이 T2의 쓰기에 덮여 사라지므로 X = 92가 된다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 스케줄 A·B(직렬) = X 89, Y 93. C = X 92(틀림), D = X 89(직렬가능).<br>비직렬이라도 D처럼 직렬 결과와 같으면 허용 가능.</div>
 
 <h3>20-5 갱신 손실과 더티 리드</h3>
 <p>동시성 제어가 없을 때 생기는 대표적인 문제는 네 가지이며, 첫 두 가지는 갱신 손실과 더티 리드이다(p.32~33). 둘 다 X = 90, Y = 90, N = 3, M = 2인 앞의 예제로 설명한다.</p>
@@ -12571,7 +12571,7 @@ Commit complete.</code></pre>
 <li>T1 실패 → X를 옛값으로 되돌려야 함, 그사이 T2는 임시로 틀린 값을 읽음</li>
 <li>T2는 87 + 2 = 89를 쓰고 커밋함 → T1이 없던 일이 되었으므로 올바른 값은 90 + 2 = 92</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> 갱신 손실 = 두 트랜잭션 모두 정상 진행, 한쪽의 쓰기가 덮어써짐. 더티 리드 = 한쪽이 실패(Abort)하는데 그 커밋 안 된 값을 다른 쪽이 읽음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 갱신 손실 = 두 트랜잭션 모두 정상 진행, 한쪽의 쓰기가 덮어써짐.<br>더티 리드 = 한쪽이 실패(Abort)하는데 그 커밋 안 된 값을 다른 쪽이 읽음.</div>
 
 <h3>20-5 잘못된 요약과 반복 불가능 읽기</h3>
 <p>나머지 두 문제는 집계 도중 값이 바뀌는 잘못된 요약과, 같은 값을 두 번 읽는데 결과가 달라지는 반복 불가능 읽기이다(p.34~35).</p>
@@ -12602,8 +12602,8 @@ Commit complete.</code></pre>
 </ul>
 <p><span class="k">반복 불가능 읽기(unrepeatable read)</span>는 트랜잭션 T가 같은 항목을 두 번 읽는 사이에 다른 트랜잭션 T'가 그 항목을 바꾸는 문제이다(p.35). 그래서 T는 두 번의 읽기에서 서로 다른 값을 받는다.</p>
 <p>슬라이드는 이 문제들을 해결하면서 비직렬이지만 <span class="k">직렬가능(serializable)</span>한 스케줄을 만들려면 좋은 동시성 제어가 필요하다고 정리한다(p.35).</p>
-<div class="exam"><strong>시험 포인트</strong> 동시성 제어 없이 생기는 문제 4가지 = 갱신 손실, 더티 리드(임시 갱신), 잘못된 요약(팬텀 리드), 반복 불가능 읽기. 각 문제의 상황과 이름을 짝지을 수 있어야 함.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 반복 불가능 읽기 = 같은 항목을 두 번 읽는데 값이 바뀜. 잘못된 요약 = 여러 항목 집계 도중 일부가 바뀌어 합계가 틀림(새 레코드 삽입이면 팬텀).</div>
+<div class="exam"><strong>시험 포인트</strong> 동시성 제어 없이 생기는 문제 4가지 = 갱신 손실, 더티 리드(임시 갱신), 잘못된 요약(팬텀 리드), 반복 불가능 읽기.<br>각 문제의 상황과 이름을 짝지을 수 있어야 함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 반복 불가능 읽기 = 같은 항목을 두 번 읽는데 값이 바뀜.<br>잘못된 요약 = 여러 항목 집계 도중 일부가 바뀌어 합계가 틀림(새 레코드 삽입이면 팬텀).</div>
 
 <h3>20-5 직렬가능 스케줄</h3>
 <p>같은 n개 트랜잭션의 어떤 직렬 스케줄과 동등한 스케줄을 <span class="k">직렬가능 스케줄(serializable schedule)</span>이라고 한다(p.36). 동시 실행의 이점을 살리면서도 올바름을 잃지 않는 스케줄이다.</p>
@@ -12616,7 +12616,7 @@ Commit complete.</code></pre>
 <p>슬라이드는 주의할 점(Caution)으로, 최종 결과만 같다고 동등하다고 보면 안 되는 예를 든다(p.36). S1은 X := X + 10, S2는 X := X * 1.1로 X를 갱신한다.</p>
 <pre><code>S1: read_item(X); X := X + 10;  write_item(X);
 S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
-<div class="ex"><p>X = 100이면 S1은 110, S2도 110을 만들어 결과가 같다. 하지만 X = 20이면 S1은 30, S2는 22가 되어 결과가 다르다. 이처럼 특정 초깃값에서만 결과가 같은 경우는 일반적으로 결과 동등(result equivalent)하다고 할 수 없다.</p></div>
+<div class="ex"><p>X = 100이면 S1은 110, S2도 110을 만들어 결과가 같다.<br>하지만 X = 20이면 S1은 30, S2는 22가 되어 결과가 다르다.<br>이처럼 특정 초깃값에서만 결과가 같은 경우는 일반적으로 결과 동등(result equivalent)하다고 할 수 없다.</p></div>
 <p>그림 20-14은 앞의 예제(X = 90, Y = 90, N = 3, M = 2)로 직렬 스케줄 A, 직렬가능 스케줄 D, 직렬가능하지 않은 스케줄 C의 결과를 나란히 보여 준다(p.37).</p>
 <figure class="fig" data-fig="ch20-u10-fig07">
   <p class="memo">Serializable Schedule (Cont.) — X = 90; Y = 90; N = 3; M = 2</p>
@@ -12660,7 +12660,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <li>D(Serializable) = X 89, Y 93 → A와 같음</li>
 <li>C(Non-serializable) = X 92, Y 93 → 어느 직렬 결과와도 다름</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> 직렬 스케줄 = 연산이 실제로 섞이지 않음. 직렬가능 스케줄 = 연산이 섞여 있지만 결과가 어떤 직렬 스케줄과 같음. 특정 초깃값에서만 같은 결과(X = 100) ≠ 동등.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 직렬 스케줄 = 연산이 실제로 섞이지 않음.<br>직렬가능 스케줄 = 연산이 섞여 있지만 결과가 어떤 직렬 스케줄과 같음.<br>특정 초깃값에서만 같은 결과(X = 100) ≠ 동등.</div>
 
 <h3>20-5 의존성 그래프</h3>
 <p><span class="k">의존성 그래프(dependency graph)</span>는 충돌한 연산의 실행 순서를 트랜잭션 사이의 간선으로 표시해 직렬가능성을 검사하는 도구다. <span class="k">선행 그래프(precedence graph)</span>라고도 한다(p.38).</p>
@@ -12700,8 +12700,8 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <li>Ti → Tj 간선 조건 ② 스케줄에서 Oi가 Oj보다 먼저 나타남</li>
 <li>판정 = 스케줄이 직렬가능 ⇔ 의존성 그래프가 <span class="k">비순환(acyclic)</span></li>
 </ul>
-<div class="eg"><p>충돌하는 두 연산이 있으면 먼저 실행한 트랜잭션에서 나중 트랜잭션으로 화살표를 긋는다. 화살표가 돌고 돌아 제자리로 오는 사이클이 하나라도 있으면 직렬가능하지 않다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 직렬가능 ⇔ 의존성(선행) 그래프에 사이클 없음. 간선 방향 = 충돌 연산 중 먼저 나온 쪽 → 나중 쪽.</div>
+<div class="eg"><p>충돌하는 두 연산이 있으면 먼저 실행한 트랜잭션에서 나중 트랜잭션으로 화살표를 긋는다.<br>화살표가 돌고 돌아 제자리로 오는 사이클이 하나라도 있으면 직렬가능하지 않다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 직렬가능 ⇔ 의존성(선행) 그래프에 사이클 없음.<br>간선 방향 = 충돌 연산 중 먼저 나온 쪽 → 나중 쪽.</div>
 
 <h3>20-5 의존성 그래프 예제</h3>
 <p>슬라이드는 A와 B 두 항목을 쓰는 T1, T2의 섞인 스케줄로 의존성 그래프를 그리고, 결과를 직접 계산해 확인한다(p.39~40).</p>
@@ -12775,7 +12775,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <tr><td>섞인 스케줄</td><td>2×(A + 10) = 2A + 20 → (1)과 같음</td><td>3B + 20 → (2)와 같음</td></tr>
 </table></div>
 <p>A는 T1 → T2 순서의 결과, B는 T2 → T1 순서의 결과가 되어 어느 직렬 스케줄과도 같지 않다(p.40). 그래프의 사이클이 실제로 직렬과 다른 결과로 나타난 것이다.</p>
-<div class="ex"><p>A = 10, B = 10이라고 하면 T1 → T2는 (40, 90), T2 → T1은 (30, 50)이지만 섞인 스케줄은 (40, 50)이 된다. 교수님은 직렬가능하지 않다는 것은 직렬과 다른 결과가 나온다는 의미라고 강조했다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>A = 10, B = 10이라고 하면 T1 → T2는 (40, 90), T2 → T1은 (30, 50)이지만 섞인 스케줄은 (40, 50)이 된다.<br>교수님은 직렬가능하지 않다는 것은 직렬과 다른 결과가 나온다는 의미라고 강조했다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 섞인 스케줄 결과 = A는 2A + 20(T1 → T2), B는 3B + 20(T2 → T1) → 어느 직렬 결과와도 다름 = 사이클 ⇒ 직렬가능 ✘.</div>
 
 <h3>20-5 직렬가능성 보장과 2PL 개요</h3>
@@ -12855,7 +12855,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <li>T2에 Granted (T2 → A) → T2가 R(A), W(A) 실행</li>
 <li>T2의 UNLOCK(A) → Released (T2 → A)</li>
 </ol>
-<div class="ex"><p>잠금은 화장실 열쇠와 비슷하다. 열쇠를 가진 사람만 들어갈 수 있고, 다음 사람은 앞사람이 열쇠를 돌려줄 때까지 기다린다. 여기서 열쇠를 나눠 주고 돌려받는 역할이 잠금 관리자이다.</p></div>
+<div class="ex"><p>잠금은 화장실 열쇠와 비슷하다.<br>열쇠를 가진 사람만 들어갈 수 있고, 다음 사람은 앞사람이 열쇠를 돌려줄 때까지 기다린다.<br>여기서 열쇠를 나눠 주고 돌려받는 역할이 잠금 관리자이다.</p></div>
 
 <h3>20-5 기본 잠금 종류</h3>
 <p>잠금은 읽기용과 쓰기용으로 나뉜다. 같은 항목에 두 잠금을 동시에 걸 수 있는 조합은 <span class="k">호환성 행렬(Compatibility Matrix)</span>에서 확인한다(p.44).</p>
@@ -13036,8 +13036,8 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
   </svg>
   <figcaption><b>그림 20-22</b> 2PL 위반 = 축소 단계 이후 잠금 재획득 (해골 표시, 수치 없는 개념도)</figcaption>
 </figure>
-<div class="eg"><p>2PL의 규칙은 한 줄이다. 잠금을 하나라도 놓았으면 그 뒤로는 새 잠금을 얻을 수 없다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 2PL = 확장 단계(잠금 획득만) → 축소 단계(잠금 해제만). 확장 단계가 끝난 뒤 잠금 획득 ✘. 실행할 질의를 미리 알 필요 없음(at runtime).</div>
+<div class="eg"><p>2PL의 규칙은 한 줄이다.<br>잠금을 하나라도 놓았으면 그 뒤로는 새 잠금을 얻을 수 없다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 2PL = 확장 단계(잠금 획득만) → 축소 단계(잠금 해제만).<br>확장 단계가 끝난 뒤 잠금 획득 ✘. 실행할 질의를 미리 알 필요 없음(at runtime).</div>
 
 <h3>20-5 2PL을 사용한 실행</h3>
 <p>2PL을 따르면 T1은 A를 다 쓰기 전까지 잠금을 놓지 않으므로, p.46처럼 중간에 T2가 끼어들 수 없다(p.51).</p>
@@ -13185,7 +13185,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <tr><td>T1 → T2(올바른 결과)</td><td>50</td><td>80</td></tr>
 <tr><td>T2 → T1(올바른 결과)</td><td>70</td><td>50</td></tr>
 </table></div>
-<div class="ex"><p>T1은 Y = 30을 읽어 두고 잠금을 푼다. 그사이 T2가 X = 20을 읽고 Y = 20 + 30 = 50을 쓴다. 다시 T1이 X = 20 + 30 = 50을 쓰는데, 이때 쓴 Y는 T2가 바꾸기 전의 옛값 30이다. 결국 (50, 50)이 되어 두 직렬 결과 어디에도 맞지 않는다.</p></div>
+<div class="ex"><p>T1은 Y = 30을 읽어 두고 잠금을 푼다.<br>그사이 T2가 X = 20을 읽고 Y = 20 + 30 = 50을 쓴다.<br>다시 T1이 X = 20 + 30 = 50을 쓰는데, 이때 쓴 Y는 T2가 바꾸기 전의 옛값 30이다.<br>결국 (50, 50)이 되어 두 직렬 결과 어디에도 맞지 않는다.</p></div>
 <p>슬라이드는 이 비직렬가능 스케줄을 직렬가능하게 만드는 방법으로 "2PL을 따르라(Follow 2PL!)"고 답한다(p.53).</p>
 
 <h3>20-5 2PL과 교착상태</h3>
@@ -13278,7 +13278,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 </ul>
 <p class="memo">p.55 표에서 T2'의 연산은 T1'의 unlock(Y) 위쪽에 그려져 있지만, 실제로는 Wait 화살표가 가리키는 대로 T1'의 unlock(X) 뒤에 실행된다. 또 슬라이드 상자의 T1, T2는 T1', T2'를 가리킨다.</p>
 <div class="exam"><strong>시험 포인트</strong> 2PL을 따르지 않음 → (50, 50) 틀린 결과. 2PL을 따름 → 직렬가능 보장, (50, 80) = T1' → T2'. 단 2PL에서도 교착상태 발생 가능.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 교착상태 = 서로 상대가 가진 잠금을 기다려 둘 다 멈춤. 기아 = 한 트랜잭션만 계속 잠금을 얻지 못하고 기다림. 2PL이 막는 것 = 직렬가능하지 않은 스케줄이지 교착상태가 아님.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 교착상태 = 서로 상대가 가진 잠금을 기다려 둘 다 멈춤.<br>기아 = 한 트랜잭션만 계속 잠금을 얻지 못하고 기다림. 2PL이 막는 것 = 직렬가능하지 않은 스케줄이지 교착상태가 아님.</div>
 
 <h3>20-5 그 밖의 동시성 제어 프로토콜</h3>
 <p>2PL 말고도 직렬가능성을 보장하는 동시성 제어 프로토콜이 여럿 있다(p.56). 슬라이드는 네 가지를 소개한다.</p>
@@ -13289,7 +13289,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <tr><td><span class="k">다중 버전 동시성 제어</span>(MVCC)</td><td>데이터 항목의 여러 버전을 유지</td></tr>
 <tr><td><span class="k">낙관적 프로토콜</span>(Optimistic)</td><td>트랜잭션이 끝난 뒤, 커밋을 허락하기 전에 직렬가능성 위반 여부를 검사</td></tr>
 </table></div>
-<div class="trap"><strong>헷갈림 주의</strong> 2PL = 실행 중 잠금으로 미리 막음. 낙관적 프로토콜 = 일단 실행하고 커밋 직전에 위반 검사.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 2PL = 실행 중 잠금으로 미리 막음.<br>낙관적 프로토콜 = 일단 실행하고 커밋 직전에 위반 검사.</div>
 
 <h3>20-6 SQL의 트랜잭션 지원</h3>
 <p>SQL은 트랜잭션의 끝과 <span class="k">격리 수준(isolation level)</span>을 문장으로 지정하게 한다(p.57~58). 시작 문장은 따로 없는 것이 일반적이다.</p>
@@ -13303,7 +13303,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 </ul>
 <p>실습에서는 이 문법을 <code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;</code>처럼 SET TRANSACTION 문에 붙여 쓴다(lab p.16).</p>
 <p class="memo">p.58의 "Can by specified"는 "Can be specified"의 오타이다.</p>
-<div class="ex"><p>교수님은 격리를 엄격하게 할수록 결과의 올바름에는 좋지만, 가능한 스케줄의 범위가 제한되어 동시에 실행할 수 있는 연산이 줄고 성능이 떨어진다고 강조했다. 그래서 그만큼 엄격한 격리가 필요하지 않으면 낮은 수준을 고를 수 있다.</p></div>
+<div class="ex"><p>교수님은 격리를 엄격하게 할수록 결과의 올바름에는 좋지만, 가능한 스케줄의 범위가 제한되어 동시에 실행할 수 있는 연산이 줄고 성능이 떨어진다고 강조했다.<br>그래서 그만큼 엄격한 격리가 필요하지 않으면 낮은 수준을 고를 수 있다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> SQL 트랜잭션 = 시작 문장 없음, 끝은 COMMIT | ROLLBACK. 격리 수준 4가지 = READ UNCOMMITTED, READ COMMITTED(Oracle 기본), REPEATABLE READ, SERIALIZABLE(대부분 DBMS 기본).</div>
 
 <h3>20-6 직렬가능성 위반 현상</h3>
@@ -13314,7 +13314,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 <tr><td><span class="k">반복 불가능 읽기</span>(Nonrepeatable read)</td><td>T1이 테이블의 값을 읽은 뒤 T2가 그 값을 갱신 → T1이 다시 읽으면 다른 값이 보임</td></tr>
 <tr><td><span class="k">팬텀</span>(Phantoms)</td><td>T1이 WHERE 조건으로 행 집합을 읽은 뒤 T2가 조건에 맞는 새 레코드를 삽입 → T1이 다시 읽으면 처음에 없던 새 레코드(팬텀)가 보일 수 있음</td></tr>
 </table></div>
-<div class="trap"><strong>헷갈림 주의</strong> 반복 불가능 읽기 = 이미 있던 값이 바뀜(UPDATE). 팬텀 = 조건에 맞는 행이 새로 생김(INSERT).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 반복 불가능 읽기 = 이미 있던 값이 바뀜(UPDATE).<br>팬텀 = 조건에 맞는 행이 새로 생김(INSERT).</div>
 
 <h3>20-6 격리 수준별 위반</h3>
 <p>격리 수준마다 차단하는 위반의 범위가 다르다. 아래 표에서 각 SQL 격리 수준이 더티 리드, 반복 불가능 읽기, 팬텀 중 무엇을 차단하는지 확인할 수 있다(p.60).</p>
@@ -13348,7 +13348,7 @@ S2: read_item(X); X := X * 1.1; write_item (X);</code></pre>
 </table></div>
 <p>슬라이드는 "격리 수준을 높이면 문제가 없는가?"라고 묻는다(p.60). 위반은 줄지만 동시에 실행할 수 있는 스케줄이 제한되어 동시성(성능)이 떨어진다는 것이 답이다(p.61).</p>
 <div class="eg"><p>격리 수준 이름이 곧 막아 주는 범위이다. READ COMMITTED는 커밋된 것만 읽어 더티 리드를 막고, REPEATABLE READ는 반복 읽기를 보장해 반복 불가능 읽기까지 막는다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 표 암기 = 위에서부터 Yes 개수 3·2·1·0. READ COMMITTED → 더티 리드만 막음, REPEATABLE READ → 팬텀만 남음, SERIALIZABLE → 셋 다 막음. 높은 수준 = 문제 적음, 동시성 낮음.</div>
+<div class="exam"><strong>시험 포인트</strong> 표 암기 = 위에서부터 Yes 개수 3·2·1·0. READ COMMITTED → 더티 리드만 막음, REPEATABLE READ → 팬텀만 남음, SERIALIZABLE → 셋 다 막음.<br>높은 수준 = 문제 적음, 동시성 낮음.</div>
 
 <h3>20-6 실습: 격리 수준과 동시성 문제</h3>
 <p>8강 실습(comp332-lecture-08-lab.pdf)의 뒷부분(lab p.13~23)은 Oracle SQL Developer에서 두 연결 T1, T2를 열고 격리 수준에 따라 동시성 문제가 생기는지 직접 확인한다. 목표는 반복 불가능 읽기와 이중 예약(double booking)을 재현하고 해결하는 것이다.</p>
@@ -13487,7 +13487,7 @@ CUSTOMERID     ROOMID BOOKINGDA
 <li>잠금이 풀린 뒤 최신 정보를 읽음 → 빈 방 없음(no rows selected) → 이중 예약 ✘</li>
 <li>교수님 설명 = 필요 없는 곳에 FOR UPDATE를 쓰면 동시 SELECT가 제한되어 성능 저하, 정확성이 꼭 필요할 때만 사용</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> Oracle 기본 = READ COMMITTED, READ UNCOMMITTED 지원 ✘. READ COMMITTED → 반복 불가능 읽기·이중 예약 발생. 해결 = SERIALIZABLE(ORA-08177로 T2 중단) 또는 SELECT … FOR UPDATE(배타 잠금, T2는 no rows selected).</div>
+<div class="exam"><strong>시험 포인트</strong> Oracle 기본 = READ COMMITTED, READ UNCOMMITTED 지원 ✘. READ COMMITTED → 반복 불가능 읽기·이중 예약 발생.<br>해결 = SERIALIZABLE(ORA-08177로 T2 중단) 또는 SELECT … FOR UPDATE(배타 잠금, T2는 no rows selected).</div>
 
 <h3>20-6 20장 정리</h3>
 <p>슬라이드의 마지막 요약(Takeaways)은 20장 전체의 핵심을 다시 묶는다(p.61). 마지막 쪽은 질문(Questions?) 안내이다(p.62).</p>
@@ -13499,7 +13499,7 @@ CUSTOMERID     ROOMID BOOKINGDA
 <li>동시성 제어가 잘 안 되면 = 갱신 손실, 더티 리드, 팬텀 리드, 반복 불가능 읽기 발생 가능</li>
 <li>해결 = DBMS가 여러 격리 수준 제공, 수준이 높을수록 동시성은 낮고 문제는 적음</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 격리 수준 ↑ → 동시성 ↓, 문제 ↓(트레이드오프). 직렬가능성 = 동시성 제어 알고리즘(예) 2PL)으로 보장.</div>
+<div class="exam"><strong>시험 포인트</strong> 격리 수준 ↑ → 동시성 ↓, 문제 ↓(트레이드오프).<br>직렬가능성 = 동시성 제어 알고리즘(예) 2PL)으로 보장.</div>
 </section>
 
 <section id="quiz">

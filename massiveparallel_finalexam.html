@@ -973,7 +973,7 @@ figure.fig[data-fig="ch10-u06-fig06"] svg{min-width:520px}
 
 <section id="ch09">
 <h2><span class="n">09</span>행렬 곱하기, 빠른 수학, 제어 흐름</h2>
-<div class="sum"><b class="t">한 줄 요약</b>행렬 곱하기·메모리별 속도·warp 분기를 다룸. 행렬 곱은 global memory 구현을 shared memory tile 구현으로 개선하고, sinf 대신 __sinf(fast math)로 81.541 → 9.415 msec. warp 안 분기는 모든 path를 순차 수행하므로 분기·stride를 줄이는 배치가 핵심.</div>
+<div class="sum"><b class="t">한 줄 요약</b>행렬 곱하기·메모리별 속도·warp 분기를 다룸.<br>행렬 곱은 global memory 구현을 shared memory tile 구현으로 개선하고, sinf 대신 __sinf(fast math)로 81.541 → 9.415 msec. warp 안 분기는 모든 path를 순차 수행하므로 분기·stride를 줄이는 배치가 핵심.</div>
 <h3>09-1 행렬 곱하기와 내적</h3>
 <p>9주차 첫 강의는 지난 시간의 행렬 전치(matrix transpose)에 이어 <span class="k">행렬 곱하기</span>(matrix multiplication)를 다룬다. 먼저 CPU로 느린 기본 구현과 캐시를 살린 outer-k 구현을 보고, 이어서 CUDA global memory 구현과 tiled approach로 속도를 높여 간다.</p>
 <p>강의에서는 단순하게 하려고 두 행렬을 모두 N×N <span class="k">정방 행렬</span>(square matrix)로 가정한다. 그림 9-1은 4×4 행렬 A, B를 곱해 C를 얻는 식을 원소 표기로 나타낸다.</p>
@@ -992,8 +992,8 @@ figure.fig[data-fig="ch10-u06-fig06"] svg{min-width:520px}
 <li>시그마(Σ) = C 코드의 for loop 한 개. <code>sum</code>을 0.0에서 시작해 곱을 더한 뒤 마지막에 <code>c[i][j]</code>에 저장</li>
 <li>이 계산을 C의 모든 원소 (y,x)마다 반복 → 전체는 <span class="k">3중 for loop</span></li>
 </ul>
-<div class="ex"><p>2×2 예로 확인하면 A = [[1, 2], [3, 4]], B = [[5, 6], [7, 8]]일 때 c<sub>10</sub>은 A의 1행 [3, 4]와 B의 0열 [5, 7]의 내적이므로 3·5 + 4·7 = 43이다. 같은 방식으로 C = [[19, 22], [43, 50]]이 된다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> c<sub>ij</sub> = A의 i행 · B의 j열의 내적 = Σ a<sub>ik</sub> b<sub>kj</sub>(k = 0 ~ n−1). 원소 하나에 for loop 1개, 원소 (y,x) 전체에 2개 → 합쳐서 3중 for loop.</div>
+<div class="ex"><p>2×2 예로 확인하면 A = [[1, 2], [3, 4]], B = [[5, 6], [7, 8]]일 때 c<sub>10</sub>은 A의 1행 [3, 4]와 B의 0열 [5, 7]의 내적이므로 3·5 + 4·7 = 43이다.<br>같은 방식으로 C = [[19, 22], [43, 50]]이 된다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> c<sub>ij</sub> = A의 i행 · B의 j열의 내적 = Σ a<sub>ik</sub> b<sub>kj</sub>(k = 0 ~ n−1).<br>원소 하나에 for loop 1개, 원소 (y,x) 전체에 2개 → 합쳐서 3중 for loop.</div>
 
 <h3>09-1 3중 for loop CPU 구현</h3>
 <p>배포 소스 mat-mul.cu는 행렬 곱하기를 먼저 CPU로 그대로 구현한다. 원소 하나를 계산하는 CPU 커널 함수와, 그 함수를 모든 (r, c) 위치에서 부르는 main 함수의 2중 for loop로 나뉜다.</p>
@@ -1034,7 +1034,7 @@ figure.fig[data-fig="ch10-u06-fig06"] svg{min-width:520px}
     steady_clock::time_point end = steady_clock::now();
     <span class="kw">long long</span> elapsed_usec = duration_cast&lt;microseconds&gt;(end - start).count();</pre>
 <p>시간은 <code>steady_clock</code>으로 앞뒤 시각을 잰 뒤 마이크로초(usec) 단위로 바꾸고, 출력할 때 1000.0으로 나눠 msec로 보여 준다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 이 강의의 "CPU 커널 함수"는 <code>__host__</code> 함수로, GPU에서 도는 CUDA 커널이 아님. 원소 하나(y, x)만 계산하는 함수 → 반복 2개는 main에, 반복 1개(k)는 커널 안에 있음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 이 강의의 "CPU 커널 함수"는 <code>__host__</code> 함수로, GPU에서 도는 CUDA 커널이 아님.<br>원소 하나(y, x)만 계산하는 함수 → 반복 2개는 main에, 반복 1개(k)는 커널 안에 있음.</div>
 
 <h3>09-1 naive 구현의 실행 결과</h3>
 <p>5,000×5,000 행렬에 대해 3중 for loop CPU 구현을 실행하면 시간이 매우 오래 걸린다. 곱셈 횟수가 N×N×N이므로 알고리즘 자체가 <span class="k">O(n³)</span>이기 때문이다.</p>
@@ -1120,7 +1120,7 @@ RMS error = 0.000069</pre>
     <span class="kw">for</span> (<span class="kw">int</span> y = 0; y &lt; N; ++y) {
         <span class="kw">for</span> (<span class="kw">int</span> x = 0; x &lt; N; ++x) {</pre>
 <p>슬라이드가 밝힌 목적은 "<b>B 행렬이 cache에 오래 머물도록</b>" 하는 것이다. 캐시는 한 번 가져온 메모리를 오래 다시 쓸수록 빨라지므로, 같은 데이터를 반복해서 쓰는 순서로 loop를 바꾸면 된다.</p>
-<div class="ex"><p>k를 하나 고정하면 B의 k행(5,000개 float = 20,000바이트)만 계속 쓰이고, 가장 안쪽 x loop는 B[k][x]와 C[y][x]를 한 행 안에서 차례로 읽는다. naive 구현은 원소 하나마다 B를 k 방향, 즉 N칸씩 건너뛰며 읽으므로 캐시에 올린 데이터를 금방 버리게 된다. 이 설명은 슬라이드의 "B 행렬이 cache에 오래 머물도록"을 코드 순서로 풀어 본 것이다.</p></div>
+<div class="ex"><p>k를 하나 고정하면 B의 k행(5,000개 float = 20,000바이트)만 계속 쓰이고, 가장 안쪽 x loop는 B[k][x]와 C[y][x]를 한 행 안에서 차례로 읽는다. naive 구현은 원소 하나마다 B를 k 방향, 즉 N칸씩 건너뛰며 읽으므로 캐시에 올린 데이터를 금방 버리게 된다.<br>이 설명은 슬라이드의 "B 행렬이 cache에 오래 머물도록"을 코드 순서로 풀어 본 것이다.</p></div>
 <p>아래 코드는 outer-k CPU 커널이다. 원소 하나가 아니라 <b>행렬 전체</b>를 한 번에 계산하므로 3중 for loop가 함수 안에 모두 들어 있다.</p>
 <pre><span class="c">// CPU kernel function</span>
 <span class="kw">__host__ void</span> kernel_cpu_mat_mul_outerK(<span class="kw">float</span>* C, <span class="kw">const float</span>* A, <span class="kw">const float</span>* B, <span class="kw">int</span> N) {
@@ -1184,7 +1184,7 @@ RMS error = 0.000069</pre>
 <li>해당 함수: <code>malloc()</code>, <code>cudaMalloc()</code>, <code>cudaMallocPitch()</code>, <code>cudaMalloc3D()</code> …</li>
 <li>할당 직후 내용 = 이전에 남아 있던 쓰레기 값 → 0이 필요하면 memset으로 직접 지우기</li>
 </ul>
-<div class="ex"><p>4바이트 int 배열에 <code>memset(p, 1, …)</code>을 하면 원소마다 바이트 네 개가 모두 0x01이 되어 값은 1이 아니라 0x01010101 = 16,843,009가 된다. float라면 약 2.37×10<sup>−38</sup>이라는 엉뚱한 값이 된다. 그래서 memset은 주로 value에 0을 넣어 메모리를 깨끗이 지우는 용도로 쓴다.</p></div>
+<div class="ex"><p>4바이트 int 배열에 <code>memset(p, 1, …)</code>을 하면 원소마다 바이트 네 개가 모두 0x01이 되어 값은 1이 아니라 0x01010101 = 16,843,009가 된다. float라면 약 2.37×10<sup>−38</sup>이라는 엉뚱한 값이 된다.<br>그래서 memset은 주로 value에 0을 넣어 메모리를 깨끗이 지우는 용도로 쓴다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> memset의 value는 원소 값이 아니라 <b>바이트마다</b> 넣는 값. 0으로 지우기 ✔, int·float 배열을 1이나 1.0f로 채우기 ✘. count도 원소 수가 아니라 바이트 수 → <code>N * N * sizeof(float)</code>.</div>
 
 <h3>09-1 outer-k 실행 결과</h3>
@@ -1232,7 +1232,7 @@ RMS error = 0.000069</pre></div>
 <li>ROCm 장비: 약 703초 → 약 58초, 10배 이상 빨라짐</li>
 <li>같은 화면의 GPU kernel 시간 30.558 msec와 getRMS 줄(<code>RMS error = 0.000069</code>)은 GPU 구현의 결과로, 다음 내용에서 다룸</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> outer-k 효과(5,000×5,000, CPU) = CUDA 장비 80,313.766 → 19,297.803 msec(약 4배), ROCm 장비 703,071.875 → 57,866.020 msec(약 12배). 계산량은 같고 cache 사용만 달라짐 → cache 활용이 중요함.</div>
+<div class="exam"><strong>시험 포인트</strong> outer-k 효과(5,000×5,000, CPU) = CUDA 장비 80,313.766 → 19,297.803 msec(약 4배), ROCm 장비 703,071.875 → 57,866.020 msec(약 12배).<br>계산량은 같고 cache 사용만 달라짐 → cache 활용이 중요함.</div>
 
 <h3>09-1 global memory 구현의 grid 설계</h3>
 <p>행렬 곱 C = A·B를 CUDA로 옮기는 첫 단계는 세 행렬을 모두 <span class="k">전역 메모리</span>(global memory)에 두고 계산하는 것이다. CPU에서 하던 계산을 그대로 GPU 스레드에 나눠 주는 가장 기본적인 구현이다.</p>
@@ -1440,7 +1440,7 @@ RMS error = 0.000069</pre></div>
 <li>A[gy][k] → <code>gy * stride + k</code>, B[k][gx] → <code>k * stride + gx</code>, C[gy][gx] → <code>gy * stride + gx</code></li>
 <li>안쪽 k 루프는 CPU의 3중 for loop에서 가장 안쪽 루프와 같음</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> pitched matrix의 2D 인덱스 = <code>row * stride + col</code> (N ✘). A는 행 고정·k 증가, B는 k 증가·열 고정. 범위 검사 <code>gy &lt; N &amp;&amp; gx &lt; N</code> 필요 (grid가 N보다 큼).</div>
+<div class="exam"><strong>시험 포인트</strong> pitched matrix의 2D 인덱스 = <code>row * stride + col</code> (N ✘). A는 행 고정·k 증가, B는 k 증가·열 고정.<br>범위 검사 <code>gy &lt; N &amp;&amp; gx &lt; N</code> 필요 (grid가 N보다 큼).</div>
 
 <h3>09-1 mat-mul.cu main과 getRMS 검증</h3>
 <p>main 함수는 kernel 실행 설정을 미리 계산하고, pitched matrix를 할당한 뒤 kernel을 launch한다. 계산이 끝나면 GPU 결과를 호스트로 가져와 CPU 결과와 비교한다.</p>
@@ -1483,8 +1483,8 @@ RMS error = 0.000069</pre></div>
 <li>이론상 0.0이어야 하지만 float 계산 오차가 있으므로 0.0 부근이면 정상</li>
 </ul>
 <p class="memo">슬라이드의 식은 <code>root( sum(A[i] – B[i]) / size )</code>로 제곱이 빠져 있다. root-mean-square라는 이름대로 차이를 제곱한 뒤 평균을 내고 제곱근을 취하는 것이 맞다.</p>
-<div class="ex"><p>교수님은 RMS error가 0.00006처럼 0.0 부근이면 CPU와 GPU가 같은 계산을 한 것이고, 0.3처럼 큰 값이 나오면 구현에 버그가 있는 것이라고 설명했다. 수천 개의 곱을 더하는 동안 float 반올림 오차가 쌓이므로 완전히 0이 되지는 않는다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> <code>matC</code> = CPU 결과, <code>matCC</code> = GPU 결과 (devMatC에서 복사). 결과가 같은지는 <code>==</code> 비교가 아니라 getRMS의 RMS error가 0.0 부근인지로 판단.</div>
+<div class="ex"><p>교수님은 RMS error가 0.00006처럼 0.0 부근이면 CPU와 GPU가 같은 계산을 한 것이고, 0.3처럼 큰 값이 나오면 구현에 버그가 있는 것이라고 설명했다.<br>수천 개의 곱을 더하는 동안 float 반올림 오차가 쌓이므로 완전히 0이 되지는 않는다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>matC</code> = CPU 결과, <code>matCC</code> = GPU 결과 (devMatC에서 복사).<br>결과가 같은지는 <code>==</code> 비교가 아니라 getRMS의 RMS error가 0.0 부근인지로 판단.</div>
 
 <h3>09-1 global memory 실행 결과</h3>
 <p>global memory 구현을 5,000 × 5,000 행렬로 실행하면 CPU 구현보다 수십~수천 배 빨라진다. CUDA를 쓰는 가장 큰 이유 중 하나가 이렇게 행렬 연산이 빨라지기 때문이다.</p>
@@ -1562,7 +1562,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <li><code>device pitch = 20480 (byte), device stride = 5120</code> = 디바이스 행 끝에 120개 원소만큼 여백</li>
 <li><code>getRMS: max_err = 0.000488</code>, <code>RMS error = 0.000069</code> → 정상</li>
 </ul>
-<div class="ex"><p>CUDA에서 CPU 80,313.766 msec를 GPU global 41.653 msec로 나누면 약 1,928배, outer-k 19,297.803 msec와 비교해도 약 463배 빠르다. 교수님은 공학 계산과 AI 학습의 마지막 단계가 대부분 행렬 곱이라서, 이 연산이 빨라진 것이 병렬 처리로 여러 계산이 빨라진 이유라고 설명했다.</p></div>
+<div class="ex"><p>CUDA에서 CPU 80,313.766 msec를 GPU global 41.653 msec로 나누면 약 1,928배, outer-k 19,297.803 msec와 비교해도 약 463배 빠르다.<br>교수님은 공학 계산과 AI 학습의 마지막 단계가 대부분 행렬 곱이라서, 이 연산이 빨라진 것이 병렬 처리로 여러 계산이 빨라진 이유라고 설명했다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> total thr(5,024) ≠ N(5,000) ≠ device stride(5,120). thread 수 = grid × block으로 올림된 값, stride = pitch ÷ 4 byte로 메모리 여백까지 포함한 값.</div>
 
 <h3>09-1 tiled approach</h3>
@@ -1594,7 +1594,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <li>C의 한 행에 놓인 32개 thread = a warp</li>
 </ul>
 <p>코드에서는 <code>s_B[threadIdx.y][threadIdx.x] = B[(tile * TILE_WIDTH + threadIdx.y) * stride + gx]</code>로 적재한다. threadIdx.x가 1씩 늘면 gx도 1씩 늘어 같은 행의 이웃 원소를 읽게 된다.</p>
-<div class="exam"><strong>시험 포인트</strong> tile 적재는 A·B 모두 row-major가 빠름 (warp 단위 연속 접근). 계산은 s_A[ty][k]의 row × s_B[k][tx]의 column. 적재와 계산 사이에 <code>__syncthreads()</code> 필수.</div>
+<div class="exam"><strong>시험 포인트</strong> tile 적재는 A·B 모두 row-major가 빠름 (warp 단위 연속 접근).<br>계산은 s_A[ty][k]의 row × s_B[k][tx]의 column. 적재와 계산 사이에 <code>__syncthreads()</code> 필수.</div>
 
 <h3>09-1 TILE_WIDTH와 일반적인 matrix 크기</h3>
 <p>기본 kernel은 tile 크기를 정해 놓고 개발한다. 이때 행렬 크기가 tile 크기의 배수가 아니면 끝부분 처리가 문제가 된다.</p>
@@ -1655,7 +1655,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <li>두 번째 <code>__syncthreads()</code> = 모든 thread가 계산을 마친 뒤 다음 tile로 덮어씀</li>
 <li>안쪽 k 루프 = TILE_WIDTH(32)번만 반복, tile 수만큼 바깥 루프 반복</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> zero-pad kernel에는 <code>gy &lt; N</code> 같은 범위 검사가 없음. 바깥 영역이 0.0이고 메모리도 stride × stride로 넉넉하게 잡았기 때문에 가능. 두 번째 <code>__syncthreads()</code>를 빼면 계산 중인 tile을 다음 tile이 덮어쓸 수 있음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> zero-pad kernel에는 <code>gy &lt; N</code> 같은 범위 검사가 없음.<br>바깥 영역이 0.0이고 메모리도 stride × stride로 넉넉하게 잡았기 때문에 가능.<br>두 번째 <code>__syncthreads()</code>를 빼면 계산 중인 tile을 다음 tile이 덮어쓸 수 있음.</div>
 
 <h3>09-1 zero-padding 메모리 준비와 실행 결과</h3>
 <p>zero-padding kernel이 바르게 동작하려면 main에서 메모리를 정사각형으로 크게 잡고 0으로 지워 두어야 한다. 이전 global memory 구현과 달라진 곳은 할당 크기와 clear 단계이다.</p>
@@ -1824,7 +1824,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <li>C 저장 = <code>gy &lt; N &amp;&amp; gx &lt; N</code>인 thread만</li>
 <li><code>__syncthreads()</code>는 if 밖에 있어 block의 모든 thread가 도달함</li>
 </ul>
-<div class="ex"><p>N = 5,000, TILE_WIDTH = 32이면 NTILES = (5000 + 31) / 32 = 157이다. 앞쪽 156개 tile은 nelem = 32이고, 마지막 tile은 nelem = 5000 − 156 × 32 = 8이라서 32개 중 8개 값만 적재하고 곱한다.</p></div>
+<div class="ex"><p>N = 5,000, TILE_WIDTH = 32이면 NTILES = (5000 + 31) / 32 = 157이다.<br>앞쪽 156개 tile은 nelem = 32이고, 마지막 tile은 nelem = 5000 − 156 × 32 = 8이라서 32개 중 8개 값만 적재하고 곱한다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> nelem 공식: 앞쪽 tile = TILE_WIDTH, 마지막 tile = N − (ntile − 1) × TILE_WIDTH. 코드로는 <code>nelem = min(remain, TILE_WIDTH); remain -= TILE_WIDTH;</code>. if 검사는 적재 2곳, 내적 루프 범위, C 저장 1곳.</div>
 
 <h3>09-1 tiled 실행 결과와 trade-off</h3>
@@ -1933,7 +1933,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <li>메모리가 넉넉하면 zero-padding, 메모리가 귀하면 범위 설정 kernel 선택</li>
 </ul>
 <div class="exam"><strong>시험 포인트</strong> 속도 순서 (CUDA·ROCm 공통): tiled with 0 &lt; tiled &lt; GPU global &lt; outer-k &lt; CPU. zero-padding = 메모리 더 씀 + 단순 kernel + 더 빠름, 범위 설정 = 메모리 절약 + 복잡한 kernel + 약간 느림.</div>
-<div class="trap"><strong>헷갈림 주의</strong> "tiled with 0" = zero-padding 버전(30.558 msec), "tiled" = nelem 범위 설정 버전(32.089 msec). 둘 다 shared memory tile을 씀. 이름만 보고 tiled가 더 빠르다고 착각하지 않기.</div>
+<div class="trap"><strong>헷갈림 주의</strong> "tiled with 0" = zero-padding 버전(30.558 msec), "tiled" = nelem 범위 설정 버전(32.089 msec).<br>둘 다 shared memory tile을 씀.<br>이름만 보고 tiled가 더 빠르다고 착각하지 않기.</div>
 
 <h3>09-2 CUDA device 구조와 메모리</h3>
 <p>9주차 두 번째 강의는 <span class="k">빠른 수학 계산</span>(fast math calculations)을 다룬다. 계산을 빠르게 하려면 먼저 데이터가 어느 메모리에 있는지 알아야 하므로, CUDA device의 내부 구조와 메모리 종류부터 다시 정리한다.</p>
@@ -1957,7 +1957,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <tr><td>constant memory</td><td>grid마다(per-grid)</td><td>read-only</td><td>device 메모리(constant cache 경유)</td></tr>
 </table></div>
 <p>예전 CUDA 설명에서는 local memory가 global memory에 있으므로 느리다고 했다. 그런데 cache가 커지면서 local memory는 이제 <span class="k">L1 cache</span>에 놓이고, L1 cache가 가득 찰 때만 global memory로 밀려난다. 실제로 어떤지는 속도를 재 보는 편이 가장 확실하다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> local memory ≠ SM 안의 빠른 메모리라는 뜻이 아님. 이름은 local이지만 원래 위치는 global memory → 최근에는 L1 cache에 놓여 빨라짐. shared memory = block 단위 공유, local memory = thread 하나 전용.</div>
+<div class="trap"><strong>헷갈림 주의</strong> local memory ≠ SM 안의 빠른 메모리라는 뜻이 아님.<br>이름은 local이지만 원래 위치는 global memory → 최근에는 L1 cache에 놓여 빨라짐. shared memory = block 단위 공유, local memory = thread 하나 전용.</div>
 
 <h3>09-2 speed.cu 메모리 속도 측정</h3>
 <p>speed.cu는 변수를 어느 메모리에 두느냐에 따라 같은 덧셈이 얼마나 걸리는지 clock tick으로 잰다. 커널을 <code>&lt;&lt;&lt;1, 1&gt;&gt;&gt;</code>로 thread 하나만 띄우므로 병렬 성능이 아니라 메모리 접근 속도만 비교한다.</p>
@@ -2054,7 +2054,7 @@ wayfarecru@gold : alpha &gt; </pre>
 <li>warp 안의 모든 thread가 같은 주소를 읽을 때 사용 → 그렇지 않으면 serialized(직렬화)</li>
 </ul>
 <p>정리하면 warp 안 모든 thread가 같은 constant를 써야 가속 효과가 난다. 보통 constant에는 모든 thread가 공통으로 쓰는 값만 넣으므로 이 조건은 대개 자연스럽게 만족된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> constant memory의 실제 저장 위치 = global memory(✘ 별도 칩 메모리). 빠른 이유 = constant cache 경로. warp 안 thread들이 서로 다른 주소를 읽으면 직렬화 → 가속 효과 없음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> constant memory의 실제 저장 위치 = global memory(✘ 별도 칩 메모리).<br>빠른 이유 = constant cache 경로. warp 안 thread들이 서로 다른 주소를 읽으면 직렬화 → 가속 효과 없음.</div>
 
 <h3>09-2 shared memory와 L1 cache</h3>
 <p>CUDA의 <span class="k">shared memory</span>는 프로그래머가 직접 관리하는 cache, 즉 <span class="k">software-managed cache</span>이다. 정확히는 L1 cache의 일부이므로, shared memory와 L1 cache는 같은 공간을 나눠 쓴다.</p>
@@ -2204,8 +2204,8 @@ wayfarecru@gold : alpha &gt; </pre>
 <li>정밀도가 약간 떨어질 뿐 엉터리 값이 나오지는 않음(교수님 설명)</li>
 </ul>
 <p class="memo">슬라이드의 <code>__sin(x)</code>, <code>__exp(x)</code>, <code>__pow(x, y)</code>는 강의 표기를 그대로 옮긴 것이다. NVIDIA CUDA Math API 문서에서 이름이 확인되는 내장 함수는 <code>__sinf</code>, <code>__cosf</code>, <code>__expf</code>, <code>__powf</code>처럼 single precision 쪽이다.</p>
-<div class="exam"><strong>시험 포인트</strong> <code>func()</code> = 여러 instruction, 느림, 정확. <code>__func()</code> = 하드웨어 instruction 1개, 빠름, 덜 정확. <code>-use_fast_math</code> = 모든 <code>func()</code>를 <code>__func()</code>로 컴파일. 교수님이 "빠른 계산이 필요하면 fast math 버전이나 use fast math 옵션을 반드시 넣으라"고 강조함.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 이름 끝의 <code>f</code>(<code>sinf</code>) = float 버전. 이름 앞의 <code>__</code>(<code>__sinf</code>) = 빠른 하드웨어 내장 함수. <code>sinf</code>도 정확한 일반 함수임(✘ fast math).</div>
+<div class="exam"><strong>시험 포인트</strong> <code>func()</code> = 여러 instruction, 느림, 정확. <code>__func()</code> = 하드웨어 instruction 1개, 빠름, 덜 정확. <code>-use_fast_math</code> = 모든 <code>func()</code>를 <code>__func()</code>로 컴파일.<br>교수님이 "빠른 계산이 필요하면 fast math 버전이나 use fast math 옵션을 반드시 넣으라"고 강조함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 이름 끝의 <code>f</code>(<code>sinf</code>) = float 버전.<br>이름 앞의 <code>__</code>(<code>__sinf</code>) = 빠른 하드웨어 내장 함수. <code>sinf</code>도 정확한 일반 함수임(✘ fast math).</div>
 
 <h3>09-2 sin/cos 예제와 CPU 버전</h3>
 <p>fast math의 효과를 보기 위해 sin²θ + cos²θ를 n번 더하는 예제를 쓴다. 이 값은 θ에 상관없이 항상 1이므로 정확히 계산했다면 답은 n이어야 한다.</p>
@@ -2278,7 +2278,7 @@ wayfarecru@gold : alpha &gt; </pre>
     ans[<span class="s">2</span>] = sum;
 }</pre>
 <p>함수 이름만 바꿨는데 <code>fast math: 9.415 msec</code>가 나온다. CUDA math(81.541 msec)보다 약 8.7배 빠르고, core 하나만 쓰는데도 CPU(3.108 msec)의 약 3배 수준까지 따라왔다.</p>
-<div class="ex"><p>sinf가 계산기로 소수점 아래까지 꼼꼼히 구하는 방식이라면, __sinf는 자주 쓰는 값을 외워 둔 사람이 바로 답하는 방식에 가깝다. 끝자리가 조금 다를 수 있지만 훨씬 빨리 나온다.</p></div>
+<div class="ex"><p>sinf가 계산기로 소수점 아래까지 꼼꼼히 구하는 방식이라면, __sinf는 자주 쓰는 값을 외워 둔 사람이 바로 답하는 방식에 가깝다.<br>끝자리가 조금 다를 수 있지만 훨씬 빨리 나온다.</p></div>
 
 <h3>09-2 sincosf와 fmaf</h3>
 <p>sin을 계산할 때는 cos도 함께 필요한 경우가 많다. CUDA는 두 값을 한 번에 구하는 <span class="k">sincosf</span>와, 곱하고 더하기를 한 단계로 하는 FMA 함수를 추가로 제공한다.</p>
@@ -2714,8 +2714,8 @@ sincosfma:      result=1048575.875000
 <li>서로 다른 warp가 서로 다른 path를 수행하는 것은 performance에 영향 없음</li>
 </ul>
 <p>성능 문제는 warp 안에서 path가 갈릴 때만 생긴다. 한 warp는 모두 if 쪽, 다른 warp는 모두 else 쪽으로 가는 것은 각 warp의 CU가 한 길만 따라가면 되므로 느려지지 않는다. 그래서 제어 흐름은 항상 <span class="k">warp 단위로 분석</span>한다.</p>
-<div class="ex"><p>지휘자 한 명이 연주자 32명을 이끄는 상황과 같다. 32명이 같은 악보를 연주하면 지휘 한 번으로 충분하지만, 짝수 자리와 홀수 자리가 다른 곡을 연주해야 하면 지휘자는 한 곡을 먼저 지휘하고 다른 곡을 이어서 지휘할 수밖에 없다. 옆 오케스트라(다른 warp)가 다른 곡을 연주하는 것은 상관이 없다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 느려지는 것 = 같은 warp 안에서 path가 갈릴 때. 서로 다른 warp끼리 다른 path를 가는 것은 성능 영향 없음.</div>
+<div class="ex"><p>지휘자 한 명이 연주자 32명을 이끄는 상황과 같다. 32명이 같은 악보를 연주하면 지휘 한 번으로 충분하지만, 짝수 자리와 홀수 자리가 다른 곡을 연주해야 하면 지휘자는 한 곡을 먼저 지휘하고 다른 곡을 이어서 지휘할 수밖에 없다.<br>옆 오케스트라(다른 warp)가 다른 곡을 연주하는 것은 상관이 없다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 느려지는 것 = 같은 warp 안에서 path가 갈릴 때.<br>서로 다른 warp끼리 다른 path를 가는 것은 성능 영향 없음.</div>
 
 <h3>09-3 if-else 분기의 warp 실행</h3>
 <p>if-else가 warp 안에서 갈라지면 CU는 모든 thread에게 모든 path를 실행시키고, 필요 없는 path의 결과만 버린다. 분기 조건을 바꾸면 warp 전체가 한쪽 path만 실행하게 만들 수 있다.</p>
@@ -2850,7 +2850,7 @@ sincosfma:      result=1048575.875000
 </figure>
 <p class="memo">슬라이드 10쪽은 "if-part 만 수행 / then-part 만 수행"이라고 적었지만, 교수님은 then을 else로 봐야 한다고 설명했다. if-part와 then-part는 같은 쪽이므로 "if-part만 / else-part만"이 맞다.</p>
 <p>반쪽 경계 <code>SIZE / 2</code>가 32의 배수이면 경계가 warp 사이에 놓여 갈라지는 warp가 없다. 경계가 warp 중간에 오면 그 warp 하나만 두 path를 모두 실행한다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> divergent 분기에서도 결과는 틀리지 않음(필요 없는 결과는 버려짐). 손해는 정확도가 아니라 시간 = 두 path를 모두 실행하는 만큼 느려짐.</div>
+<div class="trap"><strong>헷갈림 주의</strong> divergent 분기에서도 결과는 틀리지 않음(필요 없는 결과는 버려짐).<br>손해는 정확도가 아니라 시간 = 두 path를 모두 실행하는 만큼 느려짐.</div>
 
 <h3>09-3 even-odd와 half-and-half 전략</h3>
 <p>같은 일을 해도 thread에 if/else 역할을 어떻게 배치하느냐에 따라 warp가 실행하는 path 수가 달라진다. 이렇게 알고리즘 설계 단계에서 분기 배치를 정하는 것을 <span class="k">algorithm-level optimization</span>이라고 한다.</p>
@@ -2943,8 +2943,8 @@ result[5] = sum;</div>
 <li>이미 반복이 끝난 thread = 계산은 같이 하지만 대입을 하지 않아 결과에 영향 없음</li>
 </ul>
 <div class="ex"><p>교수님은 1월에는 한 번, 2월에는 네 번처럼 달마다 처리 횟수가 다른 데이터를 예로 들었다. 1월~4월 데이터를 한 warp의 thread 네 개가 맡으면, 한 번만 하면 되는 1월 thread도 2월 thread가 네 번을 마칠 때까지 함께 돌아야 한다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> data dependent for-loop → warp 실행 횟수 = warp 안 thread들의 반복 횟수 중 최댓값. 평균이나 합 ✘.</div>
-<div class="trap"><strong>헷갈림 주의</strong> max(number[tx])는 warp 단위 최댓값. 서로 다른 warp는 각자 자기 warp 안의 최댓값만큼 반복함(전체 배열의 최댓값 ✘).</div>
+<div class="exam"><strong>시험 포인트</strong> data dependent for-loop → warp 실행 횟수 = warp 안 thread들의 반복 횟수 중 최댓값.<br>평균이나 합 ✘.</div>
+<div class="trap"><strong>헷갈림 주의</strong> max(number[tx])는 warp 단위 최댓값.<br>서로 다른 warp는 각자 자기 warp 안의 최댓값만큼 반복함(전체 배열의 최댓값 ✘).</div>
 
 <h3>09-3 Shuffling Problem</h3>
 <p>앞에서 본 분기 배치가 실제 성능에 어떻게 나타나는지 보기 위해 <span class="k">Shuffling Problem</span>을 예제로 쓴다. 1차원 source 배열의 원소를 짝수 번째와 홀수 번째로 나누어 destination 배열에 다시 배치하는 문제이다.</p>
@@ -2984,7 +2984,7 @@ result[5] = sum;</div>
 </svg>
 <figcaption><b>그림 9-26</b> Shuffling 문제의 source-destination 원소 대응<br>짝수 번째 원소(파랑) → destination 왼쪽 절반, 홀수 번째 원소(빨강) → destination 오른쪽 절반<br>source 번호 기준 = 0번부터 셈(파랑 = 짝수 번째, 빨강 = 홀수 번째), 화살표는 일부만 표시(나머지 원소도 같은 규칙)<br>HALF = 배열 앞쪽 절반 범위</figcaption>
 </figure>
-<div class="ex"><p>원소 8개 [a0, a1, a2, a3, a4, a5, a6, a7]을 셔플하면 HALF = 4이고, 결과는 [a0, a2, a4, a6, a1, a3, a5, a7]이 된다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>원소 8개 [a0, a1, a2, a3, a4, a5, a6, a7]을 셔플하면 HALF = 4이고, 결과는 [a0, a2, a4, a6, a1, a3, a5, a7]이 된다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 
 <h3>09-3 Even-Odd Case와 Half-by-half Case</h3>
 <p>셔플링을 thread에 나누는 방법은 두 가지이다. thread 번호 gx를 source 위치로 보느냐, destination 위치로 보느냐에 따라 분기 조건과 인덱스 식이 달라진다.</p>
@@ -3235,7 +3235,7 @@ result[5] = sum;</div>
 <tr><td>warp 분기</td><td>모든 warp가 divergent</td><td>HALF 경계 warp 외에는 한 path</td></tr>
 </table></div>
 <div class="exam"><strong>시험 포인트</strong> Even-Odd = source 기준, 짝수 <code>dst[gx / 2] = src[gx]</code>, 홀수 <code>dst[HALF + gx / 2] = src[gx]</code>. Half-by-half = destination 기준, 왼쪽 <code>dst[gx] = src[gx * 2]</code>, 오른쪽 <code>dst[gx] = src[(gx - HALF) * 2 + 1]</code>.</div>
-<div class="trap"><strong>헷갈림 주의</strong> Even-Odd의 gx는 읽을 위치(source), Half-by-half의 gx는 쓸 위치(destination). 홀수 쪽 식 <code>HALF + gx / 2</code>와 <code>(gx - HALF) * 2 + 1</code>은 서로 역변환 관계.</div>
+<div class="trap"><strong>헷갈림 주의</strong> Even-Odd의 gx는 읽을 위치(source), Half-by-half의 gx는 쓸 위치(destination).<br>홀수 쪽 식 <code>HALF + gx / 2</code>와 <code>(gx - HALF) * 2 + 1</code>은 서로 역변환 관계.</div>
 
 <h3>09-3 shuffle.cu 변수와 kernel</h3>
 <p>배포 소스 <code>shuffle.cu</code>는 두 방식을 각각 kernel로 구현하고 결과가 같은지 비교한다. 먼저 전역 변수에서 block 크기와 원소 수, 호스트·디바이스 포인터를 정한다.</p>
@@ -3320,7 +3320,7 @@ result[5] = sum;</div>
 <li><code>cudaMemset(devPtrDst, 0, …)</code> = 두 번째 kernel 전에 devPtrDst를 0으로 지움 → 첫 kernel 결과가 남아 있어 맞은 것처럼 보이는 일 방지</li>
 <li><code>getRMS(ptrDst1, ptrDst2, N, true)</code> = 두 kernel 결과 비교, 0이면 두 셔플 결과가 일치</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 두 kernel이 같은 <code>devPtrDst</code>를 쓰므로 두 번째 실행 전 <code>cudaMemset</code>으로 0 초기화. 결과는 <code>ptrDst1</code>(even-odd)과 <code>ptrDst2</code>(half-half)로 나눠 복사한 뒤 getRMS로 비교.</div>
+<div class="exam"><strong>시험 포인트</strong> 두 kernel이 같은 <code>devPtrDst</code>를 쓰므로 두 번째 실행 전 <code>cudaMemset</code>으로 0 초기화.<br>결과는 <code>ptrDst1</code>(even-odd)과 <code>ptrDst2</code>(half-half)로 나눠 복사한 뒤 getRMS로 비교.</div>
 
 <h3>09-3 shuffle 실행 결과</h3>
 <p>두 kernel을 CUDA(1G elements)와 ROCm(512M elements)에서 실행해 시간을 쟀다. 결과는 앞의 제어 흐름 분석과 반대로 나왔다.</p>
@@ -3380,7 +3380,7 @@ RMS error = 0.000000</pre>
 <li>Dst[N-1] = Src[N-1] = 0.293, Dst[N-2] = Src[N-3] = 0.398 → 홀수 번째 원소가 뒤로 모임</li>
 </ul>
 <p>제어 흐름만 보면 half-half가 빨라야 하지만, 실제로는 두 장비 모두 half-half가 2배 가까이 느렸다. 교수님은 이 "의아한 상황"의 원인을 다음 절에서 global memory 접근으로 설명한다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 제어 흐름 관점의 예상 = half-and-half가 빠름. 실제 shuffle 측정 = even-odd가 빠름 (5.760 vs 10.708 msec). CUDA와 ROCm의 N이 다르므로 장비 간 시간을 직접 비교하지 않음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 제어 흐름 관점의 예상 = half-and-half가 빠름.<br>실제 shuffle 측정 = even-odd가 빠름 (5.760 vs 10.708 msec). CUDA와 ROCm의 N이 다르므로 장비 간 시간을 직접 비교하지 않음.</div>
 
 <h3>09-3 원인 분석: global memory 접근</h3>
 <p>half-half가 느린 이유는 분기가 아니라 <span class="k">global memory 접근 횟수</span>의 차이이다. 이 예제에서는 CU가 아끼는 시간보다 global memory를 더 읽는 시간이 훨씬 크다.</p>
@@ -3435,7 +3435,7 @@ RMS error = 0.000000</pre>
 <div class="ex"><p>책장에서 짝수 쪽만 필요해서 책을 통째로 꺼냈다가 홀수 쪽은 버리고, 나중에 홀수 쪽이 필요해서 같은 책을 다시 꺼내는 셈이다. even-odd는 책을 한 번만 꺼내 짝수 쪽은 왼쪽 상자, 홀수 쪽은 오른쪽 상자에 바로 나눠 담는다.</p></div>
 <p>교수님은 이 read 중복을 shared memory로 줄이는 방법을 이어서 설명하는데, 그 구현은 다음 단위(shared memory 구현)에서 다룬다.</p>
 <div class="exam"><strong>시험 포인트</strong> 제어 흐름을 최적화해도 global memory 접근을 제대로 최적화하지 못하면 더 느려질 수 있음(교수님이 주의하라고 강조함). shuffle에서 half-half가 느린 원인 = read access 중복 → global memory 접근 횟수 약 2배.</div>
-<div class="trap"><strong>헷갈림 주의</strong> half-half가 느린 이유 ≠ divergent branch. 분기는 half-half가 오히려 유리함. 원인은 read access 중복(global memory 접근 횟수 차이).</div>
+<div class="trap"><strong>헷갈림 주의</strong> half-half가 느린 이유 ≠ divergent branch. 분기는 half-half가 오히려 유리함.<br>원인은 read access 중복(global memory 접근 횟수 차이).</div>
 
 <h3>09-3 shared memory에서의 적용</h3>
 <p>앞에서 half-by-half 방식은 source를 두 번 읽는 바람에 global memory 접근이 두 배로 늘었다. 이 중복을 없애려고 한 블록 분량을 <span class="k">shared memory</span>로 한 번만 읽어 온 다음, shuffle은 shared memory 안에서만 하고 결과를 global memory에 블록 단위로 다시 쓴다.</p>
@@ -3637,9 +3637,9 @@ RMS error = 0.000000</pre>
 <li>블록의 앞 절반 thread(<code>tx &lt; BLOCK_SIZE / 2</code>) → <code>dst[shift + tx]</code></li>
 <li>블록의 뒤 절반 thread → <code>dst[half + shift + tx - BLOCK_SIZE / 2]</code> (뒤쪽 절반의 시작 <code>half</code>에서 다시 shift만큼 이동)</li>
 </ul>
-<div class="ex"><p>블록 크기가 1024이면 블록 하나가 앞 절반과 뒤 절반에 512개씩 쓴다. 블록 0은 <code>dst[0]</code>과 <code>dst[HALF]</code>부터, 블록 1은 <code>dst[512]</code>와 <code>dst[HALF + 512]</code>부터, 블록 3은 shift = 3 × 1024 / 2 = 1536이므로 <code>dst[1536]</code>과 <code>dst[HALF + 1536]</code>부터 쓴다.</p></div>
+<div class="ex"><p>블록 크기가 1024이면 블록 하나가 앞 절반과 뒤 절반에 512개씩 쓴다.<br>블록 0은 <code>dst[0]</code>과 <code>dst[HALF]</code>부터, 블록 1은 <code>dst[512]</code>와 <code>dst[HALF + 512]</code>부터, 블록 3은 shift = 3 × 1024 / 2 = 1536이므로 <code>dst[1536]</code>과 <code>dst[HALF + 1536]</code>부터 쓴다.</p></div>
 <p class="memo">p.27 그림 속 코드는 <code>register unsigned shift</code>와 소문자 <code>half</code>를 쓰고, p.29의 shuffle-shared.cu 코드는 <code>int shift</code>와 커널 인자 <code>HALF</code>를 쓴다. 계산 내용은 같다.</p>
-<div class="exam"><strong>시험 포인트</strong> shared memory 전략 = global memory에서 한 번만 연속으로 읽기 → shuffle은 shared memory 안에서만 → 결과를 블록 단위로 연속 쓰기. 목적 = global memory 접근 횟수 줄이기. 쓰기 위치 = shift(블록 번호 × blockDim.x / 2) + HALF 오프셋.</div>
+<div class="exam"><strong>시험 포인트</strong> shared memory 전략 = global memory에서 한 번만 연속으로 읽기 → shuffle은 shared memory 안에서만 → 결과를 블록 단위로 연속 쓰기.<br>목적 = global memory 접근 횟수 줄이기.<br>쓰기 위치 = shift(블록 번호 × blockDim.x / 2) + HALF 오프셋.</div>
 
 <h3>09-3 shuffle-shared.cu: even-odd 커널</h3>
 <p>shuffle-shared.cu는 even-odd와 half-by-half 두 버전을 모두 shared memory로 구현한다. even-odd 커널은 읽기, shared memory 안의 shuffle, global memory 쓰기의 세 부분으로 나뉜다.</p>
@@ -3676,7 +3676,7 @@ RMS error = 0.000000</pre>
 }</pre>
 <p>쓰기 단계에서 thread <code>tx</code>는 자기가 읽은 원소가 아니라 <code>s_dst[tx]</code>를 쓴다. 앞 절반 thread들은 연속된 <code>dst</code> 위치에, 뒤 절반 thread들도 연속된 위치에 쓰므로 global memory 쓰기도 한 덩어리로 처리된다.</p>
 <p>두 번째 <code>__syncthreads()</code>는 반드시 필요하다. <code>s_dst[tx]</code>는 다른 thread가 채운 칸이므로, 모든 thread가 shuffle을 끝낸 뒤에 읽어야 한다. 반면 첫 번째 동기화 뒤의 even-odd main action은 자기가 쓴 <code>s_src[tx]</code>만 읽기 때문에, 슬라이드는 이 줄에 <code>intentionally used</code>(일부러 넣음)라는 주석을 달았다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 쓰기 단계의 분기 기준 ≠ main action의 분기 기준. main action = <code>tx % 2</code>(짝·홀), 쓰기 단계 = <code>tx &lt; BLOCK_SIZE / 2</code>(앞·뒤 절반). 쓰기 단계에서 thread tx가 쓰는 값 = <code>s_dst[tx]</code>(다른 thread가 옮겨 놓은 값).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 쓰기 단계의 분기 기준 ≠ main action의 분기 기준. main action = <code>tx % 2</code>(짝·홀), 쓰기 단계 = <code>tx &lt; BLOCK_SIZE / 2</code>(앞·뒤 절반).<br>쓰기 단계에서 thread tx가 쓰는 값 = <code>s_dst[tx]</code>(다른 thread가 옮겨 놓은 값).</div>
 
 <h3>09-3 shuffle-shared.cu: half-half 커널</h3>
 <p>half-by-half 버전도 읽기와 쓰기 부분은 even-odd 커널과 같고, shared memory 안에서 원소를 고르는 main action만 다르다. global memory는 한 번만 읽으므로, shared memory를 쓰지 않던 shuffle.cu의 read 중복이 사라진다.</p>
@@ -3707,7 +3707,7 @@ RMS error = 0.000000</pre>
 <tr><td>global memory 읽기·쓰기</td><td colspan="2">둘 다 <code>s_src[tx] = src[gx]</code>로 한 번 읽고, shift로 블록 단위 쓰기</td></tr>
 </table></div>
 <p>half-half 커널에서는 thread가 다른 thread가 읽어 온 <code>s_src[2 * tx]</code>를 가져오므로, 읽기 뒤의 <code>__syncthreads()</code>가 없으면 아직 채워지지 않은 값을 읽을 수 있다. even-odd에서 "일부러" 넣은 동기화가 여기서는 꼭 필요한 동기화가 된다.</p>
-<div class="ex"><p>블록 크기를 8이라 하면 even-odd는 thread 5(홀수)가 <code>s_src[5]</code>를 <code>s_dst[5 / 2 + 4] = s_dst[6]</code>에 옮긴다. half-half는 thread 6(뒤 절반)이 <code>s_src[2 × (6 − 4) + 1] = s_src[5]</code>를 <code>s_dst[6]</code>에 가져온다. 옮기는 주체만 다르고 결과 배치는 같다.</p></div>
+<div class="ex"><p>블록 크기를 8이라 하면 even-odd는 thread 5(홀수)가 <code>s_src[5]</code>를 <code>s_dst[5 / 2 + 4] = s_dst[6]</code>에 옮긴다. half-half는 thread 6(뒤 절반)이 <code>s_src[2 × (6 − 4) + 1] = s_src[5]</code>를 <code>s_dst[6]</code>에 가져온다.<br>옮기는 주체만 다르고 결과 배치는 같다.</p></div>
 
 <h3>09-3 shared memory 실행 결과</h3>
 <p>두 커널을 CUDA는 1G(1,073,741,824개), ROCm은 512M(536,870,912개) 원소로 실행해 shared memory를 쓰지 않은 버전과 비교했다. 결과는 둘 다 RMS error 0으로 정확하지만, 속도는 기대만큼 크게 달라지지 않는다.</p>
@@ -3769,8 +3769,8 @@ Dst2[536870912] = 0.449   0.596   0.866 ... 0.196   0.367   0.136
 </figure>
 <p class="memo">실행 화면의 half half kernel 시간은 CUDA 10.700 msec, ROCm 43.654 msec로, 슬라이드 왼쪽 목록의 half-half,sh 값(8.529, 35.993 msec)과 다르다. 이 노트는 비교에 슬라이드 목록의 값을 쓴다.</p>
 <p>even-odd는 원래 global memory를 연속으로 한 번만 읽고 있었으므로, shared memory를 거치게 해도 얻는 것이 거의 없고 복사·동기화 비용만 늘어난다. half-half는 read 중복이 없어진 만큼 빨라진다. 교수님은 이 예제가 제어 흐름뿐 아니라 global memory를 어떻게 접근하는지도 함께 고려해야 한다는 점을 보여 준다고 설명했다.</p>
-<div class="exam"><strong>시험 포인트</strong> shared memory 사용 → half-half는 빨라짐(read 중복 제거), even-odd는 CUDA에서 약간 느려짐. 어느 쪽도 획기적으로 빨라지지 않음. 교훈 = control flow 최적화와 함께 global memory access 최적화도 필요.</div>
-<div class="trap"><strong>헷갈림 주의</strong> shared memory를 쓰면 항상 빨라짐 ✘. 이미 연속 접근인 even-odd는 이득 없음(5.760 → 6.034 msec). 빨라지는 것은 global memory 중복 읽기가 있던 half-half(10.708 → 8.529 msec).</div>
+<div class="exam"><strong>시험 포인트</strong> shared memory 사용 → half-half는 빨라짐(read 중복 제거), even-odd는 CUDA에서 약간 느려짐.<br>어느 쪽도 획기적으로 빨라지지 않음.<br>교훈 = control flow 최적화와 함께 global memory access 최적화도 필요.</div>
+<div class="trap"><strong>헷갈림 주의</strong> shared memory를 쓰면 항상 빨라짐 ✘. 이미 연속 접근인 even-odd는 이득 없음(5.760 → 6.034 msec).<br>빨라지는 것은 global memory 중복 읽기가 있던 half-half(10.708 → 8.529 msec).</div>
 
 <h3>09-3 Stride의 정의</h3>
 <p>global memory 접근을 따질 때 자주 나오는 말이 <span class="k">stride</span>(보폭)이다. stride는 인접한 데이터 원소 사이의 간격(offset between adjacent data elements)으로, 데이터 하나를 읽은 뒤 다음 데이터를 읽으려면 몇 걸음 전진해야 하는지를 뜻한다.</p>
@@ -3954,7 +3954,7 @@ Dst2[536870912] = 0.449   0.596   0.866 ... 0.196   0.367   0.136
 </figure>
 <p class="memo">슬라이드의 <code>foo(int* input, float* input)</code>는 두 매개변수 이름이 같아 그대로는 컴파일되지 않는다. 접근 패턴만 보여 주려는 코드로 읽으면 된다.</p>
 <p>교수님은 stride 1이 앞의 even-odd 읽기, stride 2가 <code>2 * i</code>번째를 가져오던 half-half 읽기에 해당한다고 연결했다. 읽어 온 데이터의 절반을 버리므로 속도가 약 2배 느려질 것으로 예상할 수 있다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> stride 2의 낭비 = 계산이 2배가 아니라 읽어 온 데이터의 절반을 버리는 것. 같은 32개 thread가 128 byte 대신 256 byte 구간을 읽음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> stride 2의 낭비 = 계산이 2배가 아니라 읽어 온 데이터의 절반을 버리는 것.<br>같은 32개 thread가 128 byte 대신 256 byte 구간을 읽음.</div>
 
 <h3>09-3 Stride를 고려한 Access ②</h3>
 <p>case 3은 x, y, z 세 float로 된 구조체에서 x만 읽는 경우로, stride가 3이 된다. 구조체 배열에서 필드 하나만 쓰는 흔한 코드가 바로 이 모양이다.</p>
@@ -4205,7 +4205,7 @@ cudaMalloc( (<span class="kw">void</span>**)&amp;d_SoA_data.flags, . . . );</pre
 <tr><td>할당</td><td><code>cudaMalloc</code> 한 번(<code>d_records</code>)</td><td>필드마다 <code>cudaMalloc</code>(세 번)</td></tr>
 <tr><td>유리한 접근</td><td>레코드 하나의 모든 필드를 함께 사용</td><td>여러 레코드의 같은 필드만 사용</td></tr>
 </table></div>
-<div class="trap"><strong>헷갈림 주의</strong> AoS = Array of Structures = 구조체의 배열(<code>record d_records[]</code>). SoA = Structure of Arrays = 배열을 담은 구조체(<code>int* keys</code> 등). 이름의 앞 단어가 바깥 구조.</div>
+<div class="trap"><strong>헷갈림 주의</strong> AoS = Array of Structures = 구조체의 배열(<code>record d_records[]</code>). SoA = Structure of Arrays = 배열을 담은 구조체(<code>int* keys</code> 등).<br>이름의 앞 단어가 바깥 구조.</div>
 
 <h3>09-3 SoA vs. AoS 접근 비교</h3>
 <p>어느 방식이 나은지는 프로그램이 메모리를 어떻게 접근하느냐에 달려 있다. 커널이 모든 레코드의 key만 필요로 하면, AoS에서는 레코드를 건너뛰며 읽어야 하므로 stride가 커지고 SoA에서는 key를 연속으로 읽을 수 있다.</p>
@@ -4298,16 +4298,16 @@ cudaMalloc( (<span class="kw">void</span>**)&amp;d_SoA_data.flags, . . . );</pre
 <li>SoA의 <code>SoA_data.keys[i]</code> → key 배열을 연속으로 읽음 = stride 1 → 대역폭을 효율적으로 사용</li>
 <li><code>SoA_data</code>는 포인터 세 개를 담은 구조체 → 커널 인자로 값 그대로 넘김</li>
 </ul>
-<div class="ex"><p>학생 명부를 학생마다 한 장씩(이름·학번·점수) 적은 카드 묶음이 AoS이고, 이름 목록, 학번 목록, 점수 목록을 따로 적은 장부가 SoA이다. 한 학생의 정보를 모두 볼 때는 카드가 편하지만, 반 전체 점수의 평균을 낼 때는 점수 목록만 쭉 읽는 장부가 훨씬 빠르다.</p></div>
+<div class="ex"><p>학생 명부를 학생마다 한 장씩(이름·학번·점수) 적은 카드 묶음이 AoS이고, 이름 목록, 학번 목록, 점수 목록을 따로 적은 장부가 SoA이다.<br>한 학생의 정보를 모두 볼 때는 카드가 편하지만, 반 전체 점수의 평균을 낼 때는 점수 목록만 쭉 읽는 장부가 훨씬 빠르다.</p></div>
 <p>정리하면 AoS와 SoA 중 하나가 늘 우월한 것이 아니다. 최적화할 때 global memory 접근 패턴을 먼저 분석하고, 그 결과에 맞춰 저장 구조를 그때그때 다르게 설계해야 한다.</p>
-<div class="exam"><strong>시험 포인트</strong> 최적화 시에는 반드시 global memory access pattern 분석이 필요함(슬라이드 강조). key만 읽기 → AoS = stride 3, 대역폭 낭비 / SoA = stride 1, 효율적 사용. 레코드 전체를 쓰면 AoS가 편함.</div>
+<div class="exam"><strong>시험 포인트</strong> 최적화 시에는 반드시 global memory access pattern 분석이 필요함(슬라이드 강조). key만 읽기 → AoS = stride 3, 대역폭 낭비 / SoA = stride 1, 효율적 사용.<br>레코드 전체를 쓰면 AoS가 편함.</div>
 </section>
 
 <!-- ============ CH10 ============ -->
 
 <section id="ch10">
 <h2><span class="n">10</span>원자 연산과 리덕션</h2>
-<div class="sum"><b class="t">한 줄 요약</b>race condition을 atomic operation으로 막고, 여러 값을 하나로 줄이는 리덕션을 다룸. 리덕션 트리 = O(n) 연산·O(log n) 단계, 단계마다 __syncthreads(). 개선 순서 reversed → act first → single warp → warp shuffle이며 CUDA 최고 = warp shuffle.</div>
+<div class="sum"><b class="t">한 줄 요약</b>race condition을 atomic operation으로 막고, 여러 값을 하나로 줄이는 리덕션을 다룸.<br>리덕션 트리 = O(n) 연산·O(log n) 단계, 단계마다 __syncthreads().<br>개선 순서 reversed → act first → single warp → warp shuffle이며 CUDA 최고 = warp shuffle.</div>
 <h3>10-1 Atomic Operation의 용도</h3>
 <p><span class="k">atomic operation</span>(원자 연산)은 여러 thread가 동시에 실행될 때 생기는 <span class="k">race condition</span>(경쟁 상태)을 해결하려고 도입되었다. 병렬 처리를 하다 보면 여러 thread가 같은 변수를 동시에 고쳐야 하는 경우가 생기고, 이때 값을 제대로 갱신하는 장치가 필요하다.</p>
 <p>슬라이드는 atomic operation이 쓰이는 곳을 두 가지로 나눈다.</p>
@@ -4461,8 +4461,8 @@ account = updated;</pre>
 </svg>
 <figcaption><b>그림 10-3</b> 병렬 실행 시 계좌 잔액 갱신 손실 = 두 thread가 같은 account old를 읽음 → +500 기록은 ignored, 나중 기록인 account + 300이 최종값(잘못된 update)</figcaption>
 </figure>
-<div class="ex"><p>잔액이 1,000만 원인 계좌에 A가 500만 원, B가 300만 원을 동시에 보내는 경우를 생각해 본다. A와 B가 모두 1,000을 읽고 각각 1,500과 1,300을 계산한다. A가 1,500을 쓴 뒤 B가 1,300을 쓰면 잔액은 1,800이 아니라 1,300이 된다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> race condition = 두 thread가 같은 old 값을 읽고(read) 각자 계산(modify)한 뒤 쓰기(write) → 먼저 쓴 갱신이 무시됨. 순차 실행 → +800, 병렬 실행 → +300(잘못된 update).</div>
+<div class="ex"><p>잔액이 1,000만 원인 계좌에 A가 500만 원, B가 300만 원을 동시에 보내는 경우를 생각해 본다. A와 B가 모두 1,000을 읽고 각각 1,500과 1,300을 계산한다. A가 1,500을 쓴 뒤 B가 1,300을 쓰면 잔액은 1,800이 아니라 1,300이 된다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> race condition = 두 thread가 같은 old 값을 읽고(read) 각자 계산(modify)한 뒤 쓰기(write) → 먼저 쓴 갱신이 무시됨.<br>순차 실행 → +800, 병렬 실행 → +300(잘못된 update).</div>
 
 <h3>10-1 Memory Locking vs Atomic Operations</h3>
 <p>race condition을 막는 방법은 여러 가지가 있다. 슬라이드는 전통적인 <span class="k">memory locking</span>과 CUDA가 채택한 atomic operation을 비교한다.</p>
@@ -4525,7 +4525,7 @@ account = updated;</pre>
 <tr><td>메모리가 막히는 시간</td><td>lock을 건 thread가 unlock할 때까지</td><td>명령어 하나(한 사이클) 동안</td></tr>
 </table></div>
 <p>교수님은 locking이 느려질 수 있는 이유로, lock을 건 thread가 늦어지거나 죽으면 다른 모든 thread가 그 변수 때문에 하염없이 기다리는 상황을 들었다. atomic operation은 읽기부터 갱신까지를 하드웨어 명령어 하나로 끝내므로 메모리가 잠기는 시간이 짧고, 그래서 최근 CPU와 GPU가 이 방식을 택한다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> memory locking = 실패한 thread가 unlock까지 대기(blocked). atomic operation = 동시에 시도해도 하드웨어가 1개만 성공시킴. 실패한 쪽은 다시 시도.</div>
+<div class="trap"><strong>헷갈림 주의</strong> memory locking = 실패한 thread가 unlock까지 대기(blocked). atomic operation = 동시에 시도해도 하드웨어가 1개만 성공시킴.<br>실패한 쪽은 다시 시도.</div>
 
 <h3>10-1 CUDA Atomic Operations</h3>
 <p>CUDA의 atomic operation은 하드웨어가 지원하는 <span class="k">single step</span> 연산이다. 내부적으로는 읽기·비교·쓰기처럼 여러 일을 하더라도 하드웨어가 한 번에 수행하도록 구현되어 있다.</p>
@@ -4672,8 +4672,8 @@ next operations</pre>
 </svg>
 <figcaption><b>그림 10-6</b> 같은 account 동시 갱신 = 첫 thread CAS 성공 → account + 500, 다른 thread CAS 실패(fail !) → while (back != oldVal) 루프에서 oldVal = back 후 +300 재시도 → account + 800 (강의자료 MPC F 10113)</figcaption>
 </figure>
-<div class="ex"><p>잔액이 1,000일 때 두 thread가 모두 1,000을 읽는다. +500 thread의 <code>atomicCAS(addr, 1000, 1500)</code>은 현재 값 1,000이 예상과 같으므로 1,500으로 바꾸고 1,000을 반환해 성공한다. +300 thread의 <code>atomicCAS(addr, 1000, 1300)</code>은 현재 값이 1,500이라 바꾸지 않고 1,500을 반환한다. 1,500 ≠ 1,000이므로 oldVal = 1,500, newVal = 1,800으로 다시 부르고, 이번에는 성공해 잔액이 1,800이 된다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> atomicCAS(address, old, new) = 현재 값 읽기 → 현재 값 == old면 new로 교체, 아니면 그대로 → 항상 현재 값(바꾸기 전 값) 반환. 성공 판정 = 반환값 == old. 실패하면 반환값을 새 old로 삼아 재계산·재시도(while). 교수님이 CAS를 atomic operation의 핵심이라고 강조함.</div>
+<div class="ex"><p>잔액이 1,000일 때 두 thread가 모두 1,000을 읽는다. +500 thread의 <code>atomicCAS(addr, 1000, 1500)</code>은 현재 값 1,000이 예상과 같으므로 1,500으로 바꾸고 1,000을 반환해 성공한다. +300 thread의 <code>atomicCAS(addr, 1000, 1300)</code>은 현재 값이 1,500이라 바꾸지 않고 1,500을 반환한다. 1,500 ≠ 1,000이므로 oldVal = 1,500, newVal = 1,800으로 다시 부르고, 이번에는 성공해 잔액이 1,800이 된다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> atomicCAS(address, old, new) = 현재 값 읽기 → 현재 값 == old면 new로 교체, 아니면 그대로 → 항상 현재 값(바꾸기 전 값) 반환.<br>성공 판정 = 반환값 == old. 실패하면 반환값을 새 old로 삼아 재계산·재시도(while).<br>교수님이 CAS를 atomic operation의 핵심이라고 강조함.</div>
 <div class="trap"><strong>헷갈림 주의</strong> atomicCAS의 반환값 = 새 값(new) ✘ → 연산 직전의 현재 값(current) ✔. 성공했을 때 반환값이 old와 같고, 실패했을 때 반환값은 다른 thread가 써 놓은 최신 값.</div>
 
 <h3>10-1 CUDA Atomic Functions</h3>
@@ -4725,7 +4725,7 @@ TYPE atomicCAS(TYPE* address, TYPE compare, TYPE val);</pre>
 <li>type reinterpretation intrinsic: <code>__float_as_int(float x)</code> = float의 비트를 signed integer로 재해석, <code>__int_as_float(int x)</code> = integer의 비트를 float로 재해석</li>
 <li>type conversion intrinsic: <code>__int2float_rd</code>, <code>__int2float_rn</code>, <code>__int2float_ru</code>, <code>__int2float_rz</code> = rounding mode에 따라 int → float 변환</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> <code>__float_as_int</code> = 비트 그대로 재해석(reinterpret, 값 변환 ✘). <code>__int2float_rn</code> 등 = 값을 rounding mode에 맞춰 변환(conversion). 이름에 as가 있으면 재해석, 2가 있으면 변환.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>__float_as_int</code> = 비트 그대로 재해석(reinterpret, 값 변환 ✘). <code>__int2float_rn</code> 등 = 값을 rounding mode에 맞춰 변환(conversion).<br>이름에 as가 있으면 재해석, 2가 있으면 변환.</div>
 
 <h3>10-1 Counting Problem과 Compilation Issue</h3>
 <p><span class="k">counting problem</span>은 thread 수를 세는 단순한 문제이지만, 모든 thread가 한 변수를 갱신하므로 atomic operation이 꼭 필요한 예가 된다. 단계는 count를 0으로 두고, thread마다 1씩 더하고, 끝에 count가 전체 thread 수와 같은지 보는 것이다.</p>
@@ -4790,7 +4790,7 @@ $ nvcc -w -arch sm_75 -o count-atomic count-atomic.cu</pre>
 <figcaption><b>그림 10-7</b> Visual Studio 속성 페이지 = CUDA C/C++ &gt; Device 메뉴 → 오른쪽 Code Generation 값 compute_30,sm_30 확인, 구형 아키텍처 설정이므로 값 변경 필요 (강의자료 MPC F 10120)</figcaption>
 </figure>
 <p>그림의 기본값 <code>compute_30,sm_30</code>을 자기 그래픽카드에 맞는 값(예) 7.5)으로 올리면 문제없이 컴파일된다.</p>
-<div class="exam"><strong>시험 포인트</strong> <code>identifier "atomicAdd" is undefined</code> 원인 = nvcc가 오래된 CUDA architecture 기준으로 컴파일. 해결 = <code>-arch sm_XX</code>(예) <code>-arch sm_75</code>), Visual Studio는 Code Generation 변경.</div>
+<div class="exam"><strong>시험 포인트</strong> <code>identifier "atomicAdd" is undefined</code> 원인 = nvcc가 오래된 CUDA architecture 기준으로 컴파일.<br>해결 = <code>-arch sm_XX</code>(예) <code>-arch sm_75</code>), Visual Studio는 Code Generation 변경.</div>
 
 <h3>10-1 count.cu: naive와 atomic 커널</h3>
 <p>count.cu는 global memory의 <code>__device__</code> 변수 <code>devCount</code>를 모든 thread가 1씩 올리는 커널을 여러 버전으로 담고 있다. 첫 버전인 naive 커널은 일반 덧셈을 쓰므로 race condition을 피하지 못한다.</p>
@@ -4860,8 +4860,8 @@ $ nvcc -w -arch sm_75 -o count-atomic count-atomic.cu</pre>
 <li>ROCm: failed naïve 23.368 msec(count = 7) → atomic 12.623 msec(정확, 오히려 빠름)</li>
 </ul>
 <p class="memo">ROCm에서 atomic 버전이 naive보다 빠른 이유는 교수님도 아직 파악하지 못했다고 했다. 결과가 정확하게 나온다는 점만 확인한다.</p>
-<div class="exam"><strong>시험 포인트</strong> <code>devCount = devCount + 1</code> → race condition으로 count가 N보다 훨씬 작음(CUDA 12359, ROCm 7). <code>atomicAdd(&amp;devCount, 1)</code> → count = N(1073741824). 대신 CUDA에서는 1.505 → 13.807 msec로 느려짐.</div>
-<div class="trap"><strong>헷갈림 주의</strong> naive가 빠름(1.505 msec) = 결과가 틀린 대가. 시간 비교는 결과가 맞는 버전끼리 해야 함. atomicAdd의 첫 인자 = 변수 값 ✘ → 주소(<code>&amp;devCount</code>) ✔.</div>
+<div class="exam"><strong>시험 포인트</strong> <code>devCount = devCount + 1</code> → race condition으로 count가 N보다 훨씬 작음(CUDA 12359, ROCm 7). <code>atomicAdd(&amp;devCount, 1)</code> → count = N(1073741824).<br>대신 CUDA에서는 1.505 → 13.807 msec로 느려짐.</div>
+<div class="trap"><strong>헷갈림 주의</strong> naive가 빠름(1.505 msec) = 결과가 틀린 대가.<br>시간 비교는 결과가 맞는 버전끼리 해야 함. atomicAdd의 첫 인자 = 변수 값 ✘ → 주소(<code>&amp;devCount</code>) ✔.</div>
 
 <h3>10-1 shared memory 사용</h3>
 <p>모든 thread가 global memory의 변수 하나에 atomicAdd를 하면 같은 주소에 요청이 몰려 느려진다. 그래서 thread block 단위로 먼저 shared memory에 모은 뒤, block마다 한 번만 global memory를 갱신한다.</p>
@@ -4947,7 +4947,7 @@ __syncthreads();
 <li>ROCm: atomic, shared 12.553 msec → atomic, block 12.487 msec</li>
 </ul>
 <p>두 플랫폼 모두 block 버전이 아주 조금 빠르지만, 교수님은 이 차이를 오차 범위 안으로 보았다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> _block = thread block 안에서만 atomic(범위 좁음, 빠름). _system = 시스템의 모든 CPU·GPU에서 atomic(범위 넓음). 원래 atomicAdd = device-wide. ROCm에는 atomicAdd_block 없음 → atomicAdd가 scope 자동 처리.</div>
+<div class="trap"><strong>헷갈림 주의</strong> _block = thread block 안에서만 atomic(범위 좁음, 빠름). _system = 시스템의 모든 CPU·GPU에서 atomic(범위 넓음).<br>원래 atomicAdd = device-wide. ROCm에는 atomicAdd_block 없음 → atomicAdd가 scope 자동 처리.</div>
 
 <h3>10-1 Atomic CAS 연산 응용</h3>
 <p>CAS operation으로 다른 atomic 연산을 시뮬레이션할 수 있다. 마지막 예제는 atomicAdd를 atomicCAS로 직접 작성하고, 하드웨어 atomicAdd와 속도를 비교한다.</p>
@@ -5000,8 +5000,8 @@ __syncthreads();
 <li>가장 빠른 정답 버전 = 두 플랫폼 모두 atomic, block</li>
 </ul>
 <p>소프트웨어 CAS 반복은 실패할 때마다 다시 읽고 계산하고 시도하므로, 같은 주소에 thread가 몰리면 재시도가 크게 늘어난다. 하드웨어 atomicAdd는 이 과정을 명령어 하나로 처리한다.</p>
-<div class="exam"><strong>시험 포인트</strong> atomicCAS로 atomicAdd 구현 가능(newval = oldval + value, 반환값 != oldval이면 재시도). 단, 매우 느림(CUDA 2,118.437 msec, ROCm 15,482.112 msec) → 실제로는 하드웨어 <code>atomicAdd()</code> 사용.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 결과가 맞는 방식 = atomic, atomic·shared, atomic·block, my atomic add(4개). 틀리는 방식 = failed naïve(1개). 정확하다고 빠른 것 ✘(my atomic add가 가장 느림).</div>
+<div class="exam"><strong>시험 포인트</strong> atomicCAS로 atomicAdd 구현 가능(newval = oldval + value, 반환값 != oldval이면 재시도).<br>단, 매우 느림(CUDA 2,118.437 msec, ROCm 15,482.112 msec) → 실제로는 하드웨어 <code>atomicAdd()</code> 사용.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 결과가 맞는 방식 = atomic, atomic·shared, atomic·block, my atomic add(4개).<br>틀리는 방식 = failed naïve(1개).<br>정확하다고 빠른 것 ✘(my atomic add가 가장 느림).</div>
 
 <h3>10-2 리덕션 문제</h3>
 <p>10주차 두 번째 강의는 <span class="k">리덕션</span>(reduction) 문제를 다룬다. 많은 데이터를 한 개의 값으로 줄이는 계산은 합계, 평균, 최댓값처럼 자주 쓰이므로, GPU로 빠르게 푸는 방법을 알아 둘 필요가 있다.</p>
@@ -5039,7 +5039,7 @@ __syncthreads();
 <span class="kw">for</span> (i = <span class="s">0</span>; i &lt; n; ++i) {
     sum = sum + value[i];
 }</pre>
-<div class="eg"><p>리덕션은 "숫자 여러 개를 대표 숫자 하나로 줄이는 계산"이다. 합계, 곱, 최댓값, 평균이 모두 여기에 속한다.</p></div>
+<div class="eg"><p>리덕션은 "숫자 여러 개를 대표 숫자 하나로 줄이는 계산"이다.<br>합계, 곱, 최댓값, 평균이 모두 여기에 속한다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> 초기값은 연산마다 다름. sum = 0, product = 1(✘ 0), max = −∞, min = +∞. product를 0으로 초기화하면 결과가 항상 0.</div>
 
 <h3>10-2 토너먼트와 병렬 리덕션 트리</h3>
@@ -5095,7 +5095,7 @@ __syncthreads();
 </svg>
 <figcaption><b>그림 10-13</b> 토너먼트(tournament) 트리 = 두 명씩 겨뤄 승자만 상위 노드로 진출, 단계별 노드 수 1·2·4·8·16 (final·semi-final·quarter-final 라벨)</figcaption>
 </figure>
-<div class="ex"><p>월드컵 예선을 경기장 하나에서 한 경기씩 치르면 대회가 한없이 길어진다. 여러 도시에서 예선 경기를 동시에 치르면 하루에 한 라운드를 끝낼 수 있고, 라운드마다 팀 수가 절반으로 줄어든다. GPU 리덕션도 thread들이 한 라운드의 비교를 동시에 하고 다음 라운드로 넘어간다.</p></div>
+<div class="ex"><p>월드컵 예선을 경기장 하나에서 한 경기씩 치르면 대회가 한없이 길어진다.<br>여러 도시에서 예선 경기를 동시에 치르면 하루에 한 라운드를 끝낼 수 있고, 라운드마다 팀 수가 절반으로 줄어든다. GPU 리덕션도 thread들이 한 라운드의 비교를 동시에 하고 다음 라운드로 넘어간다.</p></div>
 <p>같은 생각을 리덕션 연산에 적용한 것이 <span class="k">병렬 리덕션 트리</span>(parallel reduction tree) 알고리즘이다. 그림 10-14처럼 입력 16개가 단계마다 두 개씩 연산되어 절반으로 줄고, log<sub>2</sub> 16 = 4 단계 만에 결과 하나가 남는다.</p>
 <figure class="fig" data-fig="ch10-u07-fig03">
 <svg viewBox="0 0 440 332" role="img" aria-label="병렬 리덕션 트리: 입력 16개가 operation 쌍별 연산으로 step 1부터 step 4까지 줄어 최종 결과 1개가 됨" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto">
@@ -5831,8 +5831,8 @@ ForwardIt max_element( ForwardIt first, ForwardIt last, Compare comp );</pre>
 <figcaption><b>그림 10-21</b> tx 조건별 max 비교 = 조건 5개(tx % 2 ~ tx % 32), 조건을 만족하는 칸이 tx+1·2·4·8·16 칸과 비교 → element #0</figcaption>
 </figure>
 <p class="memo">슬라이드 29~31쪽 그림은 shared memory의 앞쪽 16칸만 그린 것이다. 마지막 줄(stride = 16, <code>tx % 32 == 0</code>)의 비교 대상 a[16]은 그림 밖에 있다. 원소가 16개뿐이면 stride 1, 2, 4, 8의 4단계로 끝난다.</p>
-<div class="ex"><p>토너먼트에서 진 선수는 다음 라운드에 나오지 않는다. 여기서도 비교가 끝나면 앞쪽 thread가 winner를 자기 칸에 들고 가고 뒤쪽 thread는 할 일이 없어진다. 그래서 0번 thread는 1번, 2번, 4번, 8번 thread의 칸과 차례로 겨루고 마지막에 block 최댓값을 갖는다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> stride = 비교하는 두 원소 사이 거리(1, 2, 4, …). 살아남는 thread 조건은 stride가 아니라 2 × stride의 배수. stride = 1이면 <code>tx % 2 == 0</code>(✘ <code>tx % 1</code>).</div>
+<div class="ex"><p>토너먼트에서 진 선수는 다음 라운드에 나오지 않는다.<br>여기서도 비교가 끝나면 앞쪽 thread가 winner를 자기 칸에 들고 가고 뒤쪽 thread는 할 일이 없어진다.<br>그래서 0번 thread는 1번, 2번, 4번, 8번 thread의 칸과 차례로 겨루고 마지막에 block 최댓값을 갖는다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> stride = 비교하는 두 원소 사이 거리(1, 2, 4, …).<br>살아남는 thread 조건은 stride가 아니라 2 × stride의 배수. stride = 1이면 <code>tx % 2 == 0</code>(✘ <code>tx % 1</code>).</div>
 
 <h3>10-2 stride 일반화와 kernel_max_reduce</h3>
 <p>단계마다 비교 코드를 따로 쓰면 너무 길어지므로 stride 값의 변화를 식 하나로 일반화한다. stride를 1부터 두 배씩 키우는 for-loop 하나로 모든 단계를 처리한다.</p>
@@ -6116,7 +6116,7 @@ GPU max warp shuffle kernel: elapsed time = 3.488 msec</pre></div>
 <figcaption><b>그림 10-25</b> 실행 시간 비교(msec) = CUDA 1G elements·ROCm 512M elements × 방식 5개, 원자료 수치 그대로(콘솔 출력은 주요 줄만 발췌) (강의자료 10주차 8쪽)</figcaption>
 </figure>
 <p>원인은 할 일이 없어진 thread가 여러 warp에 흩어져 있다는 점이다. 한 warp 안에 아직 일하는 thread가 하나라도 남아 있으면, control unit은 그 warp 전체를 끝까지 실행해야 한다.</p>
-<div class="eg"><p>지난 시간의 리덕션은 쉬는 thread가 warp마다 섞여 있어서 어떤 warp도 일찍 끝나지 못했다. 이번 강의의 기법들은 쉬는 thread를 줄이거나 한쪽으로 몰아서 이 낭비를 없앤다.</p></div>
+<div class="eg"><p>지난 시간의 리덕션은 쉬는 thread가 warp마다 섞여 있어서 어떤 warp도 일찍 끝나지 못했다.<br>이번 강의의 기법들은 쉬는 thread를 줄이거나 한쪽으로 몰아서 이 낭비를 없앤다.</p></div>
 
 <h3>10-3 Reversed Order Reduction 원리</h3>
 <p><span class="k">Reversed Order Reduction</span>은 일하는 thread를 앞쪽에 연속적(consecutive)으로 모으는 리덕션이다. 불필요한 thread가 한 warp에 모이면 그 warp 전체를 일찍 끝낼 수 있기 때문이다.</p>
@@ -6250,7 +6250,7 @@ GPU max warp shuffle kernel: elapsed time = 3.488 msec</pre></div>
 <figcaption><b>그림 10-26</b> Reversed Order Reduction 단계별 트리 = 16칸 로드 후 i+8 칸과 i 칸을 max 비교, 8→4→2→1칸으로 줄여 element #0에 모음 / 검은 화살표 일반 비교, 주황 화살표 a[0]으로 모이는 경로, 보라 양방향 화살표 warp terminated 구간(활성 스레드 없음) 3개</figcaption>
 </figure>
 <p>다음 단계에서는 남은 8개를 다시 절반으로 나눠 a[0]과 a[4]를 비교하고, a[2], a[1]까지 내려가면 element #0에 최댓값이 남는다. 교수님은 이전 방식이 바로 옆 원소와 겨뤘다면, 이번에는 가장 멀리 있는 원소와 겨룬다고 설명했다.</p>
-<div class="ex"><p>32인승 버스 여러 대에 승객이 한두 명씩 흩어져 남아 있으면 모든 버스를 계속 운행해야 한다. 남은 승객을 앞쪽 버스에 모아 태우면 뒤쪽 버스는 바로 차고로 돌려보낼 수 있다. 버스가 warp, 승객이 아직 일하는 thread에 해당한다.</p></div>
+<div class="ex"><p>32인승 버스 여러 대에 승객이 한두 명씩 흩어져 남아 있으면 모든 버스를 계속 운행해야 한다.<br>남은 승객을 앞쪽 버스에 모아 태우면 뒤쪽 버스는 바로 차고로 돌려보낼 수 있다.<br>버스가 warp, 승객이 아직 일하는 thread에 해당한다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> early terminate는 warp 단위. thread 하나가 할 일이 없어져도 같은 warp에 일하는 thread가 남아 있으면 warp는 계속 실행됨 → 일하는 thread를 앞쪽에 모아야 효과 있음.</div>
 
 <h3>10-3 stride 계산과 kernel_max_reversed</h3>
@@ -6572,7 +6572,7 @@ __syncthreads();
 <figcaption><b>그림 10-29</b> Act First 구현 = 추가 parallel load 후 첫 max를 즉시 수행해 thread 개수를 절반으로 줄임, 8칸 → 4칸 → 2칸 → element #0, 화살표 위 max(a[0],a[k]) 표기는 원자료 그대로 (강의자료 10주차 19쪽)</figcaption>
 </figure>
 <p>교수님은 shared memory를 두 배로 잡아 두 번 load하는 방법을 먼저 설명하고, 실제 구현에서는 load하면서 바로 max를 구하는 쪽을 더 선호한다고 했다. 두 값은 한 번 비교하고 버릴 값이므로 shared memory 버퍼를 두 배로 잡을 필요가 없다.</p>
-<div class="ex"><p>답안지 1,024장에서 최고점을 찾는다고 가정한다. 조교 1,024명이 한 장씩 들고 와서 절반이 곧바로 쉬는 것보다, 조교 512명이 두 장씩 들고 오면서 그 자리에서 높은 점수 한 장만 남기는 편이 낫다. 조교 수는 절반이 되고, 첫 번째 비교도 오는 길에 이미 끝난다.</p></div>
+<div class="ex"><p>답안지 1,024장에서 최고점을 찾는다고 가정한다.<br>조교 1,024명이 한 장씩 들고 와서 절반이 곧바로 쉬는 것보다, 조교 512명이 두 장씩 들고 오면서 그 자리에서 높은 점수 한 장만 남기는 편이 낫다.<br>조교 수는 절반이 되고, 첫 번째 비교도 오는 길에 이미 끝난다.</p></div>
 
 <h3>10-3 kernel_max_act_first 구현</h3>
 <p>kernel_max_act_first는 kernel_max_reversed에서 데이터를 읽는 한 줄과 커널 실행 설정만 바꾼 것이다. thread 수를 절반으로 줄였으므로 grid 크기와 두 번째 값을 읽을 거리(strideFirst)를 함께 정해야 한다.</p>
@@ -6731,7 +6731,7 @@ __device__ <span class="kw">inline void</span> warp_max(<span class="kw">volatil
 </svg>
 <figcaption><b>그림 10-31</b> warp_max 6단계 언롤 트리 = tx+32 → 16 → 8 → 4 → 2 → 1 순서, 최대값이 element #0으로 모임, 회색 칸 = 계산되나 무시 (강의자료 10주차 25쪽)</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> blockDim 1024 → reversed 반복은 stride 512, 256, …, 1의 10번. 그중 마지막 6번(stride 32, 16, 8, 4, 2, 1)을 warp_max로 unroll. warp 안 → <code>__syncthreads()</code> 불필요, <code>if (tx &lt; s)</code> 불필요.</div>
+<div class="exam"><strong>시험 포인트</strong> blockDim 1024 → reversed 반복은 stride 512, 256, …, 1의 10번.<br>그중 마지막 6번(stride 32, 16, 8, 4, 2, 1)을 warp_max로 unroll. warp 안 → <code>__syncthreads()</code> 불필요, <code>if (tx &lt; s)</code> 불필요.</div>
 
 <h3>10-3 volatile 키워드</h3>
 <p>warp_max의 매개변수 <code>volatile int* sData</code>에는 <span class="k">volatile</span> 키워드가 붙어 있다. 교수님은 이 키워드를 빼면 warp_max가 제대로 동작하지 않으므로 꼭 넣어야 한다고 강조했다.</p>
@@ -6827,9 +6827,9 @@ __device__ <span class="kw">inline void</span> warp_max(<span class="kw">volatil
 <figcaption><b>그림 10-32</b> volatile 없을 때 컴파일러 최적화 누락 = 두 max를 한 식으로 묶음 → a[tx+1], a[tx+2] 갱신 생략 → 실패, volatile 선언으로 최적화 중지 (강의자료 10주차 27쪽)</figcaption>
 </figure>
 <p>warp_max는 warp 안의 thread들이 한 줄씩 함께 실행하면서, 앞 줄에서 다른 thread가 shared memory에 쓴 값을 다음 줄에서 읽는다는 가정 위에 있다. 컴파일러가 중간 결과를 shared memory에 쓰지 않거나 다시 읽지 않으면 이 가정이 깨지므로, volatile로 매번 실제 메모리를 읽고 쓰게 한다.</p>
-<div class="ex"><p>a = {3, 1, 2, 9}이고 thread 0, 1이 함께 실행된다고 가정한다. 정상이라면 step 1에서 a[0] = max(3, 2) = 3, a[1] = max(1, 9) = 9가 되고, step 2에서 a[0] = max(3, 9) = 9가 된다. 컴파일러가 합친 식 a[0] = max(3, max(1, 2))는 갱신 전 a[1]을 읽으므로 3이 되어 9를 놓친다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> volatile = 컴파일러 최적화 금지(no optimization by the compiler). warp_max에서는 <code>volatile int* sData</code>로 shared memory 읽기·쓰기를 줄마다 실제로 수행시킴. 빼면 중간 값이 갱신되지 않아 실패(failure).</div>
-<div class="trap"><strong>헷갈림 주의</strong> volatile ≠ 동기화. volatile은 컴파일러의 최적화만 막음. 서로 다른 warp 사이의 순서는 여전히 <code>__syncthreads()</code>로 맞춰야 하고, warp_max를 쓰는 것은 한 warp만 남은 뒤부터.</div>
+<div class="ex"><p>a = {3, 1, 2, 9}이고 thread 0, 1이 함께 실행된다고 가정한다.<br>정상이라면 step 1에서 a[0] = max(3, 2) = 3, a[1] = max(1, 9) = 9가 되고, step 2에서 a[0] = max(3, 9) = 9가 된다.<br>컴파일러가 합친 식 a[0] = max(3, max(1, 2))는 갱신 전 a[1]을 읽으므로 3이 되어 9를 놓친다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> volatile = 컴파일러 최적화 금지(no optimization by the compiler). warp_max에서는 <code>volatile int* sData</code>로 shared memory 읽기·쓰기를 줄마다 실제로 수행시킴.<br>빼면 중간 값이 갱신되지 않아 실패(failure).</div>
+<div class="trap"><strong>헷갈림 주의</strong> volatile ≠ 동기화. volatile은 컴파일러의 최적화만 막음.<br>서로 다른 warp 사이의 순서는 여전히 <code>__syncthreads()</code>로 맞춰야 하고, warp_max를 쓰는 것은 한 warp만 남은 뒤부터.</div>
 
 <h3>10-3 kernel_max_single_warp</h3>
 <p>kernel_max_single_warp는 act first 커널에 warp_max를 붙인 것이다. stride가 32보다 큰 동안만 반복문을 돌고, 남은 일은 0~31번 thread로 이루어진 warp 하나가 warp_max로 끝낸다.</p>
@@ -6896,8 +6896,8 @@ T __shfl_xor_sync(<span class="kw">unsigned</span> mask, T var, <span class="kw"
 <tr><td><code>__shfl_xor_sync</code></td><td>bitwise XOR of own lane ID(자기 lane ID와 XOR한 lane)</td><td>laneMask</td></tr>
 </table></div>
 <p>이번 리덕션에서 쓰는 함수는 <span class="k">__shfl_xor_sync</span>이다. 자기 lane ID와 laneMask를 XOR한 lane의 var 값을 가져온다.</p>
-<div class="ex"><p>lane 5(이진수 00101)가 laneMask 16, 8, 4, 2, 1로 __shfl_xor_sync를 부르면 각각 lane 21, 13, 1, 7, 4의 값을 받는다. 같은 laneMask를 쓰면 lane 4도 lane 5의 값을 받으므로, 두 lane이 서로 값을 맞바꾸는 셈이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> <code>__shfl_up_sync</code> = ID가 더 작은(lower) lane에서 복사, <code>__shfl_down_sync</code> = ID가 더 큰(higher) lane에서 복사. 이름의 up·down과 반대로 외우기 쉬움.</div>
+<div class="ex"><p>lane 5(이진수 00101)가 laneMask 16, 8, 4, 2, 1로 __shfl_xor_sync를 부르면 각각 lane 21, 13, 1, 7, 4의 값을 받는다.<br>같은 laneMask를 쓰면 lane 4도 lane 5의 값을 받으므로, 두 lane이 서로 값을 맞바꾸는 셈이다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>__shfl_up_sync</code> = ID가 더 작은(lower) lane에서 복사, <code>__shfl_down_sync</code> = ID가 더 큰(higher) lane에서 복사.<br>이름의 up·down과 반대로 외우기 쉬움.</div>
 
 <h3>10-3 warp_max_shuffle과 kernel_max_warp_shuffle</h3>
 <p><span class="k">warp_max_shuffle</span>은 warp_max를 shuffle 함수로 다시 쓴 device 함수이다. 첫 비교만 shared memory에서 하고, 나머지 비교는 각 lane의 register 변수 value를 서로 교환해서 처리한다.</p>
@@ -7027,7 +7027,7 @@ GPU max warp shuffle kernel: elapsed time = 12.108 msec</pre></div>
 
 <section id="ch11">
 <h2><span class="n">11</span>선형·모두 찾기·이진 탐색</h2>
-<div class="sum"><b class="t">한 줄 요약</b>선형 탐색·모두 찾기·이진 탐색을 CPU와 CUDA atomic·range·stride 커널로 비교함. GPU는 atomicMin(첫 위치)·atomicAdd(저장 칸)로 결과를 모음. 선형 탐색 worst case와 모두 찾기는 stride가 가장 빠르고, 이진 탐색은 CUDA가 CPU STL보다 느림.</div>
+<div class="sum"><b class="t">한 줄 요약</b>선형 탐색·모두 찾기·이진 탐색을 CPU와 CUDA atomic·range·stride 커널로 비교함. GPU는 atomicMin(첫 위치)·atomicAdd(저장 칸)로 결과를 모음.<br>선형 탐색 worst case와 모두 찾기는 stride가 가장 빠르고, 이진 탐색은 CUDA가 CPU STL보다 느림.</div>
 <h3>11-1 선형 탐색 문제</h3>
 <p>11주차 첫 강의는 <span class="k">선형 탐색</span>(linear search)을 CPU와 CUDA로 구현하고 속도를 비교한다. 정렬되지 않은 데이터에서 값을 찾는 일은 자료구조·알고리즘의 기본 문제이며, GPU 병렬화가 언제 이득인지 따져 보기 좋은 예제이다.</p>
 <p><span class="k">탐색 문제</span>(search problem)는 주어진 n개의 element에서 값 x를 찾는 문제이다. 선형 탐색은 다음 가정 위에서 앞에서부터 하나씩 비교한다.</p>
@@ -7083,8 +7083,8 @@ GPU max warp shuffle kernel: elapsed time = 12.108 msec</pre></div>
 <li>확률적으로 N / BOUND = <b>1073.74</b>개 정도의 target value가 존재</li>
 <li>그중 <span class="k">제일 먼저 나오는 1개</span>만 찾음</li>
 </ul>
-<div class="ex"><p>값이 0 ~ 999,999 중 하나로 고르게 나온다면, 어떤 값 하나가 나올 확률은 1/1,000,000이다. 원소가 1,073,741,824개이므로 같은 값은 평균 1,073,741,824 / 1,000,000 ≈ 1073.74번 나온다. 그래서 "모두 찾기"가 아니라 "가장 앞의 1개"로 문제를 좁혀야 답이 하나로 정해진다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 선형 탐색 = unsorted 배열을 앞에서부터 비교, O(n). 예제 설정 N = 1G(1024³), BOUND = 1000 × 1000, 값 범위 0 ~ 999,999, target 개수 기대값 N / BOUND ≈ 1073.74개, 찾는 것은 제일 앞의 1개.</div>
+<div class="ex"><p>값이 0 ~ 999,999 중 하나로 고르게 나온다면, 어떤 값 하나가 나올 확률은 1/1,000,000이다.<br>원소가 1,073,741,824개이므로 같은 값은 평균 1,073,741,824 / 1,000,000 ≈ 1073.74번 나온다.<br>그래서 "모두 찾기"가 아니라 "가장 앞의 1개"로 문제를 좁혀야 답이 하나로 정해진다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 선형 탐색 = unsorted 배열을 앞에서부터 비교, O(n).<br>예제 설정 N = 1G(1024³), BOUND = 1000 × 1000, 값 범위 0 ~ 999,999, target 개수 기대값 N / BOUND ≈ 1073.74개, 찾는 것은 제일 앞의 1개.</div>
 
 <h3>11-1 lin-search.cu 변수와 CPU for-loop 구현</h3>
 <p>예제 소스 lin-search.cu는 먼저 문제 크기와 결과를 담을 index 변수를 전역으로 둔다. 찾은 위치를 저장할 index는 "아직 못 찾음"을 나타낼 수 있도록 답이 될 수 없는 값으로 초기화한다.</p>
@@ -7252,7 +7252,7 @@ CUDA_CHECK_ERROR();
 </ul>
 <p>교수님은 atomic operation이 빠르지 않을 것이라 예상했고 실제로도 빠르지 않았다고 설명했다. 원소 하나에 thread 하나는 비효율적이라는 판단에서 다음 range 방식이 나온다.</p>
 <div class="exam"><strong>시험 포인트</strong> atomic 방식 = thread 1개 ↔ element 1개, 찾으면 <code>atomicMin(&amp;devIndex, i)</code> → 가장 앞 index. 데이터는 <code>cudaMemcpy(…, cudaMemcpyHostToDevice)</code>로 꼭 복사, 결과 <code>devIndex</code>는 <code>cudaMemcpyFromSymbol</code>로 꼭 host에 복사해 확인(교수님 강조).</div>
-<div class="trap"><strong>헷갈림 주의</strong> 첫 번째 위치를 찾으므로 atomicMin(✘ atomicMax, ✘ 단순 대입). 초기값도 INT_MAX여야 함 → −1로 두면 atomicMin이 항상 −1을 남겨 찾은 index가 반영되지 않음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 첫 번째 위치를 찾으므로 atomicMin(✘ atomicMax, ✘ 단순 대입).<br>초기값도 INT_MAX여야 함 → −1로 두면 atomicMin이 항상 −1을 남겨 찾은 index가 반영되지 않음.</div>
 
 <h3>11-1 CUDA range 방식</h3>
 <p>range 방식은 thread 1개가 연속된 <span class="k">LEN</span>개 element를 검사하도록 바꾼 설계이다. thread 수를 줄이고 thread마다 일을 늘려 효율을 높이려는 아이디어이다.</p>
@@ -7413,8 +7413,8 @@ CUDA_CHECK_ERROR();</pre>
 <li>실행 구성 = gridDim 1,024 × blockDim 1,024 → total thr 1,048,576(range 방식과 같음)</li>
 <li>실행 시간 = CUDA <b>2.898 msec</b>(GPU 구현 중 가장 빠름), ROCm <b>11.516 msec</b>(atomic 11.467 msec와 비슷)</li>
 </ul>
-<div class="ex"><p>책 1,048,576권을 1,024명이 나눠 검사하는 상황을 생각해 본다. range 방식은 한 사람이 책장 한 칸(연속 1,024권)을 통째로 맡아서, 같은 순간에 사람들이 서로 멀리 떨어진 칸에 흩어져 있다. stride 방식은 1,024명이 나란히 서서 앞의 1,024권을 한 권씩 동시에 보고, 다 같이 다음 1,024권으로 옮겨 간다. 맡은 권수는 같아도 한꺼번에 가져오는 책이 붙어 있어 빠르다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> range: thread i → [i·LEN, (i+1)·LEN) 연속 구간, grid = N / (LEN·blockDim). stride: thread i → i, i+STRIDE, i+2·STRIDE, …, grid = STRIDE / blockDim. thread 수(1M)·검사 개수(1,024개)는 같고 접근 패턴만 다름 → stride가 빠름. 교수님이 grid dimension이 줄어든 점을 주의하라고 함.</div>
+<div class="ex"><p>책 1,048,576권을 1,024명이 나눠 검사하는 상황을 생각해 본다. range 방식은 한 사람이 책장 한 칸(연속 1,024권)을 통째로 맡아서, 같은 순간에 사람들이 서로 멀리 떨어진 칸에 흩어져 있다. stride 방식은 1,024명이 나란히 서서 앞의 1,024권을 한 권씩 동시에 보고, 다 같이 다음 1,024권으로 옮겨 간다.<br>맡은 권수는 같아도 한꺼번에 가져오는 책이 붙어 있어 빠르다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> range: thread i → [i·LEN, (i+1)·LEN) 연속 구간, grid = N / (LEN·blockDim). stride: thread i → i, i+STRIDE, i+2·STRIDE, …, grid = STRIDE / blockDim. thread 수(1M)·검사 개수(1,024개)는 같고 접근 패턴만 다름 → stride가 빠름.<br>교수님이 grid dimension이 줄어든 점을 주의하라고 함.</div>
 <div class="trap"><strong>헷갈림 주의</strong> range = thread마다 붙어 있는 구간(이웃 thread끼리 LEN칸 떨어짐), stride = thread마다 STRIDE 간격(이웃 thread끼리 1칸 차이). 09-3절 Stride를 고려한 Access와 같은 원리.</div>
 
 <h3>11-1 정상 경우 실행 결과 비교</h3>
@@ -7534,9 +7534,9 @@ NOT FOUND: target value '1000000' not found</div>
 <li>CUDA stride는 CPU for-loop보다 약 70배, C++ find보다 약 35배 빠름</li>
 <li>ROCm(512M) = CPU for-loop 231.610, C++ find 161.180, atomic 11.445, range 1295.808, stride 14.106 msec</li>
 </ul>
-<div class="ex"><p>정상 경우 CPU는 1,073,741,824개 중 1,671,867번째에서 멈췄다. 전체를 다 읽으면 약 1,073,741,824 / 1,671,867 ≈ 642배 더 읽어야 하므로 0.324 msec × 642 ≈ 208 msec가 예상되고, 실제 worst case 201.369 msec와 거의 맞는다.</p></div>
+<div class="ex"><p>정상 경우 CPU는 1,073,741,824개 중 1,671,867번째에서 멈췄다.<br>전체를 다 읽으면 약 1,073,741,824 / 1,671,867 ≈ 642배 더 읽어야 하므로 0.324 msec × 642 ≈ 208 msec가 예상되고, 실제 worst case 201.369 msec와 거의 맞는다.</p></div>
 <p>결론적으로 첫 1개만 찾는 문제에서 CPU가 빨랐던 것은 전부 검사하지 않았기 때문이다. 못 찾는 경우까지 감안해 전수 조사를 하면 CUDA의 stride 방식이 가장 효과적이다.</p>
-<div class="exam"><strong>시험 포인트</strong> worst case = targetValue 1000000(범위 밖) → 전체 검색, 모두 NOT FOUND. CPU for-loop 201.369, find 100.683 msec로 급증, CUDA stride 2.893 msec로 가장 빠름. 교수님이 "CPU가 빠른 것은 전부 찾지 않아서"라는 점을 주의하라고 강조함.</div>
+<div class="exam"><strong>시험 포인트</strong> worst case = targetValue 1000000(범위 밖) → 전체 검색, 모두 NOT FOUND. CPU for-loop 201.369, find 100.683 msec로 급증, CUDA stride 2.893 msec로 가장 빠름.<br>교수님이 "CPU가 빠른 것은 전부 찾지 않아서"라는 점을 주의하라고 강조함.</div>
 <div class="trap"><strong>헷갈림 주의</strong> 정상 경우 1위 = C++ find, worst case 1위 = CUDA stride. GPU 커널 시간은 두 경우 거의 같음(3.729 → 3.714, 2.898 → 2.893 msec), 달라지는 것은 CPU 쪽.</div>
 
 <h3>11-2 모두 찾기 문제</h3>
@@ -7600,8 +7600,8 @@ NOT FOUND: target value '1000000' not found</div>
 <text x="156" y="257" style="fill:var(--ink);font-size:14px">보라색 화살표: 발견 위치 표시</text>
 </svg><figcaption><b>그림 11-9</b> 선형 탐색 = 배열을 왼쪽에서 오른쪽으로 한 칸씩 비교, 값 99가 나오는 칸(5번째, 7번째)마다 found 표시</figcaption></figure>
 <p>구현 방법은 11-1절과 같은 순서로 바꿔 간다. CPU for-loop, C++ find, CUDA atomic, range, stride 방식을 차례로 만들고, 마지막에 새로운 CUDA 구현을 하나 더 시도한다.</p>
-<div class="ex"><p>시험지 더미에서 "이름이 빠진 답안"을 찾는 일로 생각하면 된다. 한 장만 찾으면 되는 경우는 처음 발견한 순간 멈출 수 있다. 빠진 답안을 모두 골라내야 하면 몇 장을 찾았든 마지막 장까지 넘겨 봐야 하고, 찾은 답안의 번호도 따로 적어 두어야 한다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 선형 탐색(11-1) = 제일 먼저 나오는 1개 → 찾으면 일찍 끝날 수 있음. 모두 찾기(11-2) = 모든 위치 → 항상 끝까지 검사, 결과도 index 1개가 아니라 index 배열.</div>
+<div class="ex"><p>시험지 더미에서 "이름이 빠진 답안"을 찾는 일로 생각하면 된다.<br>한 장만 찾으면 되는 경우는 처음 발견한 순간 멈출 수 있다.<br>빠진 답안을 모두 골라내야 하면 몇 장을 찾았든 마지막 장까지 넘겨 봐야 하고, 찾은 답안의 번호도 따로 적어 두어야 한다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 선형 탐색(11-1) = 제일 먼저 나오는 1개 → 찾으면 일찍 끝날 수 있음.<br>모두 찾기(11-2) = 모든 위치 → 항상 끝까지 검사, 결과도 index 1개가 아니라 index 배열.</div>
 
 <h3>11-2 예제 문제와 index 배열</h3>
 <p>예제 문제의 크기와 target value를 고르는 방법은 11-1절과 같다. 달라지는 점은 target이 여러 개 있으므로, 찾은 위치를 담을 <span class="k">index 배열</span>이 필요하다는 것이다.</p>
@@ -7628,8 +7628,8 @@ NOT FOUND: target value '1000000' not found</div>
 <li><code>devNumFound</code> = GPU 커널들이 함께 쓰는 <code>__device__</code> 변수</li>
 </ul>
 <p>기대 개수만큼만 잡으면 난수가 한쪽으로 몰린 경우 결과를 다 담지 못한다. 그래서 여유 있게 4배를 잡는다. 교수님은 4라는 숫자에 특별한 의미는 없고, 이보다 많이 나온다면 난수 함수에 문제가 있는 수준이라고 설명했다.</p>
-<div class="ex"><p>C의 정수 나눗셈으로 계산하면 <code>N / BOUND</code> = 1,073,741,824 / 1,000,000 = 1073(소수점 아래 버림)이고, <code>numIndex</code> = 1073 × 4 = 4292이다. 실제 실행에서는 1042개를 찾았으므로 4292칸이면 충분하다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 모두 찾기 = 결과가 index 여러 개 → index 배열 + 찾은 개수(numFound) 필요. 배열 크기 numIndex = N / BOUND * 4(기대값 약 1073.74개의 4배 여유).</div>
+<div class="ex"><p>C의 정수 나눗셈으로 계산하면 <code>N / BOUND</code> = 1,073,741,824 / 1,000,000 = 1073(소수점 아래 버림)이고, <code>numIndex</code> = 1073 × 4 = 4292이다.<br>실제 실행에서는 1042개를 찾았으므로 4292칸이면 충분하다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 모두 찾기 = 결과가 index 여러 개 → index 배열 + 찾은 개수(numFound) 필요.<br>배열 크기 numIndex = N / BOUND * 4(기대값 약 1073.74개의 4배 여유).</div>
 
 <h3>11-2 CPU for-loop 구현</h3>
 <p>CPU 버전은 11-1절의 for-loop에서 두 가지만 바꾼다. 찾아도 멈추지 않고 끝까지 돌며, 찾을 때마다 index 배열의 다음 칸에 위치를 저장한다.</p>
@@ -7658,7 +7658,7 @@ kernel_cpu_lin_search(ptrSrc, N, targetValue);
 ...
 printf(<span class="s">"%d locations found: "</span>, numFound);
 printArray(numFound, ptrIndex);</pre>
-<div class="exam"><strong>시험 포인트</strong> <code>ptrIndex[numFound++] = i;</code> = 후위 증가 → 저장은 증가 전 칸, 끝나면 numFound = 찾은 개수. 선형 탐색과 달리 찾아도 멈추지 않음.</div>
+<div class="exam"><strong>시험 포인트</strong> <code>ptrIndex[numFound++] = i;</code> = 후위 증가 → 저장은 증가 전 칸, 끝나면 numFound = 찾은 개수.<br>선형 탐색과 달리 찾아도 멈추지 않음.</div>
 
 <h3>11-2 CPU for-loop 실행 결과</h3>
 <p>CPU for-loop 버전의 결과는 이후 모든 구현의 기준이 된다. 다른 구현도 같은 개수, 같은 위치를 찾아야 맞게 구현된 것이고, 그다음에 비교할 것은 실행 시간이다.</p>
@@ -7719,7 +7719,7 @@ InputIterator find(InputIterator first, InputIterator last, <span class="kw">con
 <li>if (ptr == end) → 더 이상 없음, 종료</li>
 </ol>
 <div class="eg"><p>찾은 자리 바로 뒤에서부터 다시 찾는 일을, 더 찾을 것이 없을 때까지 되풀이하는 방법이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 새 시작점 = ptr + 1(찾은 칸의 다음 칸). ptr 그대로 다시 부르면 같은 칸을 계속 찾아 끝나지 않음. 종료 조건 = find가 end(last)를 돌려줄 때.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 새 시작점 = ptr + 1(찾은 칸의 다음 칸). ptr 그대로 다시 부르면 같은 칸을 계속 찾아 끝나지 않음.<br>종료 조건 = find가 end(last)를 돌려줄 때.</div>
 
 <h3>11-2 search-all.cu의 find 반복과 실행 결과</h3>
 <p>search-all.cu는 find 반복을 따로 함수로 만들지 않고 main 안에 do-while 루프로 넣었다. begin을 int offset으로 두고, 찾은 포인터를 배열 index로 바꿔 저장한다.</p>
@@ -7840,7 +7840,7 @@ InputIterator find(InputIterator first, InputIterator last, <span class="kw">con
 <li><code>if (index &lt; numIndex)</code> = index 배열 크기(numIndex)를 넘으면 저장하지 않음 → 배열 밖 쓰기 방지</li>
 <li><code>pIndex[index] = i;</code> = 찾은 element의 위치 i를 저장</li>
 </ul>
-<div class="ex"><p>은행 창구의 번호표 기계와 같다. 손님(thread)이 동시에 여러 명 와도 번호표 기계(atomicAdd)는 한 번에 한 장씩 차례로 번호를 뽑아 주므로 두 사람이 같은 번호를 받지 않는다. 손님은 받은 번호의 창구(index 배열 칸)로 가서 자기 일(위치 저장)을 하면 된다.</p></div>
+<div class="ex"><p>은행 창구의 번호표 기계와 같다.<br>손님(thread)이 동시에 여러 명 와도 번호표 기계(atomicAdd)는 한 번에 한 장씩 차례로 번호를 뽑아 주므로 두 사람이 같은 번호를 받지 않는다.<br>손님은 받은 번호의 창구(index 배열 칸)로 가서 자기 일(위치 저장)을 하면 된다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> search all atomic 방식 = thread 1개당 element 1개, 찾으면 <code>int index = atomicAdd(&amp;devNumFound, 1); pIndex[index] = i;</code>. atomic 연산은 찾은 개수(저장 위치)에 적용, 반환값 = 증가 전 값.</div>
 <div class="trap"><strong>헷갈림 주의</strong> 11-1절 선형 탐색 = <code>atomicMin(&amp;devIndex, i)</code>로 가장 앞 위치 1개만 남김. 11-2절 모두 찾기 = <code>atomicAdd(&amp;devNumFound, 1)</code>로 저장 칸을 받아 모든 위치를 배열에 저장.</div>
 
@@ -7985,7 +7985,7 @@ InputIterator find(InputIterator first, InputIterator last, <span class="kw">con
 </ul>
 <p>range 방식이 느린 까닭은 global memory 접근 패턴이 나쁘기 때문이다. 같은 순간 이웃 thread들이 LEN칸씩 떨어진 주소를 읽어 한 warp의 메모리 접근이 흩어진다. 11-1절 선형 탐색에서 본 결과가 모두 찾기에서도 다시 확인된 것이다.</p>
 <p class="memo">ROCm(512M) 실행에서는 range 방식의 gridDim이 512, total thr가 524,288이다. N이 절반이므로 grid도 절반이 된다.</p>
-<div class="exam"><strong>시험 포인트</strong> range 방식 = thread i → [i·LEN, (i+1)·LEN), LEN = 1,024, grid = (N + LEN·blockDim − 1) / (LEN·blockDim). 1M threads로 1G 검사. 결과 = CUDA 8.256, ROCm 316.920 msec → 접근 패턴이 나빠 atomic보다 느림.</div>
+<div class="exam"><strong>시험 포인트</strong> range 방식 = thread i → [i·LEN, (i+1)·LEN), LEN = 1,024, grid = (N + LEN·blockDim − 1) / (LEN·blockDim). 1M threads로 1G 검사.<br>결과 = CUDA 8.256, ROCm 316.920 msec → 접근 패턴이 나빠 atomic보다 느림.</div>
 
 <h3>11-2 CUDA stride 방식</h3>
 <p>stride 방식도 1M threads로 1G elements를 검사하지만, thread 1개가 연속 구간이 아니라 <span class="k">STRIDE</span> 간격으로 떨어진 element들을 검사한다. 이렇게 하면 같은 순간 이웃 thread가 이웃 주소를 읽으므로 global memory 접근이 빨라진다.</p>
@@ -8072,7 +8072,7 @@ InputIterator find(InputIterator first, InputIterator last, <span class="kw">con
 </ul>
 <p>교수님은 실행 결과를 보고 atomic 방식에 가깝거나 더 빠른 stride 방식이 가장 효과적이라는 것을 다시 확인했다고 정리했다.</p>
 <div class="exam"><strong>시험 포인트</strong> stride 방식 = thread i → i, i+STRIDE, i+2·STRIDE, …, STRIDE = 1024 * 1,024, grid = (STRIDE + blockDim − 1) / blockDim. 이웃 thread가 이웃 주소 접근 → global memory 접근 패턴이 좋음 → CUDA 2.907 msec로 가장 빠름.</div>
-<div class="trap"><strong>헷갈림 주의</strong> range와 stride는 thread 수(1M), thread당 검사 개수(1,024개)가 같음. 다른 것은 접근 패턴뿐 = range는 이웃 thread끼리 LEN(1,024)칸 떨어짐, stride는 이웃 thread끼리 1칸 차이. grid 식도 range는 N / (LEN·blockDim), stride는 STRIDE / blockDim.</div>
+<div class="trap"><strong>헷갈림 주의</strong> range와 stride는 thread 수(1M), thread당 검사 개수(1,024개)가 같음.<br>다른 것은 접근 패턴뿐 = range는 이웃 thread끼리 LEN(1,024)칸 떨어짐, stride는 이웃 thread끼리 1칸 차이. grid 식도 range는 N / (LEN·blockDim), stride는 STRIDE / blockDim.</div>
 
 <h3>11-2 index 배열을 키운 설계 (stride exp)</h3>
 <p>새로운 구현은 검사 방법은 stride 방식 그대로 두고, 찾은 위치를 저장하는 방법만 바꾼다. index 배열을 thread 수만큼 크게 잡아 thread마다 자기 칸을 주면 저장할 칸 번호를 atomic 연산으로 받을 필요가 없어진다.</p>
@@ -8129,7 +8129,7 @@ InputIterator find(InputIterator first, InputIterator last, <span class="kw">con
 <li>가정 = <span class="k">thread 1개가 최대 1개</span>를 찾을 것이다 → 1M threads, 1M index array 제공</li>
 <li>가정이 깨지면(한 thread가 2개 이상 찾으면) 다 못 찾는 경우가 생길 수 있음 → 그럴 확률이 높으면 thread마다 칸을 여러 개 주면 됨</li>
 </ul>
-<div class="ex"><p>stride 방식에서 thread 1개는 1,024개 element를 검사하고, 각 element가 target일 확률은 1 / BOUND = 1 / 1,000,000이다. 그러면 thread 1개가 찾는 개수의 기댓값은 1,024 / 1,000,000 ≈ 0.001개이다. 1,000개 thread 중 1개 정도만 하나를 찾는 셈이므로 한 thread가 2개 이상 찾는 일은 매우 드물다.</p></div>
+<div class="ex"><p>stride 방식에서 thread 1개는 1,024개 element를 검사하고, 각 element가 target일 확률은 1 / BOUND = 1 / 1,000,000이다.<br>그러면 thread 1개가 찾는 개수의 기댓값은 1,024 / 1,000,000 ≈ 0.001개이다. 1,000개 thread 중 1개 정도만 하나를 찾는 셈이므로 한 thread가 2개 이상 찾는 일은 매우 드물다.</p></div>
 <p>아래 커널 <code>kernel_search_all_stride_exp</code>는 이름 끝에 experimental(실험적)이라는 뜻으로 <code>_exp</code>를 붙였다. 인자에 numIndex가 없고, atomicAdd 없이 global index를 저장 칸으로 쓴다.</p>
 <pre><span class="c">// CUDA kernel function</span>
 <span class="kw">__global__ void</span> kernel_search_all_stride_exp(<span class="kw">const int</span>* pData, <span class="kw">int</span> N, <span class="kw">int</span> value,
@@ -8148,7 +8148,7 @@ InputIterator find(InputIterator first, InputIterator last, <span class="kw">con
 <li><code>index++</code> = 혹시 2개째를 찾으면 다음 칸에 저장하도록 대비한 것, 교수님은 실제로는 거의 일어나지 않는다고 보고 구현했다고 설명함</li>
 </ul>
 <p class="memo">index를 늘린 뒤의 다음 칸은 이웃 thread의 칸이다. 이웃 thread도 target을 찾으면 같은 칸에 덮어쓸 수 있으므로, 이 커널은 thread당 1개라는 가정이 거의 맞을 때만 안전하다.</p>
-<div class="exam"><strong>시험 포인트</strong> 결과 저장용 global memory를 thread 수만큼 크게 잡아 thread마다 자기 칸에 atomic 없이 저장하는 기법. 교수님이 의외로 많이 쓰는 테크닉이며 강의 뒷부분에도 나올 수 있으니 기억해 두라고 함.</div>
+<div class="exam"><strong>시험 포인트</strong> 결과 저장용 global memory를 thread 수만큼 크게 잡아 thread마다 자기 칸에 atomic 없이 저장하는 기법.<br>교수님이 의외로 많이 쓰는 테크닉이며 강의 뒷부분에도 나올 수 있으니 기억해 두라고 함.</div>
 
 <h3>11-2 stride exp의 host 코드</h3>
 <p>experimental 커널을 쓰려면 index 배열을 thread 수만큼 다시 잡아야 하고, 어느 칸이 비어 있는지 알 수 있게 미리 표시해 두어야 한다. 찾은 개수를 세는 device 변수가 없으므로 개수도 host에서 따로 계산한다.</p>
@@ -8277,7 +8277,7 @@ total thr = 1048576 * 1 * 1
 <li>CPU for-loop 대비 = CUDA stride 약 89배, ROCm experimental 약 21배 빠름</li>
 </ul>
 <p>최신 하드웨어(CUDA 서버)에서는 stride와 experimental의 차이가 거의 없다. 성능이 조금 떨어지는 ROCm 서버에서는 atomic 연산을 쓰지 않는 experimental이 더 빨라, 이 방식이 더 나을 수도 있음을 보여 준다.</p>
-<div class="exam"><strong>시험 포인트</strong> 모두 찾기 결과 = CUDA 1G: stride 2.907 ≈ exp 2.948 &lt; atomic 3.725 &lt; range 8.256 msec, ROCm 512M: exp 9.897이 가장 빠르고 range 316.920은 CPU보다 느림. 모두 1042개(1G)·541개(512M) 찾음.</div>
+<div class="exam"><strong>시험 포인트</strong> 모두 찾기 결과 = CUDA 1G: stride 2.907 ≈ exp 2.948 &lt; atomic 3.725 &lt; range 8.256 msec, ROCm 512M: exp 9.897이 가장 빠르고 range 316.920은 CPU보다 느림.<br>모두 1042개(1G)·541개(512M) 찾음.</div>
 <div class="trap"><strong>헷갈림 주의</strong> 11-1절 선형 탐색(정상 경우)은 일찍 멈추는 CPU가 GPU보다 빨랐음. 11-2절 모두 찾기는 항상 끝까지 검사하므로 GPU 구현(range 제외)이 CPU보다 수십 배 빠름.</div>
 
 <h3>11-3 이진 탐색 문제</h3>
@@ -8369,8 +8369,8 @@ middle = (first + last) / <span class="s">2</span>
 <li>target이 가운데 값보다 큼 → 뒤쪽 [middle + 1, last]만 다시 탐색</li>
 </ul>
 <p class="memo">슬라이드 제목 줄은 "find an element in [first, last)"라고 적지만, 의사 코드와 뒤의 소스는 middle − 1, middle + 1로 구간을 줄이고 <code>last &lt; first</code>에서 멈추므로 last를 포함하는 닫힌 구간처럼 동작한다.</p>
-<div class="ex"><p>1G(2<sup>30</sup>)개 원소라도 한 번 비교할 때마다 절반이 버려지므로 최대 31번 정도 비교하면 끝난다. 선형 탐색이 최악에 10억 번 넘게 비교하는 것과 비교하면 차이가 매우 크다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 이진 탐색 전제 = 정렬(sorted) + 배열 저장. 가운데 값과 비교 → 절반 버림 → O(log n). 실패 조건 = last &lt; first.</div>
+<div class="ex"><p>1G(2<sup>30</sup>)개 원소라도 한 번 비교할 때마다 절반이 버려지므로 최대 31번 정도 비교하면 끝난다.<br>선형 탐색이 최악에 10억 번 넘게 비교하는 것과 비교하면 차이가 매우 크다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 이진 탐색 전제 = 정렬(sorted) + 배열 저장.<br>가운데 값과 비교 → 절반 버림 → O(log n).<br>실패 조건 = last &lt; first.</div>
 
 <h3>11-3 탐색 설정과 std::sort</h3>
 <p>예제 설정은 선형 탐색과 같다. 다만 이진 탐색은 정렬을 전제로 하므로 난수를 만든 뒤 C++ <code>std::sort</code>로 먼저 정렬하고 탐색한다.</p>
@@ -8392,7 +8392,7 @@ middle = (first + last) / <span class="s">2</span>
 <li>array → quick sort 또는 유사 방법 적용: <span class="k">O(n log n)</span></li>
 <li>linked list → comparison 방식 sort 적용: O(n<sup>2</sup>) (강의 설명 기준)</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> 이진 탐색 자체 = O(log n), 그 전에 필요한 정렬 = O(n log n). 정렬되지 않은 데이터에 이진 탐색 ✘.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 이진 탐색 자체 = O(log n), 그 전에 필요한 정렬 = O(n log n).<br>정렬되지 않은 데이터에 이진 탐색 ✘.</div>
 
 <h3>11-3 bin-search.cu의 CPU 재귀 구현</h3>
 <p>bin-search.cu의 CPU 버전은 앞의 재귀 알고리즘을 그대로 옮긴 함수이다. 찾은 위치는 선형 탐색 때처럼 전역 변수 <code>hostIndex</code>에 넣는다.</p>
@@ -8495,7 +8495,7 @@ middle = (first + last) / <span class="s">2</span>
 </ul>
 <p>같은 260956을 찾았는데 재귀 버전은 data[280253439], bsearch는 data[280253440]을 알려 준다. 같은 값이 1000개 넘게 몰려 있으므로 그중 어느 하나를 찾아도 성공이다.</p>
 <p class="memo">강의 예제 값은 0 ~ 999,999라 <code>lhs - rhs</code>가 int 범위를 넘지 않는다. 아주 큰 양수와 음수를 비교하는 일반 int라면 뺄셈이 넘칠 수 있어 정석 구현(−1, 0, 1)이 더 안전하다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 재귀 버전과 bsearch의 index가 달라도 둘 다 정답. 중복 값이 많으면 이진 탐색은 그 묶음 중 "어느 하나"를 찾음(첫 번째 보장 ✘).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 재귀 버전과 bsearch의 index가 달라도 둘 다 정답.<br>중복 값이 많으면 이진 탐색은 그 묶음 중 "어느 하나"를 찾음(첫 번째 보장 ✘).</div>
 
 <h3>11-3 C++ binary_search와 위치 찾기 함수</h3>
 <p>C++ STL의 <code>&lt;algorithm&gt;</code>에도 이진 탐색 함수가 있다. 그런데 <span class="k">std::binary_search</span>는 있는지 없는지만 알려 주므로, 위치가 필요하면 다른 함수를 써야 한다.</p>
@@ -8526,7 +8526,7 @@ equal_range( ForwardIt first, ForwardIt last, <span class="kw">const</span> T&am
 <tr><td><code>upper_bound</code></td><td>target value보다 큰 첫 번째 element(마지막 target의 바로 다음)</td></tr>
 <tr><td><code>equal_range</code></td><td>target과 같은 원소 전체 범위 = (lower_bound, upper_bound) <code>std::pair</code></td></tr>
 </table></div>
-<div class="ex"><p>정렬된 배열 {1, 3, 3, 3, 5}에서 3을 찾으면 lower_bound는 index 1, upper_bound는 index 4를 가리킨다. 3은 [1, 4) 범위에 4 − 1 = 3개 있다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>정렬된 배열 {1, 3, 3, 3, 5}에서 3을 찾으면 lower_bound는 index 1, upper_bound는 index 4를 가리킨다. 3은 [1, 4) 범위에 4 − 1 = 3개 있다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> upper_bound = 마지막 target ✘, target보다 큰 첫 원소 ✔. 실제 target 범위 = [lower_bound, upper_bound). C bsearch의 compar(음수/0/양수) ≠ C++ comp(less이면 true).</div>
 
 <h3>11-3 STL 탐색 코드와 결과</h3>
@@ -8566,7 +8566,7 @@ uptr = pair.second;
 <li>260956의 개수 = 280253545 − 280252455 = <b>1090</b>개</li>
 <li>실행 시간 = C++ STL methods 모두 <b>0.000 msec</b>(CUDA·ROCm 서버 둘 다)</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> std::binary_search → bool만 반환(위치 ✘). 위치 = lower_bound / upper_bound / equal_range. 못 찾음 판정 = lptr == uptr. 개수 = upper − lower.</div>
+<div class="exam"><strong>시험 포인트</strong> std::binary_search → bool만 반환(위치 ✘).<br>위치 = lower_bound / upper_bound / equal_range. 못 찾음 판정 = lptr == uptr. 개수 = upper − lower.</div>
 
 <h3>11-3 CUDA 이진 탐색 커널</h3>
 <p>GPU 버전은 선형 탐색의 <span class="k">CUDA range 방식</span>을 가져와 고친다. thread 하나가 연속된 LEN개 원소를 맡고, 그 안에서 이진 탐색을 한다.</p>
@@ -8661,7 +8661,7 @@ CUDA_CHECK_ERROR();
     printf(<span class="s">"FOUND: data[%d] = %d\n"</span>, hostIndex, ptrSrc[hostIndex]);
 }</pre>
 <p>grid 크기는 블록 하나가 LEN × 1024개 원소를 맡도록 나눈 올림 값이다. N = 1G이면 1,073,741,824 / (1,024 × 1,024) = 1,024개 블록, 전체 1,048,576(1M)개 thread가 된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> GPU의 atomicMin 결과 ≠ 같은 값의 첫 위치(lower_bound). 각 thread는 자기 구간 안에서 아무 하나를 찾으므로 "찾은 것들 중 최소 index"일 뿐임.</div>
+<div class="trap"><strong>헷갈림 주의</strong> GPU의 atomicMin 결과 ≠ 같은 값의 첫 위치(lower_bound).<br>각 thread는 자기 구간 안에서 아무 하나를 찾으므로 "찾은 것들 중 최소 index"일 뿐임.</div>
 
 <h3>11-3 단일 탐색 실행 결과 비교</h3>
 <p>한 개의 target을 찾는 네 가지 방법의 시간을 모아 보면 GPU가 가장 느리다. 이진 탐색은 비교 횟수가 원래 적어서, 1M개 thread를 띄우는 range 방식으로는 이득을 볼 수 없다.</p>
@@ -8826,7 +8826,7 @@ Index[1024] = 1040054272   2903552 862716159 . . .</pre>
 <p class="memo">슬라이드 결과 표는 첫 두 줄을 "CPU recursion", "C++ find"라고 적었지만, 실행 화면 출력은 "CPU linear search"(for + while 커널)와 "CPU std::equal_range()"이다. 위 표는 출력 기준으로 이름을 적었다.</p>
 <p>여러 개를 동시에 찾으면 GPU가 유리할 것이라 예상했지만, CPU가 0.7 msec 정도로 더 빨랐고 CUDA는 약 7 msec가 걸렸다. 다만 target을 배열로 묶어 커널에 넘기고 thread마다 하나씩 맡기는 방식은 탐색 밖의 데이터 처리에도 자주 쓰인다.</p>
 <div class="exam"><strong>시험 포인트</strong> multiple search = M개 target 동시 탐색, M = BLOCK_SIZE = 1024 → shared memory(sData, sValue) 사용. thread tx ↔ target tx. 결과 index = mid + blockIdx.x * blockDim.x. 그래도 CPU(0.701 msec)보다 CUDA(6.996 msec)가 느림.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 블록의 sData = 블록마다 다른 원소 1024개, sValue = 모든 블록이 같은 target 1024개. 같은 target을 여러 블록이 찾으면 pIndex[tx]에 어느 블록의 값이 남을지 정해져 있지 않음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 블록의 sData = 블록마다 다른 원소 1024개, sValue = 모든 블록이 같은 target 1024개.<br>같은 target을 여러 블록이 찾으면 pIndex[tx]에 어느 블록의 값이 남을지 정해져 있지 않음.</div>
 </section>
 
 <!-- ============ CH12 ============ -->
@@ -8969,7 +8969,7 @@ Index[1024] = 1040054272   2903552 862716159 . . .</pre>
 <li>다른 TB 사이 비교 = global memory 거쳐야 함 → 더 광범위하고 어려운 문제</li>
 <li>스레드 하나 = 원소 2개만 비교하는 방식부터 여러 개를 한꺼번에 비교하는 방식까지 설계 가능</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> 병렬 정렬 이슈 3가지 = 저장 위치(global / shared memory), 비교 범위(같은 TB / 다른 TB), 스레드당 원소 수. 다른 TB 사이 비교가 더 어려움.</div>
+<div class="exam"><strong>시험 포인트</strong> 병렬 정렬 이슈 3가지 = 저장 위치(global / shared memory), 비교 범위(같은 TB / 다른 TB), 스레드당 원소 수.<br>다른 TB 사이 비교가 더 어려움.</div>
 
 <h3>12-1 블록 단위 구현</h3>
 <p>처음부터 큰 데이터를 다루면 어렵기 때문에, 강의는 <span class="k">thread block 하나</span>가 맡는 데이터를 정렬하는 문제부터 푼다. 이 블록 단위 정렬을 먼저 만들고, 나중에 이것을 기본 연산으로 삼아 큰 문제로 넓힌다.</p>
@@ -8984,9 +8984,9 @@ Index[1024] = 1040054272   2903552 862716159 . . .</pre>
 <li>다음 단계(a big-size problem) = thread block 단위 sort를 기본 연산으로 사용 → 최종적으로 1M개 이상 sort</li>
 </ul>
 <p>스레드 하나가 비교할 때는 두 값을 가져와 비교하는 것이 자연스럽다. 그래서 1,024개 스레드가 2개씩 맡아 블록 하나가 2,048개를 정렬하며, 이 크기는 shared memory 한도 12K개 안에 넉넉히 들어간다.</p>
-<div class="ex"><p>반 학생 2,048명을 키 순서로 세우는 일을 1,024명의 조교가 나눠 맡는다고 생각하면 된다. 조교 한 명이 두 학생씩 비교하고, 먼저 한 반을 완성하는 방법을 익힌 뒤 여러 반을 합쳐 전교생 백만 명을 세우는 단계로 넘어간다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 블록 단위 정렬 크기 = 2 × 1,024 = 2,048개(스레드당 2개). 방향 0 = decreasing, 1 = increasing. 역방향은 일부 정렬 알고리즘 내부에서 필요해서 반드시 구현. 교수님이 "꼭 구현해야 되는 상황이 생긴다"고 강조함.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 1,024 = 블록 안 스레드 수, 2,048 = 블록 하나가 정렬하는 원소 수, 12K = shared memory 48KB에 들어가는 int 최대 개수. 셋을 섞지 않기.</div>
+<div class="ex"><p>반 학생 2,048명을 키 순서로 세우는 일을 1,024명의 조교가 나눠 맡는다고 생각하면 된다.<br>조교 한 명이 두 학생씩 비교하고, 먼저 한 반을 완성하는 방법을 익힌 뒤 여러 반을 합쳐 전교생 백만 명을 세우는 단계로 넘어간다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 블록 단위 정렬 크기 = 2 × 1,024 = 2,048개(스레드당 2개).<br>방향 0 = decreasing, 1 = increasing. 역방향은 일부 정렬 알고리즘 내부에서 필요해서 반드시 구현.<br>교수님이 "꼭 구현해야 되는 상황이 생긴다"고 강조함.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 1,024 = 블록 안 스레드 수, 2,048 = 블록 하나가 정렬하는 원소 수, 12K = shared memory 48KB에 들어가는 int 최대 개수.<br>셋을 섞지 않기.</div>
 
 <h3>12-1 C qsort() 함수</h3>
 <p>C 표준 라이브러리에는 이미 정렬 함수 <span class="k">qsort()</span>가 있다. 인자 구성은 이진 탐색에서 쓴 <code>bsearch()</code>와 거의 같으며, 비교 함수를 함수 포인터로 넘긴다.</p>
@@ -9063,7 +9063,7 @@ Index[1024] = 1040054272   2903552 862716159 . . .</pre>
     <span class="kw">return</span> (rval - lval);
 }</pre>
 <p><code>compLess</code>는 <code>lval - rval</code>이므로 작은 값이 앞에 오는 증가 순서를 만든다. <code>compGreater</code>는 빼는 순서를 뒤집어 <code>rval - lval</code>을 돌려주므로, qsort 입장에서는 비교 결과가 반대가 되어 감소 순서로 정렬된다.</p>
-<div class="ex"><p>3과 7을 비교하면 <code>compLess</code>는 3 − 7 = −4로 "3이 앞"이라고 답하고, <code>compGreater</code>는 7 − 3 = 4로 "3이 뒤"라고 답한다. 같은 qsort라도 어느 함수를 넘기느냐에 따라 {3, 7} 또는 {7, 3}이 된다.</p></div>
+<div class="ex"><p>3과 7을 비교하면 <code>compLess</code>는 3 − 7 = −4로 "3이 앞"이라고 답하고, <code>compGreater</code>는 7 − 3 = 4로 "3이 뒤"라고 답한다.<br>같은 qsort라도 어느 함수를 넘기느냐에 따라 {3, 7} 또는 {7, 3}이 된다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> N = NUM_BLOCK × BLOCK_SIZE = 65,536, M = NUM_BLOCK_PER_CLUSTER × BLOCK_SIZE = 2,048, NUM_CLUSTER = 64 / 2 = 32. 증가 = compLess(<code>lval - rval</code>), 감소 = compGreater(<code>rval - lval</code>).</div>
 <div class="trap"><strong>헷갈림 주의</strong> NUM_BLOCK(64) = 데이터를 1,024개씩 나눈 블록 수, NUM_CLUSTER(32) = 실제로 정렬 단위가 되는 묶음 수. TB 하나는 블록 1개 분량이 아니라 cluster 1개 = 2,048개를 정렬함.</div>
 
@@ -9119,7 +9119,7 @@ Data[31][2048] = 79 172 233 ... 999522 999692 999871</div>
 <li>ROCm for 32 × 2K element blocks: C qsort = 11.129 msec</li>
 <li>32 × 2K = cluster 32개 × 각 2,048개 = 65,536개</li>
 </ul>
-<div class="exam"><strong>시험 포인트</strong> qsort 호출 = <code>qsort(ptrData + i * M, M, sizeof(int), compar)</code>를 NUM_CLUSTER번 반복. 정렬 전 <code>memcpy(ptrData, ptrSrc, …)</code>로 원본 보존. 교수님이 이 복사를 "꼭 주의하셔야 된다"고 강조함.</div>
+<div class="exam"><strong>시험 포인트</strong> qsort 호출 = <code>qsort(ptrData + i * M, M, sizeof(int), compar)</code>를 NUM_CLUSTER번 반복.<br>정렬 전 <code>memcpy(ptrData, ptrSrc, …)</code>로 원본 보존.<br>교수님이 이 복사를 "꼭 주의하셔야 된다"고 강조함.</div>
 
 <h3>12-1 C++ std::sort 함수</h3>
 <p>C++ STL은 함수 템플릿 <span class="k">std::sort</span>를 제공한다. 정렬 범위를 포인터 대신 반복자 두 개로 지정하고, 비교는 기본적으로 <code>operator&lt;</code>를 쓴다.</p>
@@ -9260,8 +9260,8 @@ total thr = 32768 * 1 * 1</div>
 </svg>
 <figcaption><b>그림 12-4</b> comparator = 화살표 머리 쪽 출력이 max, 반대쪽 출력이 min → 위 화살표면 위쪽 출력이 max, 아래 화살표면 아래쪽 출력이 max (위 그림: 3·7 입력, 위 화살표 → 위 7, 아래 3)</figcaption>
 </figure>
-<div class="eg"><p>comparator는 "두 값을 보고 필요하면 자리를 바꾸는" compare-and-swap 한 번을 그림으로 나타낸 것이다. 화살표가 가리키는 쪽에 큰 값이 남는다고 기억하면 된다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 화살표 = max 쪽(큰 값이 가는 방향). 아래 화살표 → 위 줄 min, 아래 줄 max → 위에서 아래로 증가하는 순서.</div>
+<div class="eg"><p>comparator는 "두 값을 보고 필요하면 자리를 바꾸는" compare-and-swap 한 번을 그림으로 나타낸 것이다.<br>화살표가 가리키는 쪽에 큰 값이 남는다고 기억하면 된다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 화살표 = max 쪽(큰 값이 가는 방향).<br>아래 화살표 → 위 줄 min, 아래 줄 max → 위에서 아래로 증가하는 순서.</div>
 
 <h3>12-1 bubble sort network</h3>
 <p>comparator를 위에서 아래로 차례차례 이어 붙이면 bubble sort가 그대로 하드웨어 배선이 된다. 슬라이드는 6, 5, 4, 3, 2, 1을 위에서 아래로 1, 2, …, 6이 되게(오름차순) 정렬하는 예를 든다.</p>
@@ -9369,7 +9369,7 @@ total thr = 32768 * 1 * 1</div>
 <li>총 comparator 수 = 5 + 4 + 3 + 2 + 1 = <b>15</b>개 = n(n − 1) / 2 (n = 6)</li>
 </ul>
 <p>교수님은 이 방식이 "버블 소트와 정확히 일치한다"고 설명한다. 큰 값이 거품처럼 한 칸씩 아래로 내려가고, 이미 자리를 찾은 아래쪽은 다음 회차에서 다시 비교하지 않는다.</p>
-<div class="ex"><p>키 순서대로 한 줄 서기를 떠올리면 된다. 앞에서부터 옆 사람과 키를 비교해 큰 사람이 뒤로 가도록 자리를 바꾸면, 한 바퀴 뒤에는 가장 키 큰 사람이 맨 뒤에 선다. 그 사람은 빼고 같은 일을 반복하면 줄이 완성된다.</p></div>
+<div class="ex"><p>키 순서대로 한 줄 서기를 떠올리면 된다.<br>앞에서부터 옆 사람과 키를 비교해 큰 사람이 뒤로 가도록 자리를 바꾸면, 한 바퀴 뒤에는 가장 키 큰 사람이 맨 뒤에 선다.<br>그 사람은 빼고 같은 일을 반복하면 줄이 완성된다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> n개 bubble sort network = (n − 1)회차, 회차마다 comparator 수가 n − 1, n − 2, …, 1로 줄어듦 → 총 n(n − 1) / 2개. 6개 → 15개.</div>
 
 <h3>12-1 CPU bubble sort 구현</h3>
@@ -9563,7 +9563,7 @@ total thr = 32768 * 1 * 1</div>
 <li>짝 1, 3, 2, 5, 4, 6 → 홀 1, 2, 3, 4, 5, 6</li>
 </ul>
 <p>얼핏 보면 bubble sort와 거의 같은 일을 순서만 바꿔 하는 것이다. 그러나 한 phase 안의 쌍들은 서로 원소를 공유하지 않으므로 동시에 처리해도 결과가 같다. 교수님은 이 점 때문에 even-odd sort가 CPU에서는 별 의미가 없어도 CUDA에서는 의미가 크다고 설명한다.</p>
-<div class="ex"><p>줄 선 사람들이 두 명씩 짝을 지어 키를 비교하는 상황이다. 첫 판은 (1번, 2번), (3번, 4번)끼리, 다음 판은 짝을 한 칸 밀어 (2번, 3번), (4번, 5번)끼리 비교한다. 한 판 안의 짝들은 사람이 겹치지 않으므로 모두 동시에 비교해도 된다.</p></div>
+<div class="ex"><p>줄 선 사람들이 두 명씩 짝을 지어 키를 비교하는 상황이다.<br>첫 판은 (1번, 2번), (3번, 4번)끼리, 다음 판은 짝을 한 칸 밀어 (2번, 3번), (4번, 5번)끼리 비교한다.<br>한 판 안의 짝들은 사람이 겹치지 않으므로 모두 동시에 비교해도 된다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> even phase = 0번부터 시작하는 쌍 (0, 1), (2, 3) …, odd phase = 1번부터 시작하는 쌍 (1, 2), (3, 4) …. 원소 번호의 짝·홀이 아니라 쌍의 시작 위치 기준.</div>
 
 <h3>12-1 CPU even-odd sort 구현과 실행 결과</h3>
@@ -9734,7 +9734,7 @@ total thr = 32768 * 1 * 1</div>
 </figure>
 <p>상태 변화(6, 5, 4, 3, 2, 1 → … → 1, 2, 3, 4, 5, 6)는 CPU 버전과 같다. 달라진 것은 걸리는 단계 수이다. CPU는 phase 하나에 비교를 여러 번 차례로 하지만, 병렬 버전은 phase 하나가 한 단계로 끝난다.</p>
 <div class="ex"><p>6개 원소라면 CPU even-odd는 비교 15번을 하나씩 하지만, 병렬 버전은 짝 3개·홀 2개 비교를 각각 한꺼번에 처리하므로 6단계면 끝난다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> CPU even-odd sort와 parallel even-odd sort는 비교하는 쌍과 결과가 같음. 차이 = 한 phase 안의 비교 방식. CPU = 차례로 수행, parallel = 동시에 수행.</div>
+<div class="trap"><strong>헷갈림 주의</strong> CPU even-odd sort와 parallel even-odd sort는 비교하는 쌍과 결과가 같음.<br>차이 = 한 phase 안의 비교 방식. CPU = 차례로 수행, parallel = 동시에 수행.</div>
 
 <h3>12-1 CUDA 블록 단위 even-odd sort 설계</h3>
 <p>CUDA 버전은 <span class="k">block 단위 sort</span>이다. thread block 하나가 cluster 하나(2,048개)를 맡아 <span class="k">shared memory</span>에 올려 놓고 정렬한다.</p>
@@ -9751,9 +9751,9 @@ total thr = 32768 * 1 * 1</div>
 <tr><td>phase 2 (odd)</td><td><code>data[2*i - 1]</code>와 <code>data[2*i]</code></td><td>1 ~ 1023(0번 thread 빠짐)</td></tr>
 </table></div>
 <p>odd phase에서 0번 thread는 <code>data[-1]</code>을 비교해야 하므로 비교할 대상이 없어 빠진다. 그래서 odd phase의 쌍은 1,023개이다.</p>
-<div class="ex"><p>thread 3은 even phase에서 data[6]과 data[7]을, odd phase에서 data[5]와 data[6]을 비교한다. 한 phase 안에서 thread끼리 맡는 원소가 겹치지 않으므로 1,024개 thread가 동시에 compare-and-swap 해도 안전하다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> thread 1,024개, 원소 2,048개 → thread당 2개. 읽기 = <code>data[i]</code>, <code>data[i + 1024]</code>, phase 1 = (2i, 2i + 1), phase 2 = (2i − 1, 2i), phase 2에서 thread 0 제외.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 읽어 오는 위치(<code>i</code>, <code>i + 1024</code>)와 비교하는 위치(<code>2i</code>, <code>2i + 1</code>)는 다름. 읽기는 연속한 thread가 연속 주소를 읽게, 비교는 이웃한 쌍을 맡게 나눔.</div>
+<div class="ex"><p>thread 3은 even phase에서 data[6]과 data[7]을, odd phase에서 data[5]와 data[6]을 비교한다.<br>한 phase 안에서 thread끼리 맡는 원소가 겹치지 않으므로 1,024개 thread가 동시에 compare-and-swap 해도 안전하다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> thread 1,024개, 원소 2,048개 → thread당 2개.<br>읽기 = <code>data[i]</code>, <code>data[i + 1024]</code>, phase 1 = (2i, 2i + 1), phase 2 = (2i − 1, 2i), phase 2에서 thread 0 제외.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 읽어 오는 위치(<code>i</code>, <code>i + 1024</code>)와 비교하는 위치(<code>2i</code>, <code>2i + 1</code>)는 다름.<br>읽기는 연속한 thread가 연속 주소를 읽게, 비교는 이웃한 쌍을 맡게 나눔.</div>
 
 <h3>12-1 kernel_even_odd_sort_block</h3>
 <p>커널 <span class="k">kernel_even_odd_sort_block</span>은 global memory에서 cluster 하나를 shared memory로 복사하고, even phase와 odd phase를 번갈아 수행한 뒤 결과를 다시 global memory로 돌려놓는다.</p>
@@ -9796,7 +9796,7 @@ total thr = 32768 * 1 * 1</div>
 <li>comparator는 <code>__device__ __host__</code>라 CPU 버전과 같은 함수를 그대로 씀</li>
 </ul>
 <p>phase 사이의 <code>__syncthreads()</code>가 없으면 어떤 thread는 아직 even phase를 하는 중인데 다른 thread가 odd phase로 넘어가 같은 원소를 읽고 쓰게 된다. 교수님도 복사 뒤의 "싱크 스레드 빼먹으면 안 되겠죠?"라고 짚는다.</p>
-<div class="exam"><strong>시험 포인트</strong> 구조 = global → shared 복사(2개씩) → <code>__syncthreads()</code> → 1,024번 × (even, sync, odd(tx ≠ 0), sync) → shared → global 복사. 바깥 루프 반복 수 = <code>blockDim.x</code>.</div>
+<div class="exam"><strong>시험 포인트</strong> 구조 = global → shared 복사(2개씩) → <code>__syncthreads()</code> → 1,024번 × (even, sync, odd(tx ≠ 0), sync) → shared → global 복사.<br>바깥 루프 반복 수 = <code>blockDim.x</code>.</div>
 <div class="trap"><strong>헷갈림 주의</strong> CPU 버전 바깥 루프 = <code>num / 2</code>, GPU 커널 바깥 루프 = <code>blockDim.x</code>. num = 2,048, blockDim.x = 1,024이므로 둘 다 1,024번으로 같음.</div>
 
 <h3>12-1 커널 호출과 GPU 실행 결과</h3>
@@ -9954,7 +9954,7 @@ Data[31][2048] =   999514    999342    998642 . . .</pre>
 </ul>
 <p>이 강의의 흐름을 정리하면 다음과 같다. C, C++의 정렬 함수가 CPU에서 빠른 것을 확인하고, bubble sort를 even-odd sort로 살짝 바꾼 뒤 CUDA의 parallel even-odd sort로 옮겼더니 C나 C++보다 빨라졌다. 다음 시간에는 bitonic sort의 CPU 구현과 GPU 구현을 다룬다.</p>
 <p class="memo">녹취록 끝에서는 다음 시간 주제를 "바이너리 서치"라고 말하지만, 슬라이드(다음 시간: bitonic sort)와 12주차 두 번째 강의 녹취록 제목(12-2 bitonic sort)을 따르면 bitonic sort가 맞다.</p>
-<div class="exam"><strong>시험 포인트</strong> 방향 바꾸기 = <code>direction</code>(0 = decreasing, 1 = increasing)만 변경. 감소 순서에서도 GPU even-odd 0.221 msec(CUDA 서버) / 2.229 msec(ROCm 서버)로 가장 빠름.</div>
+<div class="exam"><strong>시험 포인트</strong> 방향 바꾸기 = <code>direction</code>(0 = decreasing, 1 = increasing)만 변경.<br>감소 순서에서도 GPU even-odd 0.221 msec(CUDA 서버) / 2.229 msec(ROCm 서버)로 가장 빠름.</div>
 
 <h3>12-2 바이토닉 수열</h3>
 <p>12주차 두 번째 강의는 <span class="k">바이토닉 정렬</span>(bitonic sort)을 다룬다. 지난 강의의 짝홀 정렬보다 원리는 어렵지만 GPU에서 훨씬 빨라지는 정렬이며, CPU 중심의 알고리즘 수업에서는 거의 다루지 않는다.</p>
@@ -9999,7 +9999,7 @@ Data[31][2048] =   999514    999342    998642 . . .</pre>
 </figure>
 <p>그림 12-10에서 2 3 6 8은 계속 커지고, 정점 8을 지난 7 5 4 1은 계속 작아진다. 교수님은 순서를 뒤집어 앞이 감소하고 뒤가 증가하는 수열도 바이토닉 수열로 본다고 설명했다.</p>
 <div class="eg"><p>바이토닉 수열 = 한 번 올라갔다가 한 번 내려오는(또는 내려갔다가 올라오는) 산 모양 수열이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 바이토닉 수열 ≠ 정렬된 수열. 증가 구간 하나 + 감소 구간 하나면 충분함. 예) [1 5 2 6 3]처럼 오르내림이 여러 번이면 바이토닉 수열 ✘.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 바이토닉 수열 ≠ 정렬된 수열.<br>증가 구간 하나 + 감소 구간 하나면 충분함.<br>예) [1 5 2 6 3]처럼 오르내림이 여러 번이면 바이토닉 수열 ✘.</div>
 
 <h3>12-2 바이토닉 수열의 재배치</h3>
 <p>바이토닉 수열을 반으로 나눠 겹친 뒤 자리마다 작은 값과 큰 값을 따로 모으면, 작은 값 묶음과 큰 값 묶음이 다시 바이토닉 수열이 된다. 이 성질이 바이토닉 정렬 전체의 바탕이다.</p>
@@ -10071,7 +10071,7 @@ Data[31][2048] =   999514    999342    998642 . . .</pre>
 <figcaption><b>그림 12-11</b> S를 min·max로 겹쳐 S1·S2 생성 → S1 [2341], S2 [7568] 모두 바이토닉, x &lt; y</figcaption>
 </figure>
 <p>그림 12-11처럼 min 쪽 S<sub>1</sub>은 증가 후 감소, max 쪽 S<sub>2</sub>는 감소 후 증가 모양이 되며 둘 다 여전히 바이토닉이다(still bitonic). 또한 S<sub>1</sub>의 모든 원소 x와 S<sub>2</sub>의 모든 원소 y에 대해 <span class="k">x &lt; y</span>가 성립한다.</p>
-<div class="ex"><p>퀵 정렬은 기준값(pivot)을 골라 작은 값은 앞, 큰 값은 뒤로 모은다. 바이토닉 수열의 재배치는 기준값 없이 앞 절반과 뒤 절반을 짝지어 비교하는 것만으로 작은 값 n/2개와 큰 값 n/2개를 정확히 반씩 가른다. [2341]의 최댓값 4는 [7568]의 최솟값 5보다 작다.</p></div>
+<div class="ex"><p>퀵 정렬은 기준값(pivot)을 골라 작은 값은 앞, 큰 값은 뒤로 모은다.<br>바이토닉 수열의 재배치는 기준값 없이 앞 절반과 뒤 절반을 짝지어 비교하는 것만으로 작은 값 n/2개와 큰 값 n/2개를 정확히 반씩 가른다. [2341]의 최댓값 4는 [7568]의 최솟값 5보다 작다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> a<sub>i</sub>와 a<sub>i+n/2</sub>를 비교 → min은 S<sub>1</sub>, max는 S<sub>2</sub>. S<sub>1</sub>·S<sub>2</sub> 모두 바이토닉 + S<sub>1</sub>의 모든 원소 &lt; S<sub>2</sub>의 모든 원소.</div>
 
 <h3>12-2 바이토닉 정렬의 기본 아이디어</h3>
@@ -10479,9 +10479,9 @@ Data[31][2048] =   999514    999342    998642 . . .</pre>
 <li>(전통적) 병합 정렬 = (n/2) increasing + another (n/2) increasing을 앞에서부터 차례로 비교 → 순차 비교라서 프로세서 1개만 일함</li>
 </ul>
 <p>프로세서가 1개이면 병합 정렬이 O(n log n)의 최적(optimal) 알고리즘이고, 바이토닉 정렬은 방향을 바꿔 가며 여러 번 정렬하느라 O(n (log n)<sup>2</sup>)로 더 느리다. 반면 n개 프로세서에서는 바이토닉 정렬이 O((log n)<sup>2</sup>)인데, 전통적 병합 정렬은 합치는 과정이 순차라서 O(n)에 머문다.</p>
-<div class="ex"><p>n = 1,024이면 log n = 10이다. 프로세서 1개일 때 병합 정렬은 약 1,024 × 10 = 10,240, 바이토닉 정렬은 약 1,024 × 100 = 102,400 단위의 일을 한다. 프로세서 1,024개일 때는 바이토닉 정렬이 약 100 단계, 병합 정렬이 약 1,024 단계라서 순위가 뒤집힌다. 상수를 뺀 대략적인 비교이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 바이토닉 정렬 = 1 processor O(n (log n)<sup>2</sup>), n processors O((log n)<sup>2</sup>). 병합 정렬 = 1 processor O(n log n), n processors O(n). 병렬 비교 가능 여부가 차이의 원인.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 바이토닉 정렬의 두 절반 = 증가 + 감소. 병합 정렬의 두 절반 = 증가 + 증가. 바이토닉 정렬이 항상 빠른 것 ✘ → 프로세서 1개에서는 병합 정렬보다 느림.</div>
+<div class="ex"><p>n = 1,024이면 log n = 10이다.<br>프로세서 1개일 때 병합 정렬은 약 1,024 × 10 = 10,240, 바이토닉 정렬은 약 1,024 × 100 = 102,400 단위의 일을 한다.<br>프로세서 1,024개일 때는 바이토닉 정렬이 약 100 단계, 병합 정렬이 약 1,024 단계라서 순위가 뒤집힌다.<br>상수를 뺀 대략적인 비교이다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> 바이토닉 정렬 = 1 processor O(n (log n)<sup>2</sup>), n processors O((log n)<sup>2</sup>).<br>병합 정렬 = 1 processor O(n log n), n processors O(n).<br>병렬 비교 가능 여부가 차이의 원인.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 바이토닉 정렬의 두 절반 = 증가 + 감소.<br>병합 정렬의 두 절반 = 증가 + 증가.<br>바이토닉 정렬이 항상 빠른 것 ✘ → 프로세서 1개에서는 병합 정렬보다 느림.</div>
 
 <h3>12-2 CPU 구현: 재귀</h3>
 <p>CPU에서는 <span class="k">재귀</span>(recursion)로 바이토닉 정렬을 짧게 구현할 수 있다. 앞 절반은 원래 방향, 뒤 절반은 반대 방향으로 정렬해 바이토닉 수열을 만든 뒤 병합한다.</p>
@@ -10512,7 +10512,7 @@ Data[31][2048] =   999514    999342    998642 . . .</pre>
 <li>재귀가 끝나는 조건 = <code>num &gt; 1</code>이 거짓(원소 1개)</li>
 </ul>
 <p class="memo">16쪽 개념 코드는 함수 이름을 <code>bitonicSort</code>·<code>bitonicMerge</code>로 쓰고, 18쪽 bitonic-block.cu 코드는 <code>cpu_bitonic_sort</code>·<code>cpu_bitonic_merge</code>로 쓴다. 구조는 같으며 실습소스가 없어 위에는 18쪽 이름을 실었다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 뒤 절반 정렬의 방향 = <code>1-dir</code>(반대 방향). 병합 <code>cpu_bitonic_merge</code>는 두 번의 재귀 호출 모두 같은 <code>dir</code>.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 뒤 절반 정렬의 방향 = <code>1-dir</code>(반대 방향).<br>병합 <code>cpu_bitonic_merge</code>는 두 번의 재귀 호출 모두 같은 <code>dir</code>.</div>
 
 <h3>12-2 bitonic-block.cu 설정과 결과 검사</h3>
 <p>bitonic-block.cu는 짝홀 정렬 때와 같은 상수로 데이터를 2,048개씩 묶어 정렬하고, C++ <code>std::sort</code> 결과와 비교해 정답 여부를 확인한다. 이를 위해 정답을 담을 배열 <code>ptrData0</code>이 새로 추가되었다.</p>
@@ -10781,7 +10781,7 @@ printf(<span class="s">"check difference: %s\n"</span>, (check ? <span class="s"
 <li>비교기 화살표 = 큰 값이 화살표 쪽으로 감</li>
 </ul>
 <p>단계 수를 세어 보면 16개(log n = 4)에서 1 + 2 + 3 + 4 = 10단계이고, 각 단계에 비교기 8개가 있다. 일반적으로 log n (log n + 1) / 2단계이므로 단계 수가 (log n)<sup>2</sup> 수준이 된다.</p>
-<div class="exam"><strong>시험 포인트</strong> 정렬 네트워크 = 재귀를 펼친 고정 비교 순서. 점선 왼쪽 = 방향을 바꿔 가며 바이토닉 수열 만들기, 오른쪽 = 한 방향 병합(거리 n/2 → 1).</div>
+<div class="exam"><strong>시험 포인트</strong> 정렬 네트워크 = 재귀를 펼친 고정 비교 순서.<br>점선 왼쪽 = 방향을 바꿔 가며 바이토닉 수열 만들기, 오른쪽 = 한 방향 병합(거리 n/2 → 1).</div>
 
 <h3>12-2 comparator_dir 함수</h3>
 <p>GPU 커널의 앞부분에서는 스레드마다 정렬 방향이 다르므로, 방향을 실행 중에 바꿀 수 있는 비교기가 필요하다. 그래서 템플릿 인자 대신 함수 인자로 방향을 받는 <code>comparator_dir</code>를 추가했다.</p>
@@ -10807,7 +10807,7 @@ __device__ __host__ <span class="kw">inline void</span> comparator_dir( TYPE&amp
 <li><code>dir == 0</code> + <code>lhs &gt; rhs</code>가 거짓 → 교환 → 큰 값이 앞(감소)</li>
 <li><code>comparator&lt;dir&gt;</code> = 같은 일, 방향이 컴파일할 때 고정(슬라이드는 본문 생략)</li>
 </ul>
-<div class="ex"><p><code>comparator_dir(a, b, 0)</code>에 a = 3, b = 7을 넣으면 <code>3 &gt; 7</code>이 거짓(0)이고 dir도 0이라 조건이 참이 된다. 두 값을 바꿔 a = 7, b = 3이 되므로 감소 순서가 맞춰진다.</p></div>
+<div class="ex"><p><code>comparator_dir(a, b, 0)</code>에 a = 3, b = 7을 넣으면 <code>3 &gt; 7</code>이 거짓(0)이고 dir도 0이라 조건이 참이 된다.<br>두 값을 바꿔 a = 7, b = 3이 되므로 감소 순서가 맞춰진다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> <code>comparator&lt;dir&gt;</code> = 방향이 템플릿 인자(컴파일 시점 고정). <code>comparator_dir(lhs, rhs, dir)</code> = 방향이 함수 인자(스레드마다 실행 중 결정).</div>
 
 <h3>12-2 커널: shared memory 적재와 1단계</h3>
@@ -10875,7 +10875,7 @@ cudaMemcpy(ptrData, devPtrData, N * <span class="kw">sizeof</span>(<span class="
 CUDA_CHECK_ERROR();</pre>
 <p><code>dimGrid</code> = (65,536 + 2,047) / 2,048 = 32이므로 실행 로그의 gridDim = 32 * 1 * 1, blockDim = 1024 * 1 * 1, total thr = 32768과 일치한다.</p>
 <div class="exam"><strong>시험 포인트</strong> 1단계 = <code>halfsize</code> 1 → 512, <code>cur_dir</code>로 방향 교대, <code>comparator_dir</code>. 병합 단계 = <code>stride</code> 1,024 → 1, 방향 <code>dir</code> 고정, <code>comparator&lt;dir&gt;</code>. 비교마다 <code>__syncthreads()</code>.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 1단계 반복 조건 = <code>halfsize &lt; blockDim.x</code>(최대 512). 병합 단계 시작값 = <code>stride = blockDim.x</code>(1,024). 2,048개 전체를 겹치는 거리는 1,024.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 1단계 반복 조건 = <code>halfsize &lt; blockDim.x</code>(최대 512).<br>병합 단계 시작값 = <code>stride = blockDim.x</code>(1,024). 2,048개 전체를 겹치는 거리는 1,024.</div>
 
 <h3>12-2 GPU 실행 결과</h3>
 <p>GPU 바이토닉 정렬은 지금까지 가장 빨랐던 GPU 짝홀 정렬보다도 약 열 배 빠르다. 설명과 이해가 어려운데도 바이토닉 정렬을 쓰는 이유가 여기서 드러난다.</p>
@@ -11230,7 +11230,7 @@ CUDA_CHECK_ERROR();</pre>
 <li>k = 2, 4, …, num, j = k / 2, …, 1 → 삼중 for loop지만 O(n<sup>3</sup>) 아님</li>
 </ul>
 <p>k와 j는 모두 2배씩 늘거나 반씩 줄어서 각각 log n번만 돈다. 그래서 전체 작업량은 이전 bitonic sort와 같은 O(n log<sup>2</sup> n)이다.</p>
-<div class="ex"><p>원소 8개(num = 8)에서 k = 4, j = 2인 step을 계산해 보면 i = 0 → ij = 2, i = 1 → ij = 3, i = 4 → ij = 6, i = 5 → ij = 7이 짝이 된다. 이때 i = 0, 1은 <code>i &amp; 4</code>가 0이라 <code>dir</code> 방향, i = 4, 5는 <code>1-dir</code> 방향으로 비교한다. 마지막 k = 8에서는 모든 i가 <code>i &amp; 8</code> = 0이라 전부 같은 방향이 된다.</p></div>
+<div class="ex"><p>원소 8개(num = 8)에서 k = 4, j = 2인 step을 계산해 보면 i = 0 → ij = 2, i = 1 → ij = 3, i = 4 → ij = 6, i = 5 → ij = 7이 짝이 된다.<br>이때 i = 0, 1은 <code>i &amp; 4</code>가 0이라 <code>dir</code> 방향, i = 4, 5는 <code>1-dir</code> 방향으로 비교한다.<br>마지막 k = 8에서는 모든 i가 <code>i &amp; 8</code> = 0이라 전부 같은 방향이 된다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 비교 짝 = <code>i ^ j</code>, 방향 = <code>(i &amp; k) == 0</code> ? dir : 1 − dir. 장점 = code가 간결하고 짧아짐, 단점 = 이해하기 어려움(bitonic network를 알아야 이해 가능).</div>
 
 <h3>12-3 GPU index 기반 bitonic sort와 실행 결과</h3>
@@ -11300,7 +11300,7 @@ CUDA_CHECK_ERROR();</pre>
 <li>ROCm: GPU bitonic 0.153 msec ↔ GPU new bitonic 0.163 msec</li>
 <li>교수님 설명 = 기계에 따라 약간 느려지기도 하지만 오차 범위 안 → 어느 버전을 써도 됨</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> index 기반 bitonic sort ≠ 더 빠른 알고리즘. 하는 일(비교 쌍)과 복잡도는 이전 bitonic sort와 같고, 바뀐 것은 비교 쌍을 구하는 방법(XOR 수식)과 코드 길이뿐.</div>
+<div class="trap"><strong>헷갈림 주의</strong> index 기반 bitonic sort ≠ 더 빠른 알고리즘.<br>하는 일(비교 쌍)과 복잡도는 이전 bitonic sort와 같고, 바뀐 것은 비교 쌍을 구하는 방법(XOR 수식)과 코드 길이뿐.</div>
 
 <h3>12-3 merge sort</h3>
 <p><span class="k">merge sort</span>는 자료구조·알고리즘 수업에서 다루는 대표적인 정렬이다. 리스트를 반씩 나눠 한 개짜리까지 내려간 뒤, 정렬된 두 리스트를 합치면서(merge) 다시 올라온다.</p>
@@ -11448,7 +11448,7 @@ CUDA_CHECK_ERROR();</pre>
 <figcaption><b>그림 12-26</b> sub-list A 원소 x의 결합 리스트 C 위치 = pos_A + pos_B (pos_A는 A 안 위치, pos_B는 B에서 x보다 작은 원소 수 count, O(1) + O(n)) (강의자료 12장 19쪽)</figcaption>
 </figure>
 <div class="ex"><p>그림 12-24의 마지막 merge는 A = [3 27 38 43]과 B = [9 10 82]를 합친다. A의 27은 A에서 1번째(pos<sub>A</sub> = 1)이고 B에서 27보다 작은 수가 9, 10 두 개(pos<sub>B</sub> = 2)이므로 C의 3번 자리(0부터 셈)에 들어간다. B의 82는 pos<sub>B</sub> = 2, A에서 82보다 작은 수가 4개이므로 6번 자리에 들어가 [3 9 10 27 38 43 82]가 된다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> pos<sub>A</sub> = 내 리스트 안의 내 위치(바로 알 수 있음, O(1)). pos<sub>B</sub> = 상대 리스트에서 나보다 작은 원소 수(세어야 함). 시간이 걸리는 쪽은 상대 리스트의 pos<sub>B</sub>.</div>
+<div class="trap"><strong>헷갈림 주의</strong> pos<sub>A</sub> = 내 리스트 안의 내 위치(바로 알 수 있음, O(1)). pos<sub>B</sub> = 상대 리스트에서 나보다 작은 원소 수(세어야 함).<br>시간이 걸리는 쪽은 상대 리스트의 pos<sub>B</sub>.</div>
 
 <h3>12-3 binary search로 위치 찾기</h3>
 <p>상대 리스트에서 나보다 작은 수를 앞에서부터 하나씩 세면 원소마다 O(n)이 걸린다. 그런데 상대 리스트 B는 이미 정렬되어 있으므로 <span class="k">binary search</span>로 O(log n) 만에 위치를 찾을 수 있다.</p>
@@ -11568,8 +11568,8 @@ CUDA_CHECK_ERROR();</pre>
 <li>merge 단계 수 = log n → 전체 <span class="k">O((log n)<sup>2</sup>)</span> with n processors</li>
 <li>순차 merge는 n개 프로세서가 있어도 merge 한 번에 O(n)</li>
 </ul>
-<div class="ex"><p>A = [2 4]와 B = [4 7]을 합치는 경우를 보면, A의 4는 pos<sub>A</sub> = 1이고 B에서 4보다 작은 수가 없으므로(≥ 4 위치 = 0) C의 1번 자리로 간다. B의 4는 pos<sub>B</sub> = 0이고 A에서 4 이하인 수가 2개(&gt; 4 위치 = 2)이므로 2번 자리로 간다. 둘 다 "작은 수만" 세면 두 4가 모두 1번 자리를 노리게 된다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> counting merge = 원소마다 C 위치 = pos<sub>A</sub> + pos<sub>B</sub>, 상대 리스트는 정렬되어 있으므로 binary search O(log n). n processors → O((log n)<sup>2</sup>) = bitonic sort와 같은 차수. 같은 값 → A 쪽 (≥ x), B 쪽 (&gt; x)로 기준을 달리함.</div>
+<div class="ex"><p>A = [2 4]와 B = [4 7]을 합치는 경우를 보면, A의 4는 pos<sub>A</sub> = 1이고 B에서 4보다 작은 수가 없으므로(≥ 4 위치 = 0) C의 1번 자리로 간다. B의 4는 pos<sub>B</sub> = 0이고 A에서 4 이하인 수가 2개(&gt; 4 위치 = 2)이므로 2번 자리로 간다.<br>둘 다 "작은 수만" 세면 두 4가 모두 1번 자리를 노리게 된다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> counting merge = 원소마다 C 위치 = pos<sub>A</sub> + pos<sub>B</sub>, 상대 리스트는 정렬되어 있으므로 binary search O(log n). n processors → O((log n)<sup>2</sup>) = bitonic sort와 같은 차수.<br>같은 값 → A 쪽 (≥ x), B 쪽 (&gt; x)로 기준을 달리함.</div>
 
 <h3>12-3 bsearch_inclusive와 bsearch_exclusive</h3>
 <p><code>count-merge-block.cu</code>는 merge 커널보다 먼저 binary search 함수 두 개를 만든다. 두 함수는 거의 같고, 비교식에 자기와 같은 값을 포함하느냐만 다르다.</p>
@@ -11601,7 +11601,7 @@ CUDA_CHECK_ERROR();</pre>
 <tr><td><code>bsearch_exclusive</code></td><td><code>&lt; val</code></td><td>val보다 작은 원소 수(같은 값 제외)</td><td>A의 원소가 B를 검색</td></tr>
 </table></div>
 <p>stride가 반씩 줄어들며 반복하므로 리스트 길이가 stride일 때 비교 횟수는 log(stride) + 1번이다. <code>bound == 0</code>이면 검색할 원소가 없으므로 바로 0을 돌려준다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> inclusive = <code>&lt;=</code>(자기와 같은 값까지 셈, B 원소용), exclusive = <code>&lt;</code>(같은 값은 빼고 셈, A 원소용). 둘을 같은 것으로 쓰면 같은 값이 C의 한 자리에 겹쳐 써짐.</div>
+<div class="trap"><strong>헷갈림 주의</strong> inclusive = <code>&lt;=</code>(자기와 같은 값까지 셈, B 원소용), exclusive = <code>&lt;</code>(같은 값은 빼고 셈, A 원소용).<br>둘을 같은 것으로 쓰면 같은 값이 C의 한 자리에 겹쳐 써짐.</div>
 
 <h3>12-3 kernel_count_merge_sort_block</h3>
 <p>GPU 커널은 블록 하나가 원소 2,048개를 shared memory로 가져와 counting merge를 반복한다. stride 1부터 시작해 2개짜리, 4개짜리, …를 합치는 bottom-up merge sort이다.</p>
@@ -11674,7 +11674,7 @@ CUDA_CHECK_ERROR();</pre>
 <li>교수님 설명 = 복잡도는 같지만 counting merge sort가 미묘하게 빨라 많은 사람이 bitonic에서 옮겨감</li>
 </ul>
 <p class="memo">옆 터미널 화면에는 <code>GPU counting merge sort for block: elapsed time = 0.025 msec</code>, <code>GPU new counting merge sort for block: elapsed time = 0.022 msec</code>로 나와 표 값과 다르다. 이 노트의 수치는 슬라이드 표 값을 따른다.</p>
-<div class="exam"><strong>시험 포인트</strong> <code>pos = tx &amp; (stride - 1)</code>, <code>base = sData + 2 * (tx - pos)</code>, keyA는 <code>bsearch_exclusive</code>로 B를, keyB는 <code>bsearch_inclusive</code>로 A를 검색 → <code>base[posA]</code>, <code>base[posB]</code>에 기록. 블록 2,048개 원소 → stride 11단계.</div>
+<div class="exam"><strong>시험 포인트</strong> <code>pos = tx &amp; (stride - 1)</code>, <code>base = sData + 2 * (tx - pos)</code>, keyA는 <code>bsearch_exclusive</code>로 B를, keyB는 <code>bsearch_inclusive</code>로 A를 검색 → <code>base[posA]</code>, <code>base[posB]</code>에 기록.<br>블록 2,048개 원소 → stride 11단계.</div>
 
 <h3>12-3 C++ template으로 감소 순서까지</h3>
 <p>지금까지의 merge 코드는 설명을 쉽게 하려고 증가 순서만 다뤘다. 하지만 CUDA 정렬이 increasing order만 지원하는 것은 말이 안 되므로, <span class="k">C++ templates</span>로 decreasing order까지 지원하게 만든다.</p>
@@ -11735,14 +11735,14 @@ CUDA_CHECK_ERROR();</pre>
 <li>교수님 설명 = 측정 오차 수준 → bitonic, counting merge, template 버전 모두 실행 속도가 거의 비슷함, 최신 하드웨어에서는 counting merge가 미묘하게 빨라 선호됨</li>
 </ul>
 <p>지금까지의 even-odd sort, bitonic sort, counting merge sort는 모두 thread block 하나(원소 2,048개) 정렬에 초점을 맞췄다. 다음 강의(13주차)는 global memory에 있는 더 큰 데이터를 정렬하는 global memory sort를 다룬다.</p>
-<div class="exam"><strong>시험 포인트</strong> decreasing order 지원 = C++ template <code>&lt;int dir&gt;</code>. dir가 참 → <code>&lt;=</code>(incl)·<code>&lt;</code>(excl), 거짓 → 부등호 반대(<code>&gt;=</code> 등). 커널에서 바뀌는 곳 = <code>bsearch_excl&lt;dir&gt;</code>, <code>bsearch_incl&lt;dir&gt;</code> 호출 두 줄.</div>
+<div class="exam"><strong>시험 포인트</strong> decreasing order 지원 = C++ template <code>&lt;int dir&gt;</code>. dir가 참 → <code>&lt;=</code>(incl)·<code>&lt;</code>(excl), 거짓 → 부등호 반대(<code>&gt;=</code> 등).<br>커널에서 바뀌는 곳 = <code>bsearch_excl&lt;dir&gt;</code>, <code>bsearch_incl&lt;dir&gt;</code> 호출 두 줄.</div>
 </section>
 
 <!-- ============ CH13 ============ -->
 
 <section id="ch13">
 <h2><span class="n">13</span>전역 정렬과 병합 정렬 변형</h2>
-<div class="sum"><b class="t">한 줄 요약</b>1M개를 global memory에서 정렬하는 naïve 방법(phase마다 kernel launch)과 two-layer(local sort + global sort) 방법을 다룸. new counting merge sort는 sampling point로 큰 병합을 sub-block으로 나눔. 실측 최고 = two-layer counting merge.</div>
+<div class="sum"><b class="t">한 줄 요약</b>1M개를 global memory에서 정렬하는 naïve 방법(phase마다 kernel launch)과 two-layer(local sort + global sort) 방법을 다룸. new counting merge sort는 sampling point로 큰 병합을 sub-block으로 나눔.<br>실측 최고 = two-layer counting merge.</div>
 <h3>13-1 global memory sort의 필요성</h3>
 <p>12장의 even-odd sort, bitonic sort, counting merge sort는 모두 thread block 하나 안에서 shared memory를 써서 원소 2,048개(2K)까지만 정렬했다. 실전에서는 이보다 훨씬 많은 데이터를 정렬해야 하므로, 이번 강의는 global memory에 있는 큰 배열 전체를 정렬하는 <span class="k">global memory sort</span>를 다룬다.</p>
 <ul>
@@ -11822,7 +11822,7 @@ CUDA_CHECK_ERROR();</pre>
 <tr><td>Comparisons</td><td>같은 TB(thread block) 안 비교 / 서로 다른 TB 사이 비교</td><td>서로 다른 TB 사이 비교까지 필요</td></tr>
 <tr><td># of elements per processor</td><td># elements per thread</td><td>thread 하나가 쌍 하나(원소 2개)를 맡음</td></tr>
 </table></div>
-<div class="exam"><strong>시험 포인트</strong> block 단위 정렬 = shared memory 사용, 최대 2K개. 이보다 크면 shared memory 사용 불가 → global memory에서 직접 정렬. 비교가 서로 다른 thread block 사이에서도 일어남.</div>
+<div class="exam"><strong>시험 포인트</strong> block 단위 정렬 = shared memory 사용, 최대 2K개.<br>이보다 크면 shared memory 사용 불가 → global memory에서 직접 정렬.<br>비교가 서로 다른 thread block 사이에서도 일어남.</div>
 
 <h3>13-1 even-odd sort 다시 보기</h3>
 <p>even-odd sort는 bubble sort의 comparator를 even phase와 odd phase로 나눠 다시 배치한 정렬이다. 같은 phase 안의 쌍은 서로 겹치지 않으므로 n개의 processor가 한 phase를 동시에 수행할 수 있다.</p>
@@ -12008,7 +12008,7 @@ CUDA_CHECK_ERROR();</pre>
 <li>phase 2: swap <code>data[2*i - 1]</code> and <code>data[2*i]</code></li>
 <li>역방향도 가능하게 함 → 0 = decreasing order, 1 = increasing order</li>
 </ul>
-<div class="ex"><p>반 전체가 한 줄로 서서 옆 사람과 키를 비교하는 상황과 같다. 한 반(block) 안에서는 반장이 호루라기(<code>__syncthreads()</code>)로 "다 바꿨으면 다음"을 맞출 수 있지만, 학교 전체(global memory)가 한 줄이면 호루라기가 닿지 않는다. 그래서 운동장 방송(kernel launch)으로 "짝수 쌍 비교 끝, 이제 홀수 쌍" 하고 한 단계씩 끊어서 진행한다.</p></div>
+<div class="ex"><p>반 전체가 한 줄로 서서 옆 사람과 키를 비교하는 상황과 같다.<br>한 반(block) 안에서는 반장이 호루라기(<code>__syncthreads()</code>)로 "다 바꿨으면 다음"을 맞출 수 있지만, 학교 전체(global memory)가 한 줄이면 호루라기가 닿지 않는다.<br>그래서 운동장 방송(kernel launch)으로 "짝수 쌍 비교 끝, 이제 홀수 쌍" 하고 한 단계씩 끊어서 진행한다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> block 단위 = phase 사이를 <code>__syncthreads()</code>로 동기화, 커널 1번 호출. global 버전 = phase마다 별도 kernel, host의 for loop가 커널을 반복 launch. 커널 경계가 곧 전체 동기화 지점.</div>
 
 <h3>13-1 global-naive.cu 설정과 even-odd 커널</h3>
@@ -12126,7 +12126,7 @@ check difference: OK</pre>
 <li>교수님 평 = global memory라 느릴 것은 예상했지만 생각보다 훨씬 느림, ROCm은 "거의 멈춰 있을 정도" → 개선 필요</li>
 </ul>
 <p>느린 이유는 비교 횟수 자체가 O(n<sup>2</sup>)에 가깝고, 그 단계를 커널 launch 약 100만 번으로 끊어 global memory에서 처리하기 때문이다. 단계 수가 많은 알고리즘일수록 커널 분리의 부담이 커진다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> for loop 반복 횟수 N/2 ≠ phase 수. 한 번 돌 때 even, odd 커널을 2개 launch하므로 phase는 총 N번. GPU even-odd(2398.584 msec)는 CPU C++ sort(44.516 msec)보다 느림.</div>
+<div class="trap"><strong>헷갈림 주의</strong> for loop 반복 횟수 N/2 ≠ phase 수.<br>한 번 돌 때 even, odd 커널을 2개 launch하므로 phase는 총 N번. GPU even-odd(2398.584 msec)는 CPU C++ sort(44.516 msec)보다 느림.</div>
 
 <h3>13-1 bitonic sort 다시 보기</h3>
 <p>bitonic sort는 증가 후 감소하는 bitonic sequence를 반씩 겹쳐 min과 max로 나누는 정렬이다. 나눈 두 부분이 다시 bitonic이므로 같은 일을 반복하면 정렬이 끝난다.</p>
@@ -12405,7 +12405,7 @@ check difference: OK</pre>
     }
 }</pre>
 <p>두 loop body는 거의 같아 보여 하나의 커널로 써도 될 것 같지만, 교수님은 방향이 다르다는 점을 주의하라고 짚는다. 1st phase는 <code>cur_dir</code>로 방향이 매번 바뀌고, merge step은 <code>dir</code> 하나로 고정된다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 1st phase body = <code>comparator_dir(…, cur_dir)</code>, 방향이 halfsize 묶음마다 바뀜(파랑·초록 교대). merge step body = <code>comparator&lt;dir&gt;</code>, 방향 고정(전부 파랑). 모양이 같아 보여도 서로 다른 커널 2개로 분리.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 1st phase body = <code>comparator_dir(…, cur_dir)</code>, 방향이 halfsize 묶음마다 바뀜(파랑·초록 교대). merge step body = <code>comparator&lt;dir&gt;</code>, 방향 고정(전부 파랑).<br>모양이 같아 보여도 서로 다른 커널 2개로 분리.</div>
 
 <h3>13-1 global bitonic 커널과 실행 결과</h3>
 <p>global 버전 bitonic sort도 even-odd처럼 loop body를 작은 커널로 만들고 바깥 loop는 host에서 돌린다. halfsize와 stride는 커널 안에서 계산하지 않고 파라미터로 받는다.</p>
@@ -12641,7 +12641,7 @@ check difference: OK</pre>
 <li>그래서 <code>__syncthreads()</code> 없이 1M개 thread를 한꺼번에 launch해도 서로 간섭 없음</li>
 <li>대신 커널 한 번이 끝날 때마다 src와 dst의 역할을 바꿔야 함 → host for loop에서 처리</li>
 </ul>
-<div class="ex"><p>탁구공을 주고받는 것과 같다. 0번 버퍼에서 읽어 1번 버퍼에 쓰고, 다음 단계에서는 1번에서 읽어 0번에 쓴다. 읽는 탁자와 쓰는 탁자가 늘 다르므로 누가 먼저 끝나든 아직 읽지 않은 값이 지워지지 않는다.</p></div>
+<div class="ex"><p>탁구공을 주고받는 것과 같다. 0번 버퍼에서 읽어 1번 버퍼에 쓰고, 다음 단계에서는 1번에서 읽어 0번에 쓴다.<br>읽는 탁자와 쓰는 탁자가 늘 다르므로 누가 먼저 끝나든 아직 읽지 않은 값이 지워지지 않는다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> block 버전 = 버퍼 1개(<code>sData</code>) + read와 write 사이 <code>__syncthreads()</code>. global 버전 = 버퍼 2개(src, dst)로 read와 write를 완전히 분리 → 동기화 함수 대신 커널 경계와 ping-pong으로 해결. <code>cudaDeviceSynchronize()</code>는 너무 느려서 해결책이 아님.</div>
 
 <h3>13-1 count-merge 반복 호출과 최종 비교</h3>
@@ -12678,8 +12678,8 @@ check difference: OK</pre>
 </ul>
 <p class="memo">녹취록에서는 ROCm 수치를 "0.39 → 1.11"처럼 읽는 부분이 있지만, 이 노트는 슬라이드 값(bitonic 5.329 msec, count-merge 1.141 msec)을 따른다.</p>
 <p>이번 강의의 방식은 global memory 전체에 정렬을 그대로 적용한 것이다. 다음 강의(13-2)의 <span class="k">Two-Layer Approach</span>는 block 단위에서는 이미 만든 빠른 block 정렬을 쓰고, 그 결과를 global memory에서 다시 정렬하는 두 단계 방식이다.</p>
-<div class="exam"><strong>시험 포인트</strong> 1M개 CUDA 속도 순서 = count-merge 0.186 &lt; bitonic 0.529 &lt; C++ sort 44.516 &lt; even-odd 2398.584 msec. count-merge = 가장 빠르지만 버퍼 2개(ping-pong), bitonic = 버퍼 1개. 최종 결과 버퍼는 launch 횟수의 홀짝으로 결정.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 이번 global-naive = 전체 배열에 정렬을 바로 적용(naïve). Two-Layer Approach(13-2) = block 단위 정렬 후 global 정렬의 두 단계. 둘을 같은 방식으로 보면 안 됨.</div>
+<div class="exam"><strong>시험 포인트</strong> 1M개 CUDA 속도 순서 = count-merge 0.186 &lt; bitonic 0.529 &lt; C++ sort 44.516 &lt; even-odd 2398.584 msec. count-merge = 가장 빠르지만 버퍼 2개(ping-pong), bitonic = 버퍼 1개.<br>최종 결과 버퍼는 launch 횟수의 홀짝으로 결정.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 이번 global-naive = 전체 배열에 정렬을 바로 적용(naïve). Two-Layer Approach(13-2) = block 단위 정렬 후 global 정렬의 두 단계.<br>둘을 같은 방식으로 보면 안 됨.</div>
 
 <h3>13-2 전역 메모리 정렬의 한계</h3>
 <p>13-2 강의는 앞 시간의 <span class="k">global memory sort</span>를 다시 짚으면서 시작한다. 정렬할 데이터가 thread block 하나의 범위를 넘으면 shared memory를 쓸 수 없고, 그래서 global memory에 정렬 기법을 직접 적용했다.</p>
@@ -12880,7 +12880,7 @@ check difference: OK</pre>
 <li>naïve 버전은 같은 for loop를 처음(0)부터 <code>N / 2</code>까지 모두 global memory에서 실행</li>
 </ul>
 <p class="memo">슬라이드 주석의 <code>pahse 2</code>는 <code>phase 2</code>의 오타이며, 코드 그대로 옮겼다.</p>
-<div class="ex"><p>N = 1,048,576, M = 2,048이면 phase 2의 반복 횟수는 N / 2 − M / 2 = 524,288 − 1,024 = 523,264번이다. 건너뛴 반복은 전체의 약 0.2%(1,024 / 524,288)뿐이고, 반복마다 커널을 두 번 launch하므로 여전히 약 104만 번의 launch가 남는다. 이 때문에 even-odd sort는 two-layer로 바꿔도 크게 빨라지지 않는다.</p></div>
+<div class="ex"><p>N = 1,048,576, M = 2,048이면 phase 2의 반복 횟수는 N / 2 − M / 2 = 524,288 − 1,024 = 523,264번이다.<br>건너뛴 반복은 전체의 약 0.2%(1,024 / 524,288)뿐이고, 반복마다 커널을 두 번 launch하므로 여전히 약 104만 번의 launch가 남는다.<br>이 때문에 even-odd sort는 two-layer로 바꿔도 크게 빨라지지 않는다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> even-odd two-layer = phase 1 <code>kernel_even_odd_sort_block</code>(shared memory) + phase 2 for loop(<code>i = M / 2</code> ~ <code>N / 2</code>)에서 even phase·odd phase 커널을 번갈아 launch.</div>
 
 <h3>13-2 even-odd two-layer 실행 결과</h3>
@@ -12893,7 +12893,7 @@ check difference: OK</pre>
 </ul>
 <p>even-odd sort의 결과는 CUDA에서 C++ sort 44.471 msec, GPU even-odd 2321.277 msec, ROCm에서 C++ sort 206.957 msec, GPU even-odd 12521.060 msec이다. GPU even-odd는 two-layer로 바꿔도 C++ sort보다 훨씬 느리다. 네 가지 정렬을 모두 모은 표는 이 강의 끝의 그림 13-14에 있다.</p>
 <p>교수님은 CUDA의 even-odd sort는 two-layer로 바꿔도 2초 정도로 크게 빨라지지 않고, ROCm 쪽은 상당히 빨라졌다고 설명했다. naïve 구현과의 비교는 13-2 마지막 절에서 정리한다.</p>
-<div class="trap"><strong>헷갈림 주의</strong> 2321.277 msec = 약 2.3초(밀리초 단위). 같은 강의 안에서 C++ sort 시간이 실행마다 다름 → ROCm C++ sort 206.957 msec(two-layer 실행) ≠ 82.085 msec(naïve 실행).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 2321.277 msec = 약 2.3초(밀리초 단위).<br>같은 강의 안에서 C++ sort 시간이 실행마다 다름 → ROCm C++ sort 206.957 msec(two-layer 실행) ≠ 82.085 msec(naïve 실행).</div>
 
 <h3>13-2 bitonic sort의 문제점</h3>
 <p>bitonic sort도 같은 방식으로 나누려고 하면 문제가 생긴다. bitonic sort는 정렬 단위를 키워 가는 각 단계 안에서도 더 작은 단위의 정렬을 계속 다시 해야 하기 때문이다.</p>
@@ -13231,7 +13231,7 @@ check difference: OK</pre>
     }
     cudaDeviceSynchronize();
     CUDA_CHECK_ERROR();</pre>
-<div class="ex"><p>N = 1,048,576(2<sup>20</sup>), M = 2,048(2<sup>11</sup>)이면 counting merge의 2단계는 stride = 2,048, 4,096, …, 524,288로 9번 반복한다. bitonic 부분은 stride가 M / 2 = 1,024부터 시작하므로 10번 반복한다. 어느 쪽이든 2단계의 커널 launch는 열 번 안팎이라, 50만 번 넘게 반복하는 even-odd와 큰 차이가 난다.</p></div>
+<div class="ex"><p>N = 1,048,576(2<sup>20</sup>), M = 2,048(2<sup>11</sup>)이면 counting merge의 2단계는 stride = 2,048, 4,096, …, 524,288로 9번 반복한다. bitonic 부분은 stride가 M / 2 = 1,024부터 시작하므로 10번 반복한다.<br>어느 쪽이든 2단계의 커널 launch는 열 번 안팎이라, 50만 번 넘게 반복하는 even-odd와 큰 차이가 난다.</p></div>
 <p>그림 13-14처럼 counting merge sort를 two-layer로 바꾼 결과가 네 가지 정렬 중 가장 빠르다.</p>
 <figure class="fig" data-fig="ch13-u18-fig07">
 <div class="ch13-u18-fig07-ttl">실행 결과</div>
@@ -13489,8 +13489,8 @@ check difference: OK</pre>
 <li>구간마다 thread block 하나가 대응 구간 두 개를 shared memory에서 merge → 여러 thread block이 동시에 실행</li>
 <li>list C의 시작 위치 = 앞쪽 구간들의 원소 수 합(list A 쪽 + list B 쪽)</li>
 </ul>
-<div class="ex"><p>sampling point a보다 작은 값이 list A에 30개, list B에 20개 있는 경우를 생각해 본다. 두 번째 구간(a 이상 b 미만)을 맡은 thread block은 다른 구간의 병합이 끝나기를 기다리지 않아도 list C의 50번 자리부터 결과를 쓰면 된다는 것을 이미 안다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> traditional merge = 큰 block 두 개를 processor 1개가 순차 처리. 새 idea = 큰 block을 sub-block으로 미리 잘라 여러 thread block이 shared memory에서 동시에 merge.</div>
+<div class="ex"><p>sampling point a보다 작은 값이 list A에 30개, list B에 20개 있는 경우를 생각해 본다.<br>두 번째 구간(a 이상 b 미만)을 맡은 thread block은 다른 구간의 병합이 끝나기를 기다리지 않아도 list C의 50번 자리부터 결과를 쓰면 된다는 것을 이미 안다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> traditional merge = 큰 block 두 개를 processor 1개가 순차 처리.<br>새 idea = 큰 block을 sub-block으로 미리 잘라 여러 thread block이 shared memory에서 동시에 merge.</div>
 
 <h3>13-3 sampling point와 rank·limit</h3>
 <p>n-way 병합이 되려면 sampling point를 잘 골라야 한다. 잘린 구간이 shared memory에 들어갈 만큼 작아야 하고, 크기도 되도록 고르게 나와야 하므로 규칙적인 간격으로 sampling point를 잡는다.</p>
@@ -13583,7 +13583,7 @@ check difference: OK</pre>
 <tr><td>rank 모음</td><td>rankA = 0, 4, 1, 5</td><td>rankB = 0, 4, 0, 4</td></tr>
 <tr><td>정렬 → limit</td><td>limitA = 0, 1, 4, 5</td><td>limitB = 0, 0, 4, 4</td></tr>
 </table></div>
-<div class="ex"><p>limit을 같은 번호끼리 짝지으면 구간이 네 개 나온다. 0번 구간은 A[0..1)과 B[0..0)이라 1 하나뿐이고, 1번 구간은 A[1..4) = 3, 5, 7과 B[0..4) = 2, 4, 6, 8이다. 1번 구간의 결과는 list C의 1 + 0 = 1번 자리부터 2, 3, …, 8로 들어간다. 이렇게 네 구간을 따로 합쳐도 전체가 1부터 16까지 정렬된다.</p></div>
+<div class="ex"><p>limit을 같은 번호끼리 짝지으면 구간이 네 개 나온다. 0번 구간은 A[0..1)과 B[0..0)이라 1 하나뿐이고, 1번 구간은 A[1..4) = 3, 5, 7과 B[0..4) = 2, 4, 6, 8이다. 1번 구간의 결과는 list C의 1 + 0 = 1번 자리부터 2, 3, …, 8로 들어간다.<br>이렇게 네 구간을 따로 합쳐도 전체가 1부터 16까지 정렬된다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> step 0 sort each block(2,048개) → 반복: step 1 rank(512개마다 sample, binary search) → step 2 limit(rank 정렬) → step 3 merge(thread block마다 대응 sub-block 병합). SAMPLE_STRIDE = BLOCK_SIZE / 2 = 512, 최대 합쳐지는 크기 1,024.</div>
 <div class="trap"><strong>헷갈림 주의</strong> rank = sampling point 하나의 위치(자기 리스트 위치, 상대 리스트에서 binary search로 찾은 위치). limit = 두 리스트의 rank를 모두 모아 정렬한 목록 → sub-block 경계.</div>
 
@@ -13668,7 +13668,7 @@ check difference: OK</pre>
 <li>segment B(bx 홀수) → <code>rankB[gx]</code> = 자기 위치, 나머지는 같은 방식으로 segment A에서 대응 위치를 찾음(슬라이드는 <code>. . .</code>로 생략)</li>
 <li>segment B의 시작 주소 = segment A 바로 뒤(<code>(bx + 1) * segment_size</code>)</li>
 </ul>
-<div class="ex"><p>segment_size가 2,048이면 block 하나의 thread 수는 2,048 / 512 = 4이다. 짝수 block의 thread 0~3은 rankA에 0, 512, 1,024, 1,536을 쓰고, 그 위치의 값으로 segment B를 binary search한 결과를 rankB에 쓴다. 교수님 설명대로 rankA에는 0, 512, 1,024처럼 sampling point의 위치가 그대로 들어간다.</p></div>
+<div class="ex"><p>segment_size가 2,048이면 block 하나의 thread 수는 2,048 / 512 = 4이다.<br>짝수 block의 thread 0~3은 rankA에 0, 512, 1,024, 1,536을 쓰고, 그 위치의 값으로 segment B를 binary search한 결과를 rankB에 쓴다.<br>교수님 설명대로 rankA에는 0, 512, 1,024처럼 sampling point의 위치가 그대로 들어간다.</p></div>
 <div class="trap"><strong>헷갈림 주의</strong> segment A block에서 rankA = 자기 위치(tx × 512), rankB = 상대(B)에서 찾은 위치. segment B block에서는 반대로 rankB = 자기 위치. rankA·rankB = "어느 리스트 기준의 index인가"로 구분.</div>
 
 <h3>13-3 merge_intervals</h3>
@@ -13788,7 +13788,7 @@ check difference: OK</pre>
 <li>list B 구간의 원본 위치 = <code>src[segment_size + startSrcB + tx]</code>(segment B는 segment A 바로 뒤)</li>
 <li>출력 위치 startDstA = startSrcA + startSrcB → 앞쪽 구간들의 A 원소 수 + B 원소 수</li>
 </ul>
-<div class="ex"><p>13-3 앞 절의 예(list A = 1, 3, …, 15, list B = 2, 4, …, 16)에서 1번 구간을 맡은 block은 startSrcA = 1, startSrcB = 0, endSrcA = 4, endSrcB = 4를 얻는다. 그러면 lenSrcA = 3, lenSrcB = 4, startDstA = 1, startDstB = 1 + 3 = 4이다. s_dst에서 합친 2, 3, …, 8을 dst의 1번 자리부터 3개, 4번 자리부터 4개로 나누어 쓰면 연속된 7칸이 채워진다.</p></div>
+<div class="ex"><p>13-3 앞 절의 예(list A = 1, 3, …, 15, list B = 2, 4, …, 16)에서 1번 구간을 맡은 block은 startSrcA = 1, startSrcB = 0, endSrcA = 4, endSrcB = 4를 얻는다.<br>그러면 lenSrcA = 3, lenSrcB = 4, startDstA = 1, startDstB = 1 + 3 = 4이다. s_dst에서 합친 2, 3, …, 8을 dst의 1번 자리부터 3개, 4번 자리부터 4개로 나누어 쓰면 연속된 7칸이 채워진다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> <code>kernel_merge_segments</code> = 대응 segment 2개를 서로 합침. thread 0이 limit으로 startSrc·lenSrc·startDst 계산 → <code>__syncthreads()</code> → shared memory로 get → <code>merge_intervals</code> → store. startDstA = startSrcA + startSrcB, startDstB = startDstA + lenSrcA.</div>
 
 <h3>13-3 gpu_new_merge_sort와 main</h3>
@@ -13878,8 +13878,8 @@ check difference: OK</pre>
     printArray(N, ptrData);
     . . .</pre>
 <p>devPtrData0이 dev_vecA, devPtrData1이 dev_vecB로 들어가므로, 정렬 결과는 devPtrData1에서 host로 복사한다.</p>
-<div class="ex"><p>segment_size는 2,048에서 시작해 4,096, 8,192, …, 524,288까지 두 배씩 커지므로 phase 2의 for loop는 9번 돈다. 한 번 돌 때마다 커널 4개(get_rank 1개, rank 정렬 2개, merge_segments 1개)와 <code>cudaMemcpy</code> 1번이 실행되므로, phase 1까지 합하면 커널은 모두 1 + 9 × 4 = 37번 launch된다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> <code>gpu_new_merge_sort</code> = phase 1(<code>kernel_new_merge_sort_block</code>, 2,048개씩) + phase 2 for loop(segment_size = 2 × BLOCK_SIZE부터 두 배씩): step 1 <code>kernel_get_rank</code> → step 2 rank 정렬로 limit → step 3 <code>kernel_merge_segments</code> → dev_vecC를 dev_vecB로 복사. 결과는 dev_vecB.</div>
+<div class="ex"><p>segment_size는 2,048에서 시작해 4,096, 8,192, …, 524,288까지 두 배씩 커지므로 phase 2의 for loop는 9번 돈다.<br>한 번 돌 때마다 커널 4개(get_rank 1개, rank 정렬 2개, merge_segments 1개)와 <code>cudaMemcpy</code> 1번이 실행되므로, phase 1까지 합하면 커널은 모두 1 + 9 × 4 = 37번 launch된다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> <code>gpu_new_merge_sort</code> = phase 1(<code>kernel_new_merge_sort_block</code>, 2,048개씩) + phase 2 for loop(segment_size = 2 × BLOCK_SIZE부터 두 배씩): step 1 <code>kernel_get_rank</code> → step 2 rank 정렬로 limit → step 3 <code>kernel_merge_segments</code> → dev_vecC를 dev_vecB로 복사.<br>결과는 dev_vecB.</div>
 <div class="trap"><strong>헷갈림 주의</strong> rank를 limit으로 바꾸는 step 2도 정렬 = 별도 정렬 커널이 아니라 <code>kernel_new_merge_sort_block</code> 재사용. dev_vecC = 중간 결과용 임시 버퍼(결과 위치 ✘), 결과 위치 = dev_vecB = main의 devPtrData1.</div>
 
 <h3>13-3 실행 결과와 비교</h3>
@@ -13958,7 +13958,7 @@ check difference: OK</div>
 </ul>
 <p>교수님은 rank를 쓰는 방법이 알고리즘 관점(빅오 계산)에서는 더 빠른 것이 맞지만, 구현해 보니 추가 연산이 더 들어가면서 빨라지지 않았다고 설명했다. 코드로 보면 반복마다 rank 계산, rank 정렬, 구간 병합, 버퍼 복사가 따로 실행된다. 같은 오더 안에서의 세부 개선은 하드웨어와 구현 방식에 따라 결과가 달라질 수 있으므로, 여러 버전 중 필요한 것을 골라 써야 한다.</p>
 <div class="exam"><strong>시험 포인트</strong> 1M개 정렬 결과(CUDA / ROCm) = C++ sort 48.201 / 83.079, naïve merge 0.177 / 3.994, two-layer 0.165 / 3.321, new merge 0.260 / 3.999 msec. 가장 빠른 것 = two-layer. new merge는 이론상 빠르지만 실제로는 느림(추가 연산 때문).</div>
-<div class="trap"><strong>헷갈림 주의</strong> 292배·25배 = two-layer, 185배·20배 = new merge(C++ sort 대비). 슬라이드 배수는 소수점 이하 버림(83.079 / 3.999 = 20.77… → 20). 알고리즘상 빠름 ≠ 실제 구현에서 빠름.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 292배·25배 = two-layer, 185배·20배 = new merge(C++ sort 대비).<br>슬라이드 배수는 소수점 이하 버림(83.079 / 3.999 = 20.77… → 20).<br>알고리즘상 빠름 ≠ 실제 구현에서 빠름.</div>
 </section>
 
 <!-- ============ CH14 ============ -->
@@ -13980,8 +13980,8 @@ check difference: OK</div>
 <li>stream을 지정하지 않은 경우 → default stream 사용</li>
 </ul>
 <p>default stream 하나만 쓰면 작업이 아무리 여러 종류여도 순차 처리할 수밖에 없다. GPU에는 streaming multiprocessor가 여러 개 있으므로, 사용자가 stream을 따로 만들어 작업을 나누어 넣으면 CUDA가 이것들을 동시에 실행해 병렬성을 높일 수 있다.</p>
-<div class="ex"><p>은행 창구가 하나뿐이면 손님이 아무리 많아도 번호표 순서대로 한 명씩 처리한다. 창구(stream)를 여러 개 열면 한 창구에서 입금을 받는 동안 다른 창구에서 송금을 처리할 수 있다. 다만 한 창구 안에서는 여전히 번호표 순서를 지킨다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> CUDA stream = 작업을 넣는 대로 실행하고 버리는 work queue, 기록·재생 ✘. 작업 순서를 기록했다가 다시 실행하는 것 = CUDA Graph(<code>cudaGraph_t</code>). 같은 stream 안 = 순서대로, 다른 stream끼리 = 동시 실행 가능.</div>
+<div class="ex"><p>은행 창구가 하나뿐이면 손님이 아무리 많아도 번호표 순서대로 한 명씩 처리한다.<br>창구(stream)를 여러 개 열면 한 창구에서 입금을 받는 동안 다른 창구에서 송금을 처리할 수 있다.<br>다만 한 창구 안에서는 여전히 번호표 순서를 지킨다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> CUDA stream = 작업을 넣는 대로 실행하고 버리는 work queue, 기록·재생 ✘. 작업 순서를 기록했다가 다시 실행하는 것 = CUDA Graph(<code>cudaGraph_t</code>).<br>같은 stream 안 = 순서대로, 다른 stream끼리 = 동시 실행 가능.</div>
 
 <h3>14-1 stream 관련 함수</h3>
 <p>stream은 만들고(create), 쓰고, 마지막에 없애는(destroy) 순서로 다룬다. 사용 중에는 stream이 끝났는지 묻거나 끝날 때까지 기다리는 함수, 정해진 순서에 host 함수를 끼워 넣는 함수를 함께 쓴다.</p>
@@ -13996,7 +13996,7 @@ check difference: OK</div>
 <tr><td><code>cudaStreamAddCallback(stream, callback, userData, flags)</code></td><td>유사한 기능이나 deprecate 예정 → 사용하지 않음</td></tr>
 </table></div>
 <p><code>cudaLaunchHostFunc</code>에 넘기는 함수는 <code>void (*cudaHostFn_t)(void* userData)</code> 형태여야 한다. <code>fn</code>은 한 번 호출할 함수이고, <code>userData</code>는 그 함수를 부를 때 인자로 넘겨줄 값이다. 그래서 같은 함수를 여러 번 등록하면서 <code>userData</code>만 바꿔 다른 일을 하게 할 수도 있다.</p>
-<div class="eg"><p><code>cudaDeviceSynchronize()</code>는 GPU 전체가 끝나길 기다리고, <code>cudaStreamSynchronize()</code>는 stream 하나만 기다린다. 그래서 한 stream을 기다리는 동안 다른 stream은 계속 돌 수 있다.</p></div>
+<div class="eg"><p><code>cudaDeviceSynchronize()</code>는 GPU 전체가 끝나길 기다리고, <code>cudaStreamSynchronize()</code>는 stream 하나만 기다린다.<br>그래서 한 stream을 기다리는 동안 다른 stream은 계속 돌 수 있다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 교수님이 "add callback 쓰지 말고 launch host func 쓰는 게 정확하다, 기억하라"고 강조함. <code>cudaStreamAddCallback</code> = deprecate 예정 → 대신 <code>cudaLaunchHostFunc</code>. <code>cudaStreamQuery</code> = 이름과 달리 stream 전체 완료 여부만 확인(<code>cudaSuccess</code> / <code>cudaErrorNotReady</code>).</div>
 <div class="trap"><strong>헷갈림 주의</strong> <code>cudaStreamQuery</code> = 끝났는지 묻고 바로 반환(기다리지 않음). <code>cudaStreamSynchronize</code> = 끝날 때까지 기다림. <code>cudaDeviceSynchronize</code> = GPU 전체 대기, <code>cudaStreamSynchronize</code> = stream 1개 대기.</div>
 
@@ -14024,8 +14024,8 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <li>main memory는 <span class="k">cudaMallocHost()</span>로 할당한 것을 사용해야 함</li>
 <li>일반적인 <code>malloc()</code>으로 할당한 경우 → synchronous version으로 작동(완료까지 기다림)</li>
 </ul>
-<div class="ex"><p>택배를 맡기는 상황과 같다. <code>cudaMemcpy</code>는 택배 기사가 물건을 배달 완료할 때까지 문 앞에서 기다리는 방식이고, <code>cudaMemcpyAsync</code>는 접수증만 받고 바로 돌아와 다른 일을 하는 방식이다. 다만 접수처가 지정한 포장(<code>cudaMallocHost</code>)이 아니면 접수를 받지 않고 직접 배달을 기다리게 한다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> <code>cudaMemcpyAsync</code> = 시작만 하고 완료 확인 없이 즉시 return(교수님: "빨리 리턴하는 게 핵심"). 조건 = host 버퍼를 <code>cudaMallocHost()</code>로 할당, 일반 <code>malloc()</code>이면 synchronous로 동작. stream 지정 kernel launch = <code>&lt;&lt;&lt;grid, block, sharedMem, stream&gt;&gt;&gt;</code>.</div>
+<div class="ex"><p>택배를 맡기는 상황과 같다. <code>cudaMemcpy</code>는 택배 기사가 물건을 배달 완료할 때까지 문 앞에서 기다리는 방식이고, <code>cudaMemcpyAsync</code>는 접수증만 받고 바로 돌아와 다른 일을 하는 방식이다.<br>다만 접수처가 지정한 포장(<code>cudaMallocHost</code>)이 아니면 접수를 받지 않고 직접 배달을 기다리게 한다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> <code>cudaMemcpyAsync</code> = 시작만 하고 완료 확인 없이 즉시 return(교수님: "빨리 리턴하는 게 핵심").<br>조건 = host 버퍼를 <code>cudaMallocHost()</code>로 할당, 일반 <code>malloc()</code>이면 synchronous로 동작. stream 지정 kernel launch = <code>&lt;&lt;&lt;grid, block, sharedMem, stream&gt;&gt;&gt;</code>.</div>
 <div class="trap"><strong>헷갈림 주의</strong> <code>cudaMalloc()</code> = device(GPU) 메모리 할당. <code>cudaMallocHost()</code> = host(main memory) 버퍼 할당, Async 복사에 필요. <code>malloc()</code> 버퍼로 <code>cudaMemcpyAsync</code>를 불러도 오류가 아니라 synchronous로 작동함.</div>
 
 <h3>14-1 stream 예제: stream.cu</h3>
@@ -14146,7 +14146,7 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <li>GPU even-odd sort: elapsed_time = 880.991 msec</li>
 </ul>
 <p>복사를 안 한 것이 아니라 Async 복사 호출 직후에는 복사가 아직 완료되지 않았을 뿐이다. 실제로는 kernel 524,288번이 앞에서 다 돌아야 D2H 복사가 시작되므로, CPU의 <code>printf</code>가 훨씬 먼저 실행된다.</p>
-<div class="exam"><strong>시험 포인트</strong> async 기능에 주의. Async 복사 직후 host 버퍼를 읽으면 이전 값(0)이 나옴 → 결과를 쓰기 전에 <code>cudaStreamSynchronize</code>(또는 stream 순서에 맞춘 host 함수) 필요. 동기화 후 <code>Data[524287] = 999998</code>.</div>
+<div class="exam"><strong>시험 포인트</strong> async 기능에 주의. Async 복사 직후 host 버퍼를 읽으면 이전 값(0)이 나옴 → 결과를 쓰기 전에 <code>cudaStreamSynchronize</code>(또는 stream 순서에 맞춘 host 함수) 필요.<br>동기화 후 <code>Data[524287] = 999998</code>.</div>
 
 <h3>14-1 stream의 한계와 CUDA Graph API</h3>
 <p>stream의 목적은 별도의 stream에서 asynchronous하게 최대 효율로 작업을 수행하는 것이다. 그러나 stream은 작업을 넣는 대로 실행하고 버리는 work queue이므로, 같은 작업 묶음을 기록해 두었다가 여러 번 다시 실행할 수는 없다.</p>
@@ -14171,7 +14171,7 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <tr><td>event #1 + kernel A + event #2 + kernel B</td><td><code>cudaEventElapsedTime()</code>으로 kernel A 실행 시간 체크 가능</td></tr>
 </table></div>
 <p class="memo">슬라이드 세 번째 시나리오의 "even #1"은 "event #1"의 오타이다.</p>
-<div class="ex"><p>마라톤 코스 중간의 체크포인트와 같다. 결승선(stream 끝)만 있으면 선수가 완주했는지만 알 수 있지만, 10km 지점에 체크포인트(event)를 두면 그 지점을 통과했는지와 구간 기록까지 알 수 있다.</p></div>
+<div class="ex"><p>마라톤 코스 중간의 체크포인트와 같다.<br>결승선(stream 끝)만 있으면 선수가 완주했는지만 알 수 있지만, 10km 지점에 체크포인트(event)를 두면 그 지점을 통과했는지와 구간 기록까지 알 수 있다.</p></div>
 
 <h3>14-1 event 관련 함수</h3>
 <p>event 함수는 stream 함수와 짝을 이룬다. 만들고 없애는 함수, 완료를 묻거나 기다리는 함수가 있고, event만의 기능으로 stream에 event를 기록하는 함수와 두 event 사이의 시간을 재는 함수가 있다.</p>
@@ -14186,7 +14186,7 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <tr><td><code>cudaEventElapsedTime(float* ms, cudaEvent_t start, cudaEvent_t end)</code></td><td>두 event 사이의 경과 시간 계산, 단위 msec(float)</td></tr>
 </table></div>
 <p>event가 완료되려면 stream에서 그 event보다 앞에 들어간 작업이 모두 끝나야 한다. 그래서 <code>cudaEventSynchronize</code>는 stream 전체가 아니라 그 event 지점까지만 기다린다.</p>
-<div class="exam"><strong>시험 포인트</strong> <code>cudaEventRecord(event, stream)</code> = 이름은 record지만 실제로는 stream에 marker를 등록함. <code>cudaEventElapsedTime(&amp;ms, start, end)</code> = 두 event 사이 시간을 msec로 반환. 지금까지 쓴 C/C++ clock 대신 stream 안 kernel마다 실행 시간을 따로 잴 수 있음.</div>
+<div class="exam"><strong>시험 포인트</strong> <code>cudaEventRecord(event, stream)</code> = 이름은 record지만 실제로는 stream에 marker를 등록함. <code>cudaEventElapsedTime(&amp;ms, start, end)</code> = 두 event 사이 시간을 msec로 반환.<br>지금까지 쓴 C/C++ clock 대신 stream 안 kernel마다 실행 시간을 따로 잴 수 있음.</div>
 <div class="trap"><strong>헷갈림 주의</strong> <code>cudaStreamSynchronize</code> = stream에 넣은 작업 전체를 기다림. <code>cudaEventSynchronize</code> = 그 event 앞까지만 기다림. <code>cudaStreamQuery</code> = stream 전체 완료 여부, <code>cudaEventQuery</code> = event 지점 도착 여부.</div>
 
 <h3>14-1 event 예제: event.cu</h3>
@@ -14272,7 +14272,7 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <li>결과 출력 문자열의 <code>elasped</code>는 코드·출력 그대로의 철자임</li>
 </ul>
 <p class="memo">event.cu 첫 쪽의 전역 선언은 stream.cu와 같은 <code>ptrSrc</code>, <code>ptrData</code>, <code>devPtrData</code>로 나오지만, main 함수는 <code>ptrSrc0/1</code>, <code>ptrData0/1</code>, <code>devPtrData0/1</code>을 쓴다. 실습소스가 없어 실제 선언은 확인하지 못했고, 이 노트는 main 함수 코드의 이름을 따른다.</p>
-<div class="exam"><strong>시험 포인트</strong> event1 이후 D2H 복사를 stream1에 넣으면 kernel #2가 끝날 때까지 대기 → 효과 없음. 별도 stream2(copy-back stream)에 넣어야 kernel #2와 복사가 동시에 진행됨. CPU는 <code>cudaEventQuery(event) == cudaSuccess</code>로 event 발생을 확인함.</div>
+<div class="exam"><strong>시험 포인트</strong> event1 이후 D2H 복사를 stream1에 넣으면 kernel #2가 끝날 때까지 대기 → 효과 없음.<br>별도 stream2(copy-back stream)에 넣어야 kernel #2와 복사가 동시에 진행됨. CPU는 <code>cudaEventQuery(event) == cudaSuccess</code>로 event 발생을 확인함.</div>
 
 <h3>14-1 event.cu 실행 결과</h3>
 <p>실행 결과로 두 가지를 확인한다. stream2에서 한 복사가 성공해 두 배열이 모두 정렬된 채 host에 도착했는지, 그리고 event로 잰 두 구간의 시간이 얼마인지이다.</p>
@@ -14366,9 +14366,9 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <li>다른 stream끼리: stream 0의 kernel과 stream 1의 H2D가 같은 시간 칸에서 겹침</li>
 <li>가운데 칸에서는 D2H(stream 0), kernel(stream 1), H2D(stream 2)가 한꺼번에 진행됨</li>
 </ul>
-<div class="ex"><p>세 단계가 모두 1칸씩 걸린다고 하면, 프레임 3개를 stream 하나로 순서대로 처리할 때는 3 × 3 = 9칸이 걸린다. 그림처럼 stream 3개로 겹치면 5칸이면 끝나고, 프레임이 n개이면 n + 2칸이 걸린다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="ex"><p>세 단계가 모두 1칸씩 걸린다고 하면, 프레임 3개를 stream 하나로 순서대로 처리할 때는 3 × 3 = 9칸이 걸린다.<br>그림처럼 stream 3개로 겹치면 5칸이면 끝나고, 프레임이 n개이면 n + 2칸이 걸린다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
 <p class="memo">교수님은 이 실시간 처리 예제를 시간 관계상 직접 구현해 보여 주지 않았고, 필요한 기능(stream 생성, stream 지정 launch, event 확인)은 모두 설명했으니 직접 만들어 보라고 했다.</p>
-<div class="exam"><strong>시험 포인트</strong> 실시간 처리 = 프레임마다 stream을 따로 두고 H2D → kernel → D2H를 넣음 → 서로 다른 stream의 복사와 계산이 겹쳐 실행됨(pipeline). 같은 stream 안은 순서 유지, 다른 stream끼리 동시 실행.</div>
+<div class="exam"><strong>시험 포인트</strong> 실시간 처리 = 프레임마다 stream을 따로 두고 H2D → kernel → D2H를 넣음 → 서로 다른 stream의 복사와 계산이 겹쳐 실행됨(pipeline).<br>같은 stream 안은 순서 유지, 다른 stream끼리 동시 실행.</div>
 <div class="trap"><strong>헷갈림 주의</strong> stream 하나에 모든 프레임 작업 = 순서대로 실행, 겹침 ✘. 프레임마다 stream 분리 = 복사와 kernel이 겹침 ✔. Async 복사라도 같은 stream이면 앞 작업이 끝나야 시작함.</div>
 
 <h3>14-2 Multiple GPU와 장치 번호</h3>
@@ -14404,7 +14404,7 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 </div>
 <figcaption><b>그림 14-4</b> nvidia-smi -L = GPU 0 확인 (RTX 5090), amd-smi list = GPU 0의 BDF, UUID, KFD_ID, NODE_ID, PARTITION_ID 출력 (원본 UUID 일부 가림)</figcaption>
 </figure>
-<div class="exam"><strong>시험 포인트</strong> GPU 번호 = 0부터, 부여 순서 정해져 있지 않음, 성능 차이 고려 ✘. 확인 명령 = <code>nvidia-smi</code> / <code>amd-smi</code>(smi = system management interface). 교수님이 0번, 1번, 2번이 어디에 할당되어 있는지 꼭 체크하라고 강조함.</div>
+<div class="exam"><strong>시험 포인트</strong> GPU 번호 = 0부터, 부여 순서 정해져 있지 않음, 성능 차이 고려 ✘. 확인 명령 = <code>nvidia-smi</code> / <code>amd-smi</code>(smi = system management interface).<br>교수님이 0번, 1번, 2번이 어디에 할당되어 있는지 꼭 체크하라고 강조함.</div>
 
 <h3>14-2 GPU 선택과 visible devices</h3>
 <p>GPU가 여러 개일 때 CUDA / ROCm 프로그램이 어느 GPU에서 돌지는 규칙으로 정해져 있다. 사용자는 이 규칙을 바꾸는 대신 프로그램에 보이는(visible) GPU를 골라 주거나, 프로그램 안에서 직접 번호를 지정한다.</p>
@@ -14422,7 +14422,7 @@ kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem, stream&gt;&gt;&gt;(argument
 <li>GPU가 2개 이상일 때만 의미 있음, 1개뿐이면 아무 효과 없음</li>
 </ul>
 <div class="ex"><p>강의실 프로젝터가 여러 대인데 리모컨이 항상 1번 프로젝터부터 켜는 상황과 같다. 2번만 쓰고 싶으면 1번의 전원 코드를 뽑아 리모컨에 안 보이게 하거나(환경 변수), 리모컨에서 2번을 직접 고르면 된다(<code>cudaSetDevice</code>).</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 환경 변수(<code>CUDA_VISIBLE_DEVICES</code>) = 프로그램 밖에서 보이는 GPU를 제한. <code>cudaSetDevice()</code> = 프로그램 안에서 보이는 GPU 중 하나를 지정. 기본 선택 = 가장 낮은 번호, 가장 빠른 GPU ✘.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 환경 변수(<code>CUDA_VISIBLE_DEVICES</code>) = 프로그램 밖에서 보이는 GPU를 제한. <code>cudaSetDevice()</code> = 프로그램 안에서 보이는 GPU 중 하나를 지정.<br>기본 선택 = 가장 낮은 번호, 가장 빠른 GPU ✘.</div>
 
 <h3>14-2 cudaGetDeviceCount와 cudaSetDevice</h3>
 <p>개발할 때는 GPU가 한 장이어도 나중에 GPU를 더 꽂거나 다른 PC에서 실행할 수 있다. 그래서 실행 파일이 시작할 때 GPU 수를 세고, 쓸 GPU를 직접 고르는 편이 안전하다.</p>
@@ -14467,7 +14467,7 @@ cudaGetDeviceCount( &amp;count );
 <tr><td>default mode</td><td>따로 지정하지 않으면 모두 the first device 사용</td><td>the second device가 놀고 있을 가능성 있음</td></tr>
 <tr><td>exclusive mode</td><td>특정 process가 특정 GPU를 쓰기 시작하면 다른 process는 접근 불가 → 다른 device 할당 시도</td><td>모든 GPU가 사용 중이면 CUDA error 발생. 긴 프로그램이 GPU를 오래 독점할 수 있음</td></tr>
 </table></div>
-<div class="ex"><p>공용 PC실을 떠올리면 된다. default mode는 모두가 문 앞 1번 자리에 몰려 앉아 나머지 자리가 비는 방식이고, exclusive mode는 한 사람이 앉은 자리에 다른 사람이 못 앉아 빈자리로 안내받는 방식이다. 빈자리가 하나도 없으면 입장을 거절당한다.</p></div>
+<div class="ex"><p>공용 PC실을 떠올리면 된다. default mode는 모두가 문 앞 1번 자리에 몰려 앉아 나머지 자리가 비는 방식이고, exclusive mode는 한 사람이 앉은 자리에 다른 사람이 못 앉아 빈자리로 안내받는 방식이다.<br>빈자리가 하나도 없으면 입장을 거절당한다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 여러 GPU → 다른 GPU global memory에 복사·read/write·atomic 가능, 단 속도 저하 체크. compute mode 설정 = root가 smi 명령으로, 조회 = 프로그램에서. default = 모두 first device, exclusive = 한 process가 GPU 독점, 모두 사용 중이면 CUDA error.</div>
 
 <h3>14-2 compute mode 조회 함수</h3>
@@ -14897,8 +14897,8 @@ cudaGetDeviceCount( &amp;count );
 <li>→ <span class="k">distributed shared memory</span> 개념 탄생</li>
 </ul>
 <div class="eg"><p>여러 GPU가 서로의 global memory를 공유하듯이, 한 cluster 안의 thread block들이 서로의 shared memory를 공유하는 것이 distributed shared memory이다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> 구조 = grid-(cluster)-block-thread. SM 90(Hopper) 이상. maximum cluster dimension = 8 → x·y·z 곱이 8 이하((8, 1, 1), (2, 2, 2)). 목적 = cluster 내 thread block끼리 shared memory 교차 사용(distributed shared memory).</div>
-<div class="trap"><strong>헷갈림 주의</strong> cluster = 여러 thread block의 묶음(grid와 block 사이). block = 여러 thread의 묶음. 원래 shared memory는 block 안에서만 공유 → cluster를 쓰면 cluster 안의 다른 block shared memory까지 접근 가능.</div>
+<div class="exam"><strong>시험 포인트</strong> 구조 = grid-(cluster)-block-thread. SM 90(Hopper) 이상. maximum cluster dimension = 8 → x·y·z 곱이 8 이하((8, 1, 1), (2, 2, 2)).<br>목적 = cluster 내 thread block끼리 shared memory 교차 사용(distributed shared memory).</div>
+<div class="trap"><strong>헷갈림 주의</strong> cluster = 여러 thread block의 묶음(grid와 block 사이). block = 여러 thread의 묶음.<br>원래 shared memory는 block 안에서만 공유 → cluster를 쓰면 cluster 안의 다른 block shared memory까지 접근 가능.</div>
 
 <h3>14-2 cooperative groups와 thread_block</h3>
 <p>cluster를 다루려면 CUDA의 <span class="k">cooperative groups</span>를 써야 한다. 협력하는 thread들의 묶음(groups of collaborating threads)을 C++ class로 표현하는 확장이며, 기존 C 방식의 CUDA를 C++ 방식으로 바꾸려는 목적도 있다.</p>
@@ -14939,7 +14939,7 @@ cudaGetDeviceCount( &amp;count );
 <tr><td><code>.thread_rank()</code></td><td>1D, cluster 안 thread 번호</td><td><code>.thread_rank()</code></td><td>1D, grid 안 thread 번호</td></tr>
 </table></div>
 <div class="ex"><p>학교에 비유하면 thread는 학생, thread block은 반, cluster는 학년, grid는 학교이다. <code>block_rank()</code>는 "우리 학년에서 몇 반인가", <code>thread_rank()</code>는 각 단위 안에서 "몇 번째 학생인가"를 묻는 것과 같다. <code>sync()</code>는 반·학년·학교 단위로 모두 모일 때까지 기다리는 조회 시간이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> <code>block.sync()</code> = TB 하나만 동기화(<code>__syncthreads()</code>와 같음). <code>cluster.sync()</code> = 같은 cluster의 TB들만 동기화. <code>grid.sync()</code> = grid 전체 동기화. 같은 <code>thread_rank()</code>라도 어느 객체에서 부르는지에 따라 기준(TB / cluster / grid)이 다름.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>block.sync()</code> = TB 하나만 동기화(<code>__syncthreads()</code>와 같음). <code>cluster.sync()</code> = 같은 cluster의 TB들만 동기화. <code>grid.sync()</code> = grid 전체 동기화.<br>같은 <code>thread_rank()</code>라도 어느 객체에서 부르는지에 따라 기준(TB / cluster / grid)이 다름.</div>
 
 <h3>14-2 map_shared_rank와 query_shared_rank</h3>
 <p>distributed shared memory의 핵심은 cluster 안에서 다른 block의 shared memory 주소를 얻는 멤버 함수이다. 같은 kernel을 실행하는 block들은 shared memory 배치가 같으므로, 내 변수 주소와 상대 block 번호만 주면 상대 쪽 같은 변수의 주소를 얻을 수 있다.</p>
@@ -14953,9 +14953,9 @@ cudaGetDeviceCount( &amp;count );
 <li>반환 주소 ≠ 내 <code>addr</code> (상대 block의 shared memory 쪽 주소)</li>
 <li><span class="k">query_shared_rank</span> = obtain the block rank to which a shared memory address belongs</li>
 </ul>
-<div class="ex"><p>같은 설계도로 지은 아파트 두 동을 떠올리면 된다. 내 집 호수(<code>addr</code>)와 옆 동 번호(<code>rank</code>)를 주면 옆 동의 같은 호수 주소를 알려주는 것이 <code>map_shared_rank</code>이다. 반대로 주소 하나를 주고 그것이 몇 동인지 묻는 것이 <code>query_shared_rank</code>이다.</p></div>
+<div class="ex"><p>같은 설계도로 지은 아파트 두 동을 떠올리면 된다.<br>내 집 호수(<code>addr</code>)와 옆 동 번호(<code>rank</code>)를 주면 옆 동의 같은 호수 주소를 알려주는 것이 <code>map_shared_rank</code>이다.<br>반대로 주소 하나를 주고 그것이 몇 동인지 묻는 것이 <code>query_shared_rank</code>이다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> <code>map_shared_rank(addr, rank)</code> = 내 block의 shared 변수 주소 + 다른 block의 block_rank → 그 block의 같은 shared 변수 주소. <code>query_shared_rank(addr)</code> = 주소 → 그 주소가 속한 block rank.</div>
-<div class="trap"><strong>헷갈림 주의</strong> <code>map_shared_rank</code> = 주소 + rank → 주소 반환. <code>query_shared_rank</code> = 주소 → rank 반환(<code>unsigned int</code>). 방향이 반대.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>map_shared_rank</code> = 주소 + rank → 주소 반환. <code>query_shared_rank</code> = 주소 → rank 반환(<code>unsigned int</code>).<br>방향이 반대.</div>
 
 <h3>14-2 예제 시나리오와 dist-shmem.cu 설정</h3>
 <p>예제는 일부러 아주 작게 만들었다. thread block 2개를 cluster 1개로 묶고, 각 block이 자기 shared memory에 값을 채운 뒤 상대 block의 shared memory를 읽어 더한다.</p>
@@ -15089,7 +15089,7 @@ cudaGetDeviceCount( &amp;count );
 <li>결과 = 성공적, 단 하드웨어 구성, CUDA / ROCm version에 따라 <span class="k">실패 가능성</span> 있음</li>
 </ul>
 <p class="memo">실행 화면의 "s_data values"는 kernel이 global buffer(<code>pData0</code>, <code>pData1</code>)에 써 둔 값을 host로 복사해 출력한 것이다. 실행 파일 이름은 실행 화면 기준으로 <code>14d-dist-shmem.exe</code>이다.</p>
-<div class="exam"><strong>시험 포인트</strong> cluster 크기 = kernel 정의의 <code>__cluster_dims__</code>에 지정(교수님: 가장 큰 특징, 주의). 실행 구성 = 예전 그대로 <code>&lt;&lt;&lt;dimGrid, dimBlock, shmem_nbytes&gt;&gt;&gt;</code>. 하드웨어·CUDA/ROCm version에 따라 실패 가능.</div>
+<div class="exam"><strong>시험 포인트</strong> cluster 크기 = kernel 정의의 <code>__cluster_dims__</code>에 지정(교수님: 가장 큰 특징, 주의).<br>실행 구성 = 예전 그대로 <code>&lt;&lt;&lt;dimGrid, dimBlock, shmem_nbytes&gt;&gt;&gt;</code>. 하드웨어·CUDA/ROCm version에 따라 실패 가능.</div>
 <div class="trap"><strong>헷갈림 주의</strong> &lt;&lt;&lt; &gt;&gt;&gt;의 세 번째 인자 = dynamic shared memory byte 크기(<code>shmem_nbytes</code>), cluster 크기 ✘. cluster 크기 = <code>__cluster_dims__(2, 1, 1)</code>.</div>
 
 <h3>14-3 BLAS 라이브러리와 level 구분</h3>
@@ -15113,8 +15113,8 @@ cudaGetDeviceCount( &amp;count );
 <li><b>Intel MKL</b>(Math Kernel Library) = 인텔 CPU 아키텍처에 극한으로 최적화</li>
 <li><b>cuBLAS</b> = NVIDIA GPU를 활용(실제로는 CUDA 사용)</li>
 </ul>
-<div class="ex"><p>BLAS 규격은 콘센트 규격과 비슷하다. 규격이 정해져 있으니 어느 회사 제품을 꽂아도 같은 방식으로 쓸 수 있다. 프로그램 입장에서는 같은 AXPY·GEMM 호출을 OpenBLAS, MKL, cuBLAS 중 어느 구현으로 돌려도 되고, 차이는 속도에서 난다.</p></div>
-<div class="exam"><strong>시험 포인트</strong> BLAS = Basic Linear Algebra Subprograms(표준 규격). level 1 = 벡터-벡터(AXPY, 내적), level 2 = 행렬-벡터(GEMV), level 3 = 행렬-행렬(GEMM). 구현 사례 = OpenBLAS(멀티코어 CPU), Intel MKL(인텔 CPU), cuBLAS(NVIDIA GPU).</div>
+<div class="ex"><p>BLAS 규격은 콘센트 규격과 비슷하다.<br>규격이 정해져 있으니 어느 회사 제품을 꽂아도 같은 방식으로 쓸 수 있다.<br>프로그램 입장에서는 같은 AXPY·GEMM 호출을 OpenBLAS, MKL, cuBLAS 중 어느 구현으로 돌려도 되고, 차이는 속도에서 난다.</p></div>
+<div class="exam"><strong>시험 포인트</strong> BLAS = Basic Linear Algebra Subprograms(표준 규격). level 1 = 벡터-벡터(AXPY, 내적), level 2 = 행렬-벡터(GEMV), level 3 = 행렬-행렬(GEMM).<br>구현 사례 = OpenBLAS(멀티코어 CPU), Intel MKL(인텔 CPU), cuBLAS(NVIDIA GPU).</div>
 
 <h3>14-3 AXPY와 GEMV</h3>
 <p>BLAS의 대표 연산은 level마다 하나씩 짚어 두면 된다. level 1의 <span class="k">AXPY</span>는 "A X plus Y"로, 앞 강의에서 직접 커널로 구현했던 바로 그 연산이다.</p>
@@ -15269,8 +15269,8 @@ cudaGetDeviceCount( &amp;count );
 </svg>
 <figcaption><b>그림 14-9</b> z = αAx + βy → A의 3행(a30~a33)과 x 벡터의 곱에 β·y3 항을 더하는 구조 (초록색 강조)</figcaption>
 </figure>
-<div class="ex"><p>그림 14-9의 강조 부분을 식으로 쓰면 z3 = α(a30·x0 + a31·x1 + a32·x2 + a33·x3) + β·y3이다. 예를 들어 A = [[1, 2], [3, 4]], x = [1, 1], y = [1, 2], α = 2, β = 3이면 Ax = [3, 7]이므로 z = [2·3 + 3·1, 2·7 + 3·2] = [9, 20]이 된다. 숫자는 이해를 돕기 위한 예시이다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> AXPY = level 1(벡터-벡터), 스칼라 a 하나. GEMV = level 2(행렬-벡터), 스칼라 α·β 두 개. 이름 앞 글자 S·D·C = float·double·complex(GEMV도 sgemv·dgemv·cgemv로 같음).</div>
+<div class="ex"><p>그림 14-9의 강조 부분을 식으로 쓰면 z3 = α(a30·x0 + a31·x1 + a32·x2 + a33·x3) + β·y3이다.<br>예를 들어 A = [[1, 2], [3, 4]], x = [1, 1], y = [1, 2], α = 2, β = 3이면 Ax = [3, 7]이므로 z = [2·3 + 3·1, 2·7 + 3·2] = [9, 20]이 된다.<br>숫자는 이해를 돕기 위한 예시이다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> AXPY = level 1(벡터-벡터), 스칼라 a 하나. GEMV = level 2(행렬-벡터), 스칼라 α·β 두 개.<br>이름 앞 글자 S·D·C = float·double·complex(GEMV도 sgemv·dgemv·cgemv로 같음).</div>
 
 <h3>14-3 GEMM: 행렬 곱셈</h3>
 <p>level 3의 <span class="k">GEMM</span>(general matrix multiplication)은 general matrix-to-matrix multiplication이라고도 부른다. 행렬 두 개를 곱한 결과에 α를 곱하고, 다른 행렬 C에 β를 곱해 더한다.</p>
@@ -15390,9 +15390,9 @@ cudaGetDeviceCount( &amp;count );
 </svg>
 <figcaption><b>그림 14-10</b> Z(3,1) = A의 3행(a30~a33)과 B의 1열(b01·b11·b21·b31)의 내적에 α를 곱함 + β·c31 → Z의 (3,1) 원소 위치에 대입. 원소 번호는 0부터 시작</figcaption>
 </figure>
-<div class="ex"><p>그림 14-10을 식으로 쓰면 z31 = α(a30·b01 + a31·b11 + a32·b21 + a33·b31) + β·c31이다. 결과 원소 하나에 곱셈 4번과 덧셈이 필요하고, 결과 원소가 16개이므로 행렬이 커질수록 계산량이 빠르게 늘어난다. 인공지능을 비롯한 많은 분야가 이 계산을 반복하므로 GEMM을 얼마나 빨리 하느냐가 전체 속도를 좌우한다.</p></div>
+<div class="ex"><p>그림 14-10을 식으로 쓰면 z31 = α(a30·b01 + a31·b11 + a32·b21 + a33·b31) + β·c31이다.<br>결과 원소 하나에 곱셈 4번과 덧셈이 필요하고, 결과 원소가 16개이므로 행렬이 커질수록 계산량이 빠르게 늘어난다.<br>인공지능을 비롯한 많은 분야가 이 계산을 반복하므로 GEMM을 얼마나 빨리 하느냐가 전체 속도를 좌우한다.</p></div>
 <p>앞 강의에서 구현한 행렬 곱셈 예제도 BLAS의 level 3 연산과 정확히 일치한다. 그래서 GEMM은 직접 구현한 커널과 라이브러리 결과를 비교하기에 좋은 기준이 된다.</p>
-<div class="exam"><strong>시험 포인트</strong> GEMM = general matrix multiplication, Z ← αAB + βC, BLAS level 3. BLAS 함수 중 가장 많이 쓰이고 최적화에서 가장 중요하게 고려됨. 결과 원소 (i, j) = α·(A의 i행 · B의 j열) + β·cij.</div>
+<div class="exam"><strong>시험 포인트</strong> GEMM = general matrix multiplication, Z ← αAB + βC, BLAS level 3. BLAS 함수 중 가장 많이 쓰이고 최적화에서 가장 중요하게 고려됨.<br>결과 원소 (i, j) = α·(A의 i행 · B의 j열) + β·cij.</div>
 
 <h3>14-3 cuBLAS의 구성과 확장</h3>
 <p><span class="k">cuBLAS</span>는 CUDA로 만든 BLAS 구현(CUDA BLAS implementation)이다. BLAS가 공개된 규격이므로 NVIDIA가 그 함수들을 CUDA로 모두 구현했고, 빠른 속도 덕분에 CUDA를 선호하는 이유 중 하나가 되었다.</p>
@@ -15435,7 +15435,7 @@ cublasStatus_t cublasSetStream( cublasHandle_t handle, cudaStream_t streamId );<
 <li>각 함수의 <code>…Async</code> 버전 = 마지막 인자로 <code>cudaStream_t stream</code>을 받는 비동기 버전(<code>cublasSetVectorAsync</code> 등)</li>
 <li><code>incx</code>, <code>incy</code> = 다음 원소로 넘어갈 때의 간격(stride), 1이면 모든 원소 사용</li>
 </ul>
-<div class="trap"><strong>헷갈림 주의</strong> <code>cublasSetVector</code> = host → device(set = GPU에 넣기). <code>cublasGetVector</code> = device → host(get = GPU에서 가져오기). 두 함수 모두 인자 순서는 원본 x 다음 대상 y.</div>
+<div class="trap"><strong>헷갈림 주의</strong> <code>cublasSetVector</code> = host → device(set = GPU에 넣기). <code>cublasGetVector</code> = device → host(get = GPU에서 가져오기).<br>두 함수 모두 인자 순서는 원본 x 다음 대상 y.</div>
 
 <h3>14-3 column-major와 leading dimension</h3>
 <p>matrix 복사에서 가장 주의할 점은 저장 순서이다. BLAS가 FORTRAN 시절에 만들어졌기 때문에 cuBLAS matrix는 <span class="k">column-major</span>(FORTRAN style)로 저장된다고 본다. C/C++의 2차원 배열은 row-major이므로 그대로 넘기면 행과 열이 뒤바뀐 행렬로 해석된다.</p>
@@ -15488,7 +15488,7 @@ cublasStatus_t cublasSgemm(cublasHandle_t handle,
 </table></div>
 <p>GEMM의 크기 인자는 행렬 곱의 규칙 그대로이다. A의 열 수와 B의 행 수가 k로 같아야 곱할 수 있고, 결과 C는 A의 행 수 m과 B의 열 수 n을 가진다.</p>
 <div class="exam"><strong>시험 포인트</strong> cuBLAS AXPY·GEMV·GEMM은 결과를 따로 저장하지 않고 y 또는 C에 덮어씀(BLAS 규격). <code>cublasSgemm</code> 크기 = A: m × k, B: k × n, C: m × n. <code>trans</code>·<code>transa</code>·<code>transb</code> = 계산 전 전치 여부.</div>
-<div class="trap"><strong>헷갈림 주의</strong> 개념 식 GEMV z ← αAx + βy, GEMM Z ← αAB + βC(결과 별도 표기) ↔ cuBLAS 함수 <code>cublasSgemv</code> y ← αAx + βy, <code>cublasSgemm</code> C ← αAB + βC(입력 y·C를 덮어씀). 앞 강의 AXPY 커널은 결과를 별도 Z에 저장했음.</div>
+<div class="trap"><strong>헷갈림 주의</strong> 개념 식 GEMV z ← αAx + βy, GEMM Z ← αAB + βC(결과 별도 표기) ↔ cuBLAS 함수 <code>cublasSgemv</code> y ← αAx + βy, <code>cublasSgemm</code> C ← αAB + βC(입력 y·C를 덮어씀).<br>앞 강의 AXPY 커널은 결과를 별도 Z에 저장했음.</div>
 
 <h3>14-3 pointer mode와 추가 기능</h3>
 <p>α, β 같은 스칼라 값이 host와 device 중 어디에 있는지 cuBLAS에 알려 주는 것이 <span class="k">pointer mode</span>이다. cuBLAS 함수가 스칼라도 포인터로 받기 때문에, 그 포인터가 어느 메모리를 가리키는지 정해 두어야 한다.</p>
@@ -15554,7 +15554,7 @@ float* devPtrZ; // device memory (graphics memory)</code></pre>
 <li><code>cublasSaxpy(handle, N, devPtrA, devPtrX, 1, devPtrY, 1)</code> → 결과가 <code>devPtrY</code>에 저장됨</li>
 <li><code>cudaDeviceSynchronize()</code>로 완료 대기, 끝나면 <code>cublasDestroy</code></li>
 </ol>
-<div class="eg"><p>pointer mode를 device로 바꿨기 때문에 alpha 자리에 host 변수 주소가 아닌 <code>devPtrA</code>를 넘긴다. 결과는 <code>devPtrZ</code>가 아니라 <code>devPtrY</code>에 들어 있으므로 Y를 가져와 확인해야 한다.</p></div>
+<div class="eg"><p>pointer mode를 device로 바꿨기 때문에 alpha 자리에 host 변수 주소가 아닌 <code>devPtrA</code>를 넘긴다.<br>결과는 <code>devPtrZ</code>가 아니라 <code>devPtrY</code>에 들어 있으므로 Y를 가져와 확인해야 한다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> <code>cublasSaxpy</code>의 S = single precision(float). incx = incy = 1 → 모든 원소 사용. pointer mode DEVICE → alpha 인자 = device 포인터 <code>devPtrA</code>. 결과 = <code>devPtrY</code>에 덮어씀.</div>
 
 <h3>14-3 cublas-axpy 실행 결과</h3>
@@ -15606,7 +15606,7 @@ RMS error = 0.000000</pre>
 <tr><td>cuBLAS AXPY</td><td>0.400 msec</td><td>0.000000</td></tr>
 </table></div>
 <p>RMS error가 0이므로 cuBLAS 계산은 정확하다. 그런데 시간은 cuBLAS가 직접 만든 커널보다 약 3.2배 오래 걸렸다. 라이브러리는 모든 상황을 다 고려해 구현되므로 특정 문제에 맞춘 커널보다 느릴 수 있다.</p>
-<div class="ex"><p>기성복과 맞춤옷의 관계와 같다. cuBLAS는 누구에게나 맞는 기성복이라 바로 입을 수 있고, 직접 짠 커널은 한 사람에게 딱 맞는 맞춤옷이라 시간이 들지만 더 잘 맞는다. 그래서 먼저 cuBLAS로 프로토타입을 빠르게 돌려 보고, 더 가속이 필요하면 별도 커널을 작성하는 방식을 택할 수 있다.</p></div>
+<div class="ex"><p>기성복과 맞춤옷의 관계와 같다. cuBLAS는 누구에게나 맞는 기성복이라 바로 입을 수 있고, 직접 짠 커널은 한 사람에게 딱 맞는 맞춤옷이라 시간이 들지만 더 잘 맞는다.<br>그래서 먼저 cuBLAS로 프로토타입을 빠르게 돌려 보고, 더 가속이 필요하면 별도 커널을 작성하는 방식을 택할 수 있다.</p></div>
 <div class="exam"><strong>시험 포인트</strong> 결과: CPU 13.634 msec, GPU kernel 0.125 msec, cuBLAS AXPY 0.400 msec, RMS error 모두 0. 라이브러리 = 편하지만 직접 최적화한 커널보다 느릴 수 있음(trade-off) → 라이브러리로 프로토타입 후 필요하면 커스텀 커널.</div>
 
 <h3>14-3 다른 CUDA 라이브러리</h3>

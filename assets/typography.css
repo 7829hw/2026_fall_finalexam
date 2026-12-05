@@ -23,11 +23,22 @@ table:where(:not(figure *)),
 
 .nav li a small,
 .sum b.t, .eg::before, .ex::before, .lec b,
+.exam > strong:first-child, .trap > strong:first-child, .tip > strong:first-child,
 pre:where(:not(figure *)), .out, .out::before, .formula,
 details.q summary::before, details.q .a::before,
 figure.dg figcaption, figure.fig figcaption, figcaption,
 footer, .subj .t .n, .subj ul li {
   font-size: var(--text-secondary);
+}
+
+.sum > b.t:first-child,
+.exam > strong:first-child,
+.trap > strong:first-child,
+.tip > strong:first-child,
+.eg::before,
+.ex::before {
+  display: block;
+  margin: 0 0 .35rem;
 }
 
 .hero .d {
