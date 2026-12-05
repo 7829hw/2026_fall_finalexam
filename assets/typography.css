@@ -41,6 +41,16 @@ footer, .subj .t .n, .subj ul li {
   margin: 0 0 .35rem;
 }
 
+:is(.sum, .exam, .trap, .ex) > .callout-list {
+  margin: 0;
+  padding-inline-start: 1.25em;
+  list-style: disc outside;
+}
+
+.callout-list > li + li {
+  margin-block-start: .25em;
+}
+
 .hero .d {
   font-size: clamp(1.875rem, 5vw, 2.625rem);
 }
