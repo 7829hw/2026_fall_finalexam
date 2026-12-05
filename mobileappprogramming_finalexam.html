@@ -1318,8 +1318,8 @@ targetSdk = 36</pre>
 </figure>
 <p>안드로이드 스튜디오는 이런 코드에 빨간 줄로 경고를 표시한다: <code>Cast from CallStyle to Style requires API level 31 (current min is 24)</code></p>
 
-<h4>해결 1: 애너테이션 – 스튜디오 오류 무시</h4>
-<p><span class="k">@RequiresApi</span> 또는 @TargetApi 애너테이션을 붙이면 안드로이드 스튜디오의 오류 표시가 사라진다.</p>
+<h4>해결 1: 애너테이션으로 요구 API 레벨 표시</h4>
+<p><span class="k">@RequiresApi</span> 또는 @TargetApi 애너테이션으로 코드가 요구하는 API 레벨을 표시할 수 있다. 애너테이션으로 안드로이드 스튜디오의 경고를 처리해도 기기의 API 레벨은 실행 중에 별도로 확인해야 한다.</p>
 <pre>@RequiresApi(Build.VERSION_CODES.S)        <span class="c">// API 레벨 31</span>
 <span class="kw">fun</span> noti() {
     (... 생략 ...)
@@ -1329,8 +1329,8 @@ targetSdk = 36</pre>
         )
     (... 생략 ...)
 }</pre>
-<h4>해결 2: 실행 중 버전 체크 – 진짜 오류 방지</h4>
-<p>실행 중인 기기의 버전을 직접 비교해 조건을 만족할 때만 해당 API를 호출한다.</p>
+<h4>해결 2: 실행 중 API 레벨 확인</h4>
+<p>실행 중인 기기의 API 레벨을 먼저 확인한다. 아래 코드는 API 31 이상에서만 Notification.CallStyle을 호출한다.</p>
 <pre><span class="kw">if</span> (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.S) {   <span class="c">// SDK_INT = 앱이 실행되는 기기의 API 레벨</span>
     <span class="kw">val</span> builder: Notification.Builder = Notification.Builder(<span class="kw">this</span>, <span class="s">"1"</span>)
         .setStyle(

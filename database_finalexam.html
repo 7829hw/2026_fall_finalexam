@@ -2996,7 +2996,7 @@ Q6: π<sub>Fname, Lname</sub>((π<sub>Ssn</sub>(EMPLOYEE) −
 <div class="trap"><strong>헷갈림 주의</strong> 완전 FD vs 부분 FD는 왼쪽에서 속성을 하나 빼 보면 구분됨.<br>빼도 성립 → 부분, 빼면 깨짐 → 완전.<br>단일 속성 키 = 2NF 자동 만족.</div>
 
 <h3>14-3 제3정규형(3NF)</h3>
-<p><span class="k">제3정규형(3NF)</span>은 비소수 속성이 다른 속성을 거쳐 기본키에 종속되는 경우를 검사한다. 이런 간접 종속을 <span class="k">이행적 함수 종속</span>(transitive functional dependency)이라 한다(p.46).</p>
+<p>기본키가 중간 속성을 결정하고 그 중간 속성이 비소수 속성을 결정하면, 비소수 속성은 기본키에 간접적으로 종속된다. <span class="k">제3정규형(3NF)</span>에서는 비소수 속성의 이런 <span class="k">이행적 함수 종속</span>(transitive functional dependency)을 확인한다(p.46).</p>
 <ul>
 <li>이행적 FD = R의 FD X → Z가 두 FD X → Y와 Y → Z로부터 유도되는 경우</li>
 <li>조건: 가운데 Y(속성 집합)는 후보키도 아니고 어떤 키의 부분집합도 아님</li>
@@ -6113,7 +6113,7 @@ while (u &gt;= l) {
 <li>더티 페이지는 어떻게 처리하는가 → 디스크 관리자(disk manager)를 통해 디스크에 <span class="k">다시 씀(write back)</span></li>
 </ul>
 <div class="eg"><p>더티 페이지는 "메모리에서 고쳤지만 아직 디스크에는 반영하지 않은 페이지"이다.<br>그래서 내보내기 전에 꼭 디스크에 써야 한다.</p></div>
-<div class="trap"><strong>헷갈림 주의</strong> 더티 = 메모리에 올린 뒤 수정됨 → 디스크와 다름 → write back 필요.<br>클린 = 수정 없음 → 디스크와 같음 → 그냥 버려도 됨.<br>더티 비트 ≠ 핀 카운트(사용 중 여부).</div>
+<div class="trap"><strong>헷갈림 주의</strong> 더티 = 메모리에 올린 뒤 수정됨 → 디스크와 다름 → write back 필요.<br>클린 = 디스크와 내용이 같으므로 쓰기 없이 교체 가능.<br>더티 비트 ≠ 핀 카운트(사용 중 여부).</div>
 
 <h3>16-3 버퍼 관리자 상태와 핀 카운트</h3>
 <p>버퍼 관리자는 버퍼 풀과 함께 각 프레임의 상태를 적은 메타데이터를 갖고 있다. 이 메타데이터를 보고 더티 페이지와 사용 중인 페이지를 구분한다(p.9).</p>
@@ -6582,7 +6582,7 @@ while (u &gt;= l) {
 </svg>
 <figcaption><b>그림 16-41</b> CLOCK 1단계 = 바늘이 가리키는 프레임 2는 고정(pin)되어 교체 대상 아님 → 건너뜀(Skip)</figcaption>
 </figure>
-<p>그림 16-41에서 바늘이 가리키는 프레임 2는 pin_count &gt; 0이므로 사용 중이다. 사용 중인 프레임은 고려하지 않으므로 그냥 건너뛰고(Skip) 바늘을 다음 프레임으로 옮긴다.</p>
+<p>그림 16-41의 프레임 2는 pin_count &gt; 0이므로 사용 중이다. CLOCK은 이 프레임을 교체 후보에서 제외하고(Skip) 바늘을 다음 프레임으로 옮긴다.</p>
 <p>아래 그림은 바늘이 프레임 3으로 넘어온 다음 단계이다(p.25).</p>
 <figure class="fig" data-fig="ch16-u05-fig14">
 <svg viewBox="0 0 360 392" role="img" aria-label="CLOCK 교체 과정 2단계" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto">

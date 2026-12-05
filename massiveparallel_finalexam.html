@@ -4789,7 +4789,7 @@ $ nvcc -w -arch sm_75 -o count-atomic count-atomic.cu</pre>
 </div>
 <figcaption><b>그림 10-7</b> Visual Studio 속성 페이지 = CUDA C/C++ &gt; Device 메뉴 → 오른쪽 Code Generation 값 compute_30,sm_30 확인, 구형 아키텍처 설정이므로 값 변경 필요 (강의자료 MPC F 10120)</figcaption>
 </figure>
-<p>그림의 기본값 <code>compute_30,sm_30</code>을 자기 그래픽카드에 맞는 값(예) 7.5)으로 올리면 문제없이 컴파일된다.</p>
+<p>그림의 기본값 <code>compute_30,sm_30</code>을 그래픽카드에 맞는 아키텍처 설정으로 바꾼다. 예를 들어 그래픽카드의 compute capability가 7.5라면 7.5에 맞는 설정을 사용한다.</p>
 <div class="exam"><strong>시험 포인트</strong> <code>identifier "atomicAdd" is undefined</code> 원인 = nvcc가 오래된 CUDA architecture 기준으로 컴파일.<br>해결 = <code>-arch sm_XX</code>(예) <code>-arch sm_75</code>), Visual Studio는 Code Generation 변경.</div>
 
 <h3>10-1 count.cu: naive와 atomic 커널</h3>
@@ -7540,7 +7540,7 @@ NOT FOUND: target value '1000000' not found</div>
 <div class="trap"><strong>헷갈림 주의</strong> 정상 경우 1위 = C++ find, worst case 1위 = CUDA stride. GPU 커널 시간은 두 경우 거의 같음(3.729 → 3.714, 2.898 → 2.893 msec), 달라지는 것은 CPU 쪽.</div>
 
 <h3>11-2 모두 찾기 문제</h3>
-<p>11주차 두 번째 강의는 <span class="k">search all occurrences</span>(전수 탐색) 문제를 다룬다. 11-1절의 선형 탐색이 제일 앞의 1개만 찾았다면, 이번에는 찾는 값이 나오는 위치를 하나도 빠짐없이 모두 찾아야 한다.</p>
+<p>11주차 두 번째 강의는 <span class="k">search all occurrences</span>(전수 탐색) 문제를 다룬다. 11-1절에서는 찾는 값이 처음 나오는 위치만 구했다. 이 절에서는 같은 값이 나오는 위치를 모두 구한다.</p>
 <p>문제의 정의와 가정은 선형 탐색과 같고, 목표만 달라진다.</p>
 <ul>
 <li>search all occurrences problem = 주어진 n개의 element에서 <b>모든</b> x를 찾음</li>
