@@ -240,7 +240,7 @@ figure.fig figcaption b{color:var(--green)}
     <dt>12장</dt><dd><a href="#ch12">머티리얼 라이브러리</a> · 앱바, 탭 레이아웃, 내비게이션 뷰, 확장된 FAB</dd>
     <dt>공부법</dt><dd>① 각 장의 “한 줄 요약” → ② 그림과 예시로 이해 → ③ 형광펜 단어 외우기 → ④ 빈칸 모드로 셀프 테스트 → ⑤ 예상 문제</dd>
   </dl>
-  <p class="how">시험의 빈칸 문제에 나올 만한 용어를 형광펜으로 표시했다. 위의 <b>빈칸 모드</b>를 켜면 표시한 용어가 모두 가려지고, 가려진 칸을 누르면 정답이 보인다. 그림은 강의자료 슬라이드의 화면과 도식을 직접 다시 그린 것이다.</p>
+  <p class="how">상단의 <b>빈칸 모드</b>를 켜면 형광펜으로 표시한 시험 용어가 가려진다. 각 빈칸을 누르면 용어를 확인할 수 있다. 그림은 강의자료 슬라이드의 화면과 도식을 바탕으로 다시 그렸다.</p>
 </div>
 
 <!-- ============ CH09 ============ -->
@@ -248,7 +248,7 @@ figure.fig figcaption b{color:var(--green)}
 <h2><span class="n">09</span>리소스 활용하기</h2>
 <div class="sum"><b class="t">한 줄 요약</b>리소스 = <span class="k">앱 리소스</span>(R) + <span class="k">플랫폼 리소스</span>(android.R).<br>디렉터리 이름의 붙임표(-) 뒤에 조건(ko-rKR, land, xhdpi…)을 붙이면 코드는 식별자 하나만 쓰고, 기기 환경에 맞는 리소스는 플랫폼이 알아서 고름.<br>크기는 dp/sp로 설계, 코드에서는 px = dp × (dpi/160)으로 변환.</div>
 <h3>09-1 리소스의 종류와 이름 규칙</h3>
-<p>리소스는 레이아웃·이미지·문자열처럼 코드 밖에 따로 두는 파일이다. 누가 만들었는지에 따라 크게 두 종류로 나뉜다.</p>
+<p>리소스는 레이아웃, 이미지, 문자열처럼 코드 밖에 따로 두는 파일이다. 앱에서 만든 것인지 플랫폼에서 제공한 것인지에 따라 두 종류로 나뉜다.</p>
 <ul>
   <li><span class="k">앱 리소스</span> – 개발자가 직접 <code>res</code> 아래에 추가한 리소스 → 내 앱의 <code>R</code>에 등록</li>
   <li><span class="k">플랫폼 리소스</span> – 안드로이드 플랫폼이 미리 제공하는 리소스 → <code>android.R</code>에 등록</li>
@@ -355,7 +355,7 @@ figure.fig figcaption b{color:var(--green)}
 <div class="trap"><strong>헷갈림 주의</strong> <b>solid</b>는 안을 채우는 단색, <b>gradient</b>는 그러데이션 채우기, <b>stroke</b>는 테두리선. corners는 rectangle에서만 의미 있음 (oval에는 모서리 없음).</div>
 
 <h3>09-1 값 리소스 (values)</h3>
-<p>문자열·색상·크기처럼 <b>값</b> 자체를 리소스로 두려면 values 디렉터리를 쓴다. 다른 리소스와 달리 파일명 대신 태그의 name이 식별자가 된다.</p>
+<p>문자열, 색상, 크기처럼 <b>값</b> 자체를 저장하는 리소스는 values 디렉터리에 둔다. 이 디렉터리에서는 태그의 name이 리소스 식별자가 된다.</p>
 <ul>
   <li>값 리소스 – <span class="k">values</span> 디렉터리. 문자열, 색상, 크기, 스타일, 배열 등의 <b>값</b>을 XML로 저장</li>
   <li>리소스 파일에서 값을 지정한 <b>태그의 <span class="k">name 속성값</span></b>이 R 파일에 식별자로 등록</li>
@@ -495,7 +495,7 @@ binding.textView.textSize = resources.getDimension(R.dimen.txt_size)</pre>
 <div class="trap"><strong>헷갈림 주의</strong> 뷰에 스타일을 줄 때는 <code>style="@style/…"</code> – 앞에 <b>android: 가 붙지 않음</b>. 반면 스타일 안의 item 이름은 <code>name="android:textColor"</code>처럼 android:가 붙음.</div>
 
 <h3>09-1 색상·글꼴 리소스 (color, font)</h3>
-<p>values의 색상이 “값 하나”라면, color 디렉터리는 뷰의 <b>상태</b>마다 다른 색을 정해 두는 곳이다. 글꼴 파일은 font 디렉터리에 넣어 뷰에서 바로 불러 쓴다.</p>
+<p>뷰의 <b>상태</b>마다 다른 색을 적용하려면 color 디렉터리에 색상 목록을 둔다. 값 하나를 등록할 때는 values를 쓴다. 글꼴은 font 디렉터리에 넣고 뷰에서 불러온다.</p>
 <h4>색상 리소스 (color 디렉터리)</h4>
 <ul>
   <li><span class="k">color</span> 디렉터리의 리소스는 <b>특정 뷰의 상태</b>를 표현하고 <b>그 상태에 적용되는 색상</b>을 등록</li>
@@ -1278,7 +1278,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
 <tr><td><span class="k">targetSdk</span></td><td>① 앱의 <b>런타임 동작</b>을 설정 ② <b>테스트에 사용된</b> Android 버전을 증명</td></tr>
 </table></div>
 <p>규칙: <code>targetSdk &lt;= compileSdk</code></p>
-<p>그림 10-1은 세 값이 각각 어느 단계에 쓰이는지 보여 준다.</p>
+<p>그림 10-1에서 빌드에 쓰는 API 레벨과 앱의 설치·실행에 영향을 주는 API 레벨을 비교한다.</p>
 <figure class="fig">
   <div class="flowv" style="align-items:stretch;gap:8px;max-width:560px;margin:0 auto">
     <div class="flow"><div class="box">Source</div><span class="ar">compiled with →</span><div class="box b">Android <b>compileSdk</b></div></div>
@@ -1291,7 +1291,7 @@ binding.textView.text = getString(android.R.string.emptyPhoneNumber)</pre>
 </figure>
 
 <h3>10-1 API 레벨 호환성</h3>
-<p>최신 API로 만든 앱도 그보다 낮은 버전의 기기에서 돌아가야 한다. 이 버전 차이에서 API 레벨 호환성 문제가 생긴다.</p>
+<p>앱을 실행하는 기기의 API 레벨에 따라 사용할 수 있는 기능이 달라진다. 낮은 버전에서도 앱을 실행해야 한다면 최신 API 호출이 가능한지 확인해야 한다.</p>
 <p>아래 설정이 한 가지 예다.</p>
 <pre>compileSdk = 36
 minSdk = 24
@@ -1349,8 +1349,8 @@ targetSdk = 36</pre>
 <div class="trap"><strong>헷갈림 주의</strong> 애너테이션은 <b>스튜디오의 오류 표시만</b> 없애 줄 뿐, 낮은 버전 기기에서 실행되면 여전히 앱이 죽음.<br>앱이 <b>실행될 때</b> 문제를 막으려면 <span class="k">Build.VERSION.SDK_INT</span>로 기기 버전을 직접 비교하는 코드 필요.<br>그래서 실습은 둘을 같이 씀 (함수엔 @RequiresApi, 호출부엔 if).</div>
 
 <h3>10-2 퍼미션 선언 (permission, uses-permission)</h3>
-<p>퍼미션(permission)은 앱의 특정 기능에 부여한 <b>접근 권한</b>이다. A 앱의 컴포넌트를 B 앱에서 쓰는 경우를 예로 들 수 있다. A 앱이 컴포넌트에 퍼미션을 걸면 B 앱은 권한 없이 그 컴포넌트를 쓸 수 없다.</p>
-<p>그림 10-3은 기능을 보호하는 쪽과 사용하는 쪽이 각각 무엇을 선언하는지 보여 준다.</p>
+<p>퍼미션(permission)은 앱의 특정 기능을 쓸 수 있는 <b>접근 권한</b>이다. 예를 들어 A 앱이 컴포넌트에 퍼미션을 적용하면, 그 컴포넌트를 사용하는 B 앱에도 해당 권한이 필요하다.</p>
+<p>그림 10-3은 컴포넌트를 보호하는 앱과 그 컴포넌트를 호출하는 앱이 각각 어떤 선언을 하는지 보여 준다.</p>
 <figure class="fig">
   <div class="figrow">
     <div class="figcol">
@@ -1498,9 +1498,9 @@ targetSdk = 36</pre>
 <div class="trap"><strong>헷갈림 주의</strong> 컴포넌트에 거는 건 <code>&lt;activity <b>android:permission</b>="..."&gt;</code> <b>속성</b>이고, 퍼미션을 새로 정의하는 건 <code>&lt;permission&gt;</code> <b>태그</b>. 둘 다 이름이 “permission”이라 섞이기 쉬움.</div>
 
 <h3>10-2 퍼미션 허용 확인 (API 23부터 허가제)</h3>
-<p><b>API 레벨 <span class="k">23</span></b>부터 <b>허가제</b>로 바뀌었다. &lt;uses-permission&gt;으로 선언했더라도 사용자가 <b>권한 화면에서 거부</b>할 수 있다. 그래서 앱을 <b>실행할 때</b> 권한을 확인하고, 거부된 상태라면 다시 허용을 요청해야 한다.</p>
+<p><b>API 레벨 <span class="k">23</span></b>부터 퍼미션은 <b>허가제</b>다. &lt;uses-permission&gt;으로 선언한 권한도 사용자가 <b>권한 화면에서 거부</b>할 수 있다. 앱은 <b>실행할 때</b> 권한을 확인하고 거부된 경우 허용을 요청한다.</p>
 <div class="ex"><p>지도 앱이 위치 퍼미션을 선언해 두었더라도 사용자가 설정에서 위치 권한을 끌 수 있다.<br>그래서 지도 앱은 위치가 필요할 때마다 “지금 허용돼 있나?”부터 확인하고, 꺼져 있으면 허용 요청 다이얼로그를 띄운다.</p></div>
-<p>그림 10-6은 퍼미션 선언과 실제 허용이 어떻게 다른지 보여 준다.</p>
+<p>그림 10-6에서는 매니페스트의 퍼미션 선언과 실행 중 사용자가 권한을 허용하는 단계를 구분한다.</p>
 <figure class="fig">
   <div class="figrow">
     <div class="figcol"><div class="phone"><div class="sb"><span>6:29</span><span>▮▮</span></div><div class="scr" style="font-size:10px">
@@ -2485,7 +2485,7 @@ builder.setStyle(messageStyle)</pre>
 <p>플랫폼 API는 <b>기기에 들어 있는 버전</b>에 묶여 있다. 앱을 만든 버전과 사용자 기기의 버전이 다르면 <span class="k">호환성 문제</span>가 생길 수 있다(10-1절의 API 레벨 호환성).</p>
 
 <h3>11-1 제트팩(Jetpack)과 androidx 라이브러리</h3>
-<p><span class="k">제트팩</span>은 구글이 안드로이드 앱 개발용으로 제공하는 <b>다양한 라이브러리 모음</b>이다. 패키지명은 <span class="k">androidx</span>로 시작한다. 플랫폼에 내장되는 대신 <b>앱에 같이 묶여 배포</b>되기 때문에 기기 버전과 상관없이 똑같이 동작한다.</p>
+<p><span class="k">제트팩</span>은 구글이 안드로이드 앱 개발용으로 제공하는 <b>라이브러리 모음</b>이다. 패키지명은 <span class="k">androidx</span>로 시작한다. 라이브러리는 <b>앱에 포함해 배포</b>하므로 기기 버전이 달라도 같은 동작을 제공할 수 있다.</p>
 <div class="ex"><p>플랫폼 API는 기기마다 버전이 다른 “기본 내장 도구”에, 제트팩은 앱이 직접 챙겨 가는 “휴대용 도구 세트”에 비유할 수 있다.<br>제트팩을 쓰면 어느 기기에서든 같은 도구를 쓸 수 있다.</p></div>
 <p>제트팩을 제공하는 목적은 세 가지다.</p>
 <div class="tbl"><table>
@@ -2520,7 +2520,7 @@ implementation(libs.androidx.appcompat)
 <p>지금까지 써 온 <span class="k">AppCompatActivity</span>가 appcompat 라이브러리의 클래스다. 기본 <code>Activity</code> 대신 이 클래스를 상속하면 호환성을 확보해 툴바·메뉴 같은 기능을 버전 걱정 없이 쓸 수 있다.</p>
 
 <h3>11-2 액션바와 툴바</h3>
-<p>타이틀 문자열이 나오는 화면 윗부분은 두 가지 방식으로 구성할 수 있다. 액티비티의 구성 요소인 <span class="k">액션바</span>를 쓰거나 <span class="k">툴바</span>를 쓴다.</p>
+<p>화면 위에 타이틀을 표시하는 방법은 두 가지다. 액티비티에 포함된 <span class="k">액션바</span>를 쓰거나 레이아웃에 <span class="k">툴바</span>를 배치한다.</p>
 <div class="tbl"><table>
 <tr><th>용어</th><th>뜻</th></tr>
 <tr><td><span class="k">창</span>(window)</td><td>액티비티가 출력되는 <b>전체 영역</b></td></tr>
@@ -4058,7 +4058,7 @@ binding.viewpager.adapter = MyFragmentPagerAdapter(<span class="kw">this</span>)
 <h2><span class="n">12</span>머티리얼 라이브러리</h2>
 <div class="sum"><b class="t">한 줄 요약</b>머티리얼 라이브러리 = 머티리얼 디자인 지침에 맞춘 뷰 모음(com.google.android.material).<br>화면 위쪽은 <span class="k">AppBarLayout</span>·<span class="k">CollapsingToolbarLayout</span>으로 꾸미고, 스크롤 연동은 <span class="k">CoordinatorLayout</span>이 담당. <span class="k">TabLayout</span>(+ViewPager2) = 탭, <span class="k">NavigationView</span> = 서랍, <span class="k">ExtendedFloatingActionButton</span> = 떠 있는 버튼.</div>
 <h3>12-1 머티리얼 라이브러리</h3>
-<p>구글의 <span class="k">머티리얼 디자인</span>은 모바일, 데스크톱, 그 밖의 <b>다양한 장치를 아우르는 일관된 애플리케이션 디자인 지침</b>이다. <span class="k">머티리얼 라이브러리</span>는 이 지침에 맞는 다양한 뷰(앱바, 탭, 내비게이션 뷰, 플로팅 버튼 …)를 쉽게 쓸 수 있도록 제공한다.</p>
+<p>구글의 <span class="k">머티리얼 디자인</span>은 모바일과 데스크톱 등 <b>다양한 장치에서 일관된 화면을 만드는 디자인 지침</b>이다. <span class="k">머티리얼 라이브러리</span>는 이 지침에 맞는 앱바, 탭, 내비게이션 뷰, 플로팅 버튼 등을 제공한다.</p>
 <p>모듈 그래들 파일에는 아래와 같이 머티리얼 라이브러리 의존성이 들어 있다.</p>
 <pre><span class="c">// build.gradle.kts(Module: app) – 머티리얼 라이브러리 선언</span>
 implementation(libs.material)</pre>
@@ -4142,7 +4142,7 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
 <p><code>android:background="?attr/colorPrimary"</code>로 배경색을 칠하면 실제 앱바 영역을 확인할 수 있다. <span class="k">centerCrop</span>은 이미지 비율을 유지한 채 영역을 꽉 채우고 넘치는 부분을 잘라내는 scaleType이다.</p>
 
 <h3>12-1 코디네이터 레이아웃</h3>
-<p>코디네이터 레이아웃(<span class="k">CoordinatorLayout</span>)은 <b>뷰끼리 상호 작용해야 할 때</b> 쓴다. 코디네이터 레이아웃은 한 뷰에서 발생한 <b>스크롤 정보</b>를 받아 <b>다른 뷰에 전달</b>한다.</p>
+<p>코디네이터 레이아웃(<span class="k">CoordinatorLayout</span>)은 <b>뷰끼리 상호 작용해야 할 때</b> 쓴다. 한 뷰의 <b>스크롤 정보</b>를 <b>다른 뷰에 전달</b>해 두 뷰의 움직임을 연결한다.</p>
 <p>예를 들어 아래쪽 목록을 위로 올리면 위쪽 앱바가 함께 접힌다.</p>
 <div class="ex"><p>코디네이터 레이아웃은 오케스트라 지휘자와 같다.<br>목록(뷰 A)이 “지금 위로 올라가는 중”이라고 알리면 지휘자가 그 신호를 받아 앱바(뷰 B)에게 “같이 접혀”라고 전한다.<br>뷰끼리 서로를 몰라도 지휘자를 통해 맞춰 움직인다.</p></div>
 <p>그림 12-4는 정보가 전달되는 방향을 보여 준다.</p>
@@ -4246,7 +4246,7 @@ supportActionBar?.setTitle(<span class="s">"Test12"</span>)   <span class="c">//
 </figure>
 
 <h3>12-1 앱바 스크롤 설정 (scrollFlags, collapseMode)</h3>
-<p>앱바가 스크롤에 맞춰 어떻게 사라지고 다시 나타날지는 두 속성으로 정한다. layout_scrollFlags는 앱바 전체의 움직임을, layout_collapseMode는 컬랩싱 툴바 레이아웃 안의 개별 뷰의 움직임을 정한다.</p>
+<p>스크롤에 따라 앱바가 사라지거나 다시 나타나는 방식은 두 속성으로 정한다. layout_scrollFlags는 앱바 전체의 동작을, layout_collapseMode는 컬랩싱 툴바 레이아웃 안에 있는 개별 뷰의 동작을 정한다.</p>
 <h4>스크롤 설정하기 – layout_scrollFlags</h4>
 <p><span class="k">layout_scrollFlags</span>는 앱바의 <b>스크롤 여부 및 방식</b>을 설정한다. 값은 <code>|</code>로 묶어 쓴다.</p>
 <div class="tbl"><table>
@@ -4890,7 +4890,7 @@ binding.extendedFab.setOnClickListener {
 <p class="sub">질문을 누르면 정답이 나온다.</p>
 <div class="qbar"><button class="toggle" type="button" id="openAll">답 모두 펼치기</button><button class="toggle" type="button" id="closeAll">답 모두 접기</button></div>
 <h3>9장 · 리소스 활용하기</h3>
-<details class="q"><summary>앱 리소스 파일명은 자바 이름 규칙을 따르며 알파벳 (①) 사용 불가. 단, (②) 디렉터리에 추가하는 파일은 파일명 자유, 이때 R 파일에는 태그의 (③) 속성값이 식별자로 등록. 빈칸에 들어갈 말은?</summary>
+<details class="q"><summary>앱 리소스 파일명은 자바 이름 규칙을 따르며 알파벳 (①) 사용 불가. (②) 디렉터리에서는 파일명을 자유롭게 정하고, R 파일에는 태그의 (③) 속성값을 식별자로 등록. 빈칸에 들어갈 말은?</summary>
 <div class="a">① 대문자 ② values ③ name<br>일반 리소스의 식별자 = 파일명. values 리소스의 식별자 = name 값, 파일명은 자유.</div></details>
 
 <details class="q"><summary>리소스 디렉터리와 리소스 종류의 연결이 <b>틀린</b> 것은?

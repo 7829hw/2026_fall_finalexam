@@ -966,7 +966,7 @@ figure.fig[data-fig="ch10-u06-fig06"] svg{min-width:520px}
     <dt>14주차</dt><dd><a href="#ch14">스트림, 분산 공유 메모리, cuBLAS</a> · 14주차 강의의 핵심 알고리즘과 CUDA 구현을 정리한다.</dd>
     <dt>공부법</dt><dd>① 각 장의 “한 줄 요약” → ② 그림과 예시로 이해 → ③ 형광펜 단어 외우기 → ④ 빈칸 모드로 셀프 테스트 → ⑤ 예상 문제</dd>
   </dl>
-  <p class="how">시험의 빈칸 문제에 나올 만한 용어를 형광펜으로 표시했다. 위의 <b>빈칸 모드</b>를 켜면 표시한 용어가 모두 가려지고, 가려진 칸을 누르면 정답이 보인다. 그림은 강의자료 슬라이드의 화면과 도식을 직접 다시 그린 것이다.</p>
+  <p class="how">상단의 <b>빈칸 모드</b>를 켜면 형광펜으로 표시한 시험 용어가 가려진다. 각 빈칸을 누르면 용어를 확인할 수 있다. 그림은 강의자료 슬라이드의 화면과 도식을 바탕으로 다시 그렸다.</p>
 </div>
 
 <!-- ============ CH09 ============ -->
@@ -975,7 +975,7 @@ figure.fig[data-fig="ch10-u06-fig06"] svg{min-width:520px}
 <h2><span class="n">09</span>행렬 곱하기, 빠른 수학, 제어 흐름</h2>
 <div class="sum"><b class="t">한 줄 요약</b>행렬 곱하기·메모리별 속도·warp 분기를 다룸.<br>행렬 곱은 global memory 구현을 shared memory tile 구현으로 개선하고, sinf 대신 __sinf(fast math)로 81.541 → 9.415 msec. warp 안 분기는 모든 path를 순차 수행하므로 분기·stride를 줄이는 배치가 핵심.</div>
 <h3>09-1 행렬 곱하기와 내적</h3>
-<p>9주차 첫 강의는 지난 시간의 행렬 전치(matrix transpose)에 이어 <span class="k">행렬 곱하기</span>(matrix multiplication)를 다룬다. 먼저 CPU로 느린 기본 구현과 캐시를 살린 outer-k 구현을 보고, 이어서 CUDA global memory 구현과 tiled approach로 속도를 높여 간다.</p>
+<p>9주차 첫 강의는 행렬 전치(matrix transpose)에 이어 <span class="k">행렬 곱하기</span>(matrix multiplication)를 다룬다. CPU 기본 구현에서 출발해 캐시를 활용하는 outer-k 구현을 살핀다. 이어 CUDA global memory 구현과 tiled approach로 실행 속도를 비교한다.</p>
 <p>강의에서는 단순하게 하려고 두 행렬을 모두 N×N <span class="k">정방 행렬</span>(square matrix)로 가정한다. 그림 9-1은 4×4 행렬 A, B를 곱해 C를 얻는 식을 원소 표기로 나타낸다.</p>
 <figure class="fig" data-fig="ch09-u01-fig01">
 <div class="ch09-u01-fig01-wrap"><svg viewBox="0 0 580 290" role="img" aria-label="정방행렬 곱 C = A·B의 원소 표기" style="display:block;width:100%;max-width:580px;height:auto;margin:0 auto"><g transform="translate(0,8)"><text x="0" y="14" font-size="13" style="fill:var(--muted)">정방 행렬 (square matrices)</text><text x="0" y="85" font-size="15" font-weight="bold" style="fill:var(--ink)">C = A · B =</text><path d="M128 10 H121 V130 H128" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><path d="M278 10 H285 V130 H278" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><text x="143" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">00</tspan></text><text x="183" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">01</tspan></text><text x="223" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">02</tspan></text><text x="263" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">03</tspan></text><text x="143" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">10</tspan></text><text x="183" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">11</tspan></text><text x="223" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">12</tspan></text><text x="263" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">13</tspan></text><text x="143" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">20</tspan></text><text x="183" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">21</tspan></text><text x="223" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">22</tspan></text><text x="263" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">23</tspan></text><text x="143" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">30</tspan></text><text x="183" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">31</tspan></text><text x="223" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">32</tspan></text><text x="263" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">33</tspan></text><text x="305" y="75" text-anchor="middle" font-size="16" style="fill:var(--ink)">·</text><path d="M328 10 H321 V130 H328" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><path d="M478 10 H485 V130 H478" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><text x="343" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">00</tspan></text><text x="383" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">01</tspan></text><text x="423" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">02</tspan></text><text x="463" y="37" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">03</tspan></text><text x="343" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">10</tspan></text><text x="383" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">11</tspan></text><text x="423" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">12</tspan></text><text x="463" y="67" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">13</tspan></text><text x="343" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">20</tspan></text><text x="383" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">21</tspan></text><text x="423" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">22</tspan></text><text x="463" y="97" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">23</tspan></text><text x="343" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">30</tspan></text><text x="383" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">31</tspan></text><text x="423" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">32</tspan></text><text x="463" y="127" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">33</tspan></text><path d="M10 160 H3 V280 H10" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><path d="M160 160 H167 V280 H160" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><text x="25" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">00</tspan></text><text x="65" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">01</tspan></text><text x="105" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">02</tspan></text><text x="145" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">03</tspan></text><text x="25" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">10</tspan></text><text x="65" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">11</tspan></text><text x="105" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">12</tspan></text><text x="145" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">13</tspan></text><text x="25" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">20</tspan></text><text x="65" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">21</tspan></text><text x="105" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">22</tspan></text><text x="145" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">23</tspan></text><text x="25" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">30</tspan></text><text x="65" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">31</tspan></text><text x="105" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">32</tspan></text><text x="145" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>c</tspan><tspan dy="4" font-size="9">33</tspan></text><text x="190" y="225" text-anchor="middle" font-size="16" style="fill:var(--ink)">=</text><path d="M215 160 H208 V280 H215" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><path d="M365 160 H372 V280 H365" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><text x="230" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">00</tspan></text><text x="270" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">01</tspan></text><text x="310" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">02</tspan></text><text x="350" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">03</tspan></text><text x="230" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">10</tspan></text><text x="270" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">11</tspan></text><text x="310" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">12</tspan></text><text x="350" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">13</tspan></text><text x="230" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">20</tspan></text><text x="270" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">21</tspan></text><text x="310" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">22</tspan></text><text x="350" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">23</tspan></text><text x="230" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">30</tspan></text><text x="270" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">31</tspan></text><text x="310" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">32</tspan></text><text x="350" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>a</tspan><tspan dy="4" font-size="9">33</tspan></text><text x="392" y="225" text-anchor="middle" font-size="16" style="fill:var(--ink)">·</text><path d="M415 160 H408 V280 H415" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><path d="M565 160 H572 V280 H565" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/><text x="430" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">00</tspan></text><text x="470" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">01</tspan></text><text x="510" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">02</tspan></text><text x="550" y="187" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">03</tspan></text><text x="430" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">10</tspan></text><text x="470" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">11</tspan></text><text x="510" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">12</tspan></text><text x="550" y="217" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">13</tspan></text><text x="430" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">20</tspan></text><text x="470" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">21</tspan></text><text x="510" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">22</tspan></text><text x="550" y="247" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">23</tspan></text><text x="430" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">30</tspan></text><text x="470" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">31</tspan></text><text x="510" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">32</tspan></text><text x="550" y="277" text-anchor="middle" font-size="13" style="fill:var(--ink)"><tspan>b</tspan><tspan dy="4" font-size="9">33</tspan></text></g></svg></div>
@@ -996,7 +996,7 @@ figure.fig[data-fig="ch10-u06-fig06"] svg{min-width:520px}
 <div class="exam"><strong>시험 포인트</strong> c<sub>ij</sub> = A의 i행 · B의 j열의 내적 = Σ a<sub>ik</sub> b<sub>kj</sub>(k = 0 ~ n−1).<br>원소 하나에 for loop 1개, 원소 (y,x) 전체에 2개 → 합쳐서 3중 for loop.</div>
 
 <h3>09-1 3중 for loop CPU 구현</h3>
-<p>배포 소스 mat-mul.cu는 행렬 곱하기를 먼저 CPU로 그대로 구현한다. 원소 하나를 계산하는 CPU 커널 함수와, 그 함수를 모든 (r, c) 위치에서 부르는 main 함수의 2중 for loop로 나뉜다.</p>
+<p>mat-mul.cu의 CPU 구현은 행렬 원소 하나를 계산하는 커널 함수와 그 함수를 호출하는 main 함수로 나뉜다. main은 2중 for loop로 모든 (r, c) 위치를 순회한다.</p>
 <p>아래 코드는 C[y][x] 하나를 계산하는 CPU 커널 함수이다. 2차원 행렬을 1차원 배열로 저장하므로 <code>y * N + x</code>처럼 직접 인덱스를 계산한다.</p>
 <pre><span class="c">// matrix size</span>
 <span class="kw">int</span> N = 5000;
@@ -1108,7 +1108,7 @@ RMS error = 0.000069</pre>
 <div class="exam"><strong>시험 포인트</strong> naive 행렬 곱하기 = 3중 for loop = O(n³). N = 5,000 → 곱셈 1,250억 번, CUDA 장비 CPU 80,313.766 msec(약 80초).</div>
 
 <h3>09-1 outer-k 구현</h3>
-<p>CPU에서도 코드 구조만 바꿔 속도를 크게 올릴 수 있다. <span class="k">outer-k</span>는 계산은 그대로 두고 3중 for loop의 순서를 바꿔, CPU의 <span class="k">L1/L2 cache</span>를 효율적으로 쓰게 하는 기법이다.</p>
+<p><span class="k">outer-k</span>는 같은 계산을 하되 3중 for loop의 순서를 바꾼다. 연속된 메모리에 접근하도록 해 CPU의 <span class="k">L1/L2 cache</span>를 더 효율적으로 쓴다.</p>
 <p>아래 코드는 슬라이드가 비교한 두 loop 순서이다. naive 구현은 k가 가장 안쪽에 있고, outer-k 구현은 k를 가장 바깥으로 뺀다.</p>
 <pre><span class="c">// naive 한 C/C++ 구현</span>
 <span class="kw">for</span> (<span class="kw">int</span> y = 0; y &lt; N; ++y) {
@@ -4309,7 +4309,7 @@ cudaMalloc( (<span class="kw">void</span>**)&amp;d_SoA_data.flags, . . . );</pre
 <h2><span class="n">10</span>원자 연산과 리덕션</h2>
 <div class="sum"><b class="t">한 줄 요약</b>race condition을 atomic operation으로 막고, 여러 값을 하나로 줄이는 리덕션을 다룸.<br>리덕션 트리 = O(n) 연산·O(log n) 단계, 단계마다 __syncthreads().<br>개선 순서 reversed → act first → single warp → warp shuffle이며 CUDA 최고 = warp shuffle.</div>
 <h3>10-1 Atomic Operation의 용도</h3>
-<p><span class="k">atomic operation</span>(원자 연산)은 여러 thread가 동시에 실행될 때 생기는 <span class="k">race condition</span>(경쟁 상태)을 해결하려고 도입되었다. 병렬 처리를 하다 보면 여러 thread가 같은 변수를 동시에 고쳐야 하는 경우가 생기고, 이때 값을 제대로 갱신하는 장치가 필요하다.</p>
+<p>여러 thread가 같은 변수를 동시에 읽고 갱신하면 <span class="k">race condition</span>(경쟁 상태)이 생길 수 있다. <span class="k">atomic operation</span>(원자 연산)은 이런 상황에서 공유 값을 안전하게 갱신하는 데 쓴다.</p>
 <p>슬라이드는 atomic operation이 쓰이는 곳을 두 가지로 나눈다.</p>
 <ul>
 <li>race condition의 해결: 여러 thread가 같은 변수를 update할 때. <span class="k">shared memory</span>, <span class="k">global memory</span> 모두 대상</li>
@@ -4365,7 +4365,7 @@ cudaMalloc( (<span class="kw">void</span>**)&amp;d_SoA_data.flags, . . . );</pre
 <div class="trap"><strong>헷갈림 주의</strong> race condition 대상 = shared memory·global memory 모두. global communication(block 간 통신) 대상 = global memory만. block이 다르면 shared memory를 공유할 수 없음.</div>
 
 <h3>10-1 Race Condition 예제</h3>
-<p>race condition은 은행 통장 잔액을 갱신하는 예로 설명할 수 있다. 서로 다른 곳에 있는 두 사람이 같은 계좌로 동시에 송금하면, 두 thread가 같은 변수 <code>account</code>를 읽고 고쳐 쓰는 상황이 된다.</p>
+<p>두 사람이 같은 계좌로 동시에 송금한다고 가정한다. 두 thread가 같은 변수 <code>account</code>를 읽은 뒤 각자 계산한 잔액을 쓰면, 한쪽의 갱신이 덮어써질 수 있다.</p>
 <p>아래 코드는 한 thread가 잔액에 500을 더하는 과정이다. 다른 thread는 같은 코드에서 500 대신 300을 더한다.</p>
 <pre><span class="kw">extern int</span> account;
 <span class="kw">int</span> current = account;
@@ -4466,7 +4466,7 @@ account = updated;</pre>
 
 <h3>10-1 Memory Locking vs Atomic Operations</h3>
 <p>race condition을 막는 방법은 여러 가지가 있다. 슬라이드는 전통적인 <span class="k">memory locking</span>과 CUDA가 채택한 atomic operation을 비교한다.</p>
-<p>그림 10-4의 왼쪽은 lock을 거는 방식이고, 오른쪽은 atomic update를 동시에 시도하는 방식이다.</p>
+<p>그림 10-4의 왼쪽에서는 lock을 얻은 thread가 갱신한다. 오른쪽에서는 여러 thread가 atomic update를 동시에 시도한다.</p>
 <figure class="fig" data-fig="ch10-u06-fig04">
 <div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start">
 <svg viewBox="0 0 300 262" role="img" aria-label="memory locking: a thread가 locked 후 update, another thread는 1.5 blocked" style="display:block;width:100%;max-width:300px;height:auto;flex:1 1 260px">
@@ -7087,7 +7087,7 @@ GPU max warp shuffle kernel: elapsed time = 12.108 msec</pre></div>
 <div class="exam"><strong>시험 포인트</strong> 선형 탐색 = unsorted 배열을 앞에서부터 비교, O(n).<br>예제 설정 N = 1G(1024³), BOUND = 1000 × 1000, 값 범위 0 ~ 999,999, target 개수 기대값 N / BOUND ≈ 1073.74개, 찾는 것은 제일 앞의 1개.</div>
 
 <h3>11-1 lin-search.cu 변수와 CPU for-loop 구현</h3>
-<p>예제 소스 lin-search.cu는 먼저 문제 크기와 결과를 담을 index 변수를 전역으로 둔다. 찾은 위치를 저장할 index는 "아직 못 찾음"을 나타낼 수 있도록 답이 될 수 없는 값으로 초기화한다.</p>
+<p>lin-search.cu는 문제 크기와 검색 결과를 저장할 index를 전역 변수로 둔다. index는 아직 값을 찾지 못했다는 뜻으로, 유효한 위치가 될 수 없는 값으로 초기화한다.</p>
 <p>아래 코드는 lin-search.cu의 전역 변수 부분이다. NVCC에서는 1G개, HIPCC(ROCm)에서는 그래픽 메모리가 작아 512M개를 쓴다.</p>
 <pre><span class="kw">const int</span> BLOCK_SIZE = <span class="s">1024</span>;
 <span class="kw">#if defined</span>(__NVCC__)
@@ -7165,7 +7165,7 @@ hostIndex = (ptrFound - ptrSrc);
 <div class="trap"><strong>헷갈림 주의</strong> <code>std::find</code>의 반환값 = 찾은 위치의 iterator(포인터), index ✘, bool ✘. 못 찾았을 때 반환값 = last(<code>ptrSrc + N</code>), nullptr ✘.</div>
 
 <h3>11-1 CUDA atomic 방식</h3>
-<p>첫 번째 CUDA 구현은 원소 1개를 thread 1개가 맡는 가장 단순한 설계이다. 여러 thread가 동시에 값을 찾을 수 있으므로 index를 <span class="k">atomicMin</span>으로 갱신해 가장 앞의 index만 남긴다.</p>
+<p>첫 CUDA 구현에서는 thread 하나가 원소 하나를 검사한다. 여러 thread가 같은 값을 찾을 수 있으므로 <span class="k">atomicMin</span>으로 결과를 갱신해 가장 작은 index를 남긴다.</p>
 <p>그림 11-2처럼 1G개 element마다 thread를 하나씩, 모두 1G개 띄워 전부 검사한다. 일치한 thread는 <code>__device__ int devIndex = INT_MAX;</code>를 <code>atomicMin()</code>으로 갱신한다.</p>
 <figure class="fig" data-fig="ch11-u09-fig02">
 <svg viewBox="0 -42 480 332" role="img" aria-label="CUDA 원소별 스레드 설계: 1G threads가 1G elements를 모두 검사하고 일치 시 atomicMin으로 devIndex 갱신" style="display:block;width:100%;max-width:480px;height:auto">
@@ -8954,7 +8954,7 @@ Index[1024] = 1040054272   2903552 862716159 . . .</pre>
 <div class="eg"><p>정렬 = 크기를 비교해 증가 순서(작은 것 → 큰 것)나 감소 순서(큰 것 → 작은 것)로 줄 세우기이다.</p></div>
 
 <h3>12-1 병렬 정렬의 고려 사항</h3>
-<p>정렬은 자료구조·알고리즘 과목에서 이미 많이 다루지만, GPU에서 병렬로 정렬하려면 CPU에서는 신경 쓰지 않던 문제를 따져야 한다. 슬라이드는 이를 Parallel Sorting Issues 세 가지로 정리한다.</p>
+<p>GPU에서 정렬할 때는 여러 연산을 동시에 실행할 수 있는지 등 CPU 정렬에서는 따로 고려하지 않던 조건을 살펴야 한다. 슬라이드는 이를 Parallel Sorting Issues 세 가지로 정리한다.</p>
 <div class="tbl"><table>
 <thead><tr><th>이슈</th><th>일반적인 질문</th><th>GPU에서의 의미</th></tr></thead>
 <tbody>
@@ -8972,7 +8972,7 @@ Index[1024] = 1040054272   2903552 862716159 . . .</pre>
 <div class="exam"><strong>시험 포인트</strong> 병렬 정렬 이슈 3가지 = 저장 위치(global / shared memory), 비교 범위(같은 TB / 다른 TB), 스레드당 원소 수.<br>다른 TB 사이 비교가 더 어려움.</div>
 
 <h3>12-1 블록 단위 구현</h3>
-<p>처음부터 큰 데이터를 다루면 어렵기 때문에, 강의는 <span class="k">thread block 하나</span>가 맡는 데이터를 정렬하는 문제부터 푼다. 이 블록 단위 정렬을 먼저 만들고, 나중에 이것을 기본 연산으로 삼아 큰 문제로 넓힌다.</p>
+<p>먼저 <span class="k">thread block 하나</span>가 맡은 데이터를 정렬한다. 블록 단위 정렬을 완성한 뒤 이를 기본 연산으로 삼아 더 큰 데이터로 확장한다.</p>
 <p>슬라이드가 정한 블록 단위 구현의 조건은 다음과 같다.</p>
 <ul>
 <li>a thread block = 1,024 threads</li>
@@ -11744,7 +11744,7 @@ CUDA_CHECK_ERROR();</pre>
 <h2><span class="n">13</span>전역 정렬과 병합 정렬 변형</h2>
 <div class="sum"><b class="t">한 줄 요약</b>1M개를 global memory에서 정렬하는 naïve 방법(phase마다 kernel launch)과 two-layer(local sort + global sort) 방법을 다룸. new counting merge sort는 sampling point로 큰 병합을 sub-block으로 나눔.<br>실측 최고 = two-layer counting merge.</div>
 <h3>13-1 global memory sort의 필요성</h3>
-<p>12장의 even-odd sort, bitonic sort, counting merge sort는 모두 thread block 하나 안에서 shared memory를 써서 원소 2,048개(2K)까지만 정렬했다. 실전에서는 이보다 훨씬 많은 데이터를 정렬해야 하므로, 이번 강의는 global memory에 있는 큰 배열 전체를 정렬하는 <span class="k">global memory sort</span>를 다룬다.</p>
+<p><span class="k">global memory sort</span>는 global memory에 있는 큰 배열 전체를 정렬한다. 12장의 even-odd sort, bitonic sort, counting merge sort는 thread block 하나의 shared memory를 사용했기 때문에 원소 2,048개(2K)까지만 다뤘다.</p>
 <ul>
 <li>block 단위 sort를 벗어나는 경우 → <span class="k">shared memory</span>를 이용하지 못함</li>
 <li>해결 방향 = global memory에 대해서 직접 sort 기법을 적용</li>
@@ -12056,7 +12056,7 @@ CUDA_CHECK_ERROR();</pre>
 <div class="exam"><strong>시험 포인트</strong> N = NUM_BLOCK × BLOCK_SIZE = 1,024 × 1,024 = 1M. phase마다 커널 하나: <code>kernel_even_odd_sort_even_phase</code>, <code>kernel_even_odd_sort_odd_phase</code>. index는 <code>gx = blockIdx.x * blockDim.x + threadIdx.x</code>.</div>
 
 <h3>13-1 even-odd 커널 반복 호출과 실행 결과</h3>
-<p>phase를 커널로 나눴으므로 바깥 for loop는 host의 <code>main()</code>이 돈다. 지금까지의 예제는 커널을 한 번만 launch했지만, 커널을 for loop 안에서 여러 번 launch해도 문제없이 동작한다.</p>
+<p>각 phase는 커널 하나에 대응한다. host의 <code>main()</code>은 바깥 for loop를 돌며 phase마다 커널을 launch한다. 앞 예제는 커널을 한 번만 launch했지만, 여기서는 각 반복에서 다시 launch한다.</p>
 <p>아래 코드는 <code>main()</code>에서 두 커널을 N/2번 반복해 launch하는 부분이다.</p>
 <pre><span class="kw">int</span> main(<span class="kw">int</span> argc, <span class="kw">const char</span>* argv[]) {
     . . .
@@ -13967,7 +13967,7 @@ check difference: OK</div>
 <h2><span class="n">14</span>스트림, 분산 공유 메모리, cuBLAS</h2>
 <div class="sum"><b class="t">한 줄 요약</b>stream·event로 복사와 계산을 겹치고, 여러 GPU 선택과 thread block cluster의 분산 shared memory, cuBLAS를 다룸. cudaMemcpyAsync는 바로 return하므로 동기화 필요. cuBLAS는 column-major이고 결과를 입력 y·C에 덮어씀.</div>
 <h3>14-1 CUDA stream 개념</h3>
-<p><span class="k">CUDA stream</span>은 GPU에 시킬 작업(operation)을 순서대로 담아 두는 줄이다. 여러 개의 stream을 만들어 서로 다른 작업을 동시에 흘려보내면, 지금까지 순서대로만 하던 복사와 계산을 겹쳐서 실행할 수 있다.</p>
+<p><span class="k">CUDA stream</span>은 GPU가 처리할 작업(operation)을 순서대로 담는 대기열이다. 서로 다른 stream에 복사와 계산 작업을 넣으면 조건에 따라 두 작업을 겹쳐서 실행할 수 있다.</p>
 <ul>
 <li>CUDA stream = a sequence of operations → <span class="k">work-queue</span>처럼 동작함</li>
 <li>stream에 넣은 순서 그대로 실행(FIFO), 실행한 작업은 queue에서 빠져나감</li>
@@ -14001,7 +14001,7 @@ check difference: OK</div>
 <div class="trap"><strong>헷갈림 주의</strong> <code>cudaStreamQuery</code> = 끝났는지 묻고 바로 반환(기다리지 않음). <code>cudaStreamSynchronize</code> = 끝날 때까지 기다림. <code>cudaDeviceSynchronize</code> = GPU 전체 대기, <code>cudaStreamSynchronize</code> = stream 1개 대기.</div>
 
 <h3>14-1 stream을 쓰는 kernel launch와 cudaMemcpyAsync</h3>
-<p>stream에 작업을 넣으려면 kernel launch와 메모리 복사에서 stream을 지정해야 한다. kernel은 실행 구성(&lt;&lt;&lt; &gt;&gt;&gt;)의 네 번째 자리에 stream을 넣고, 복사는 이름 끝에 Async가 붙은 함수를 쓴다.</p>
+<p>커널을 특정 stream에서 실행하려면 실행 구성(&lt;&lt;&lt; &gt;&gt;&gt;)의 네 번째 자리에 stream을 지정한다. 같은 stream에 메모리 복사를 넣을 때는 이름이 Async로 끝나는 함수를 호출해 stream을 전달한다.</p>
 <p>아래는 강의에서 차례로 나온 세 가지 kernel launch 형식이다.</p>
 <pre>kernel_name&lt;&lt;&lt;gridDim, blockDim&gt;&gt;&gt;(argument_list);
 kernel_name&lt;&lt;&lt;gridDim, blockDim, sharedMem&gt;&gt;&gt;(argument_list);
@@ -15652,7 +15652,7 @@ RMS error = 0.000000</pre>
 <details class="q"><summary>5,000×5,000 행렬에서 CUDA 장비의 CPU 시간은 naive 80,313.766 msec, outer-k 19,297.803 msec이다. outer-k의 속도 향상 배수는?</summary><div class="a">약 4.2배(80,313.766 ÷ 19,297.803 ≈ 4.16). ROCm 장비는 703,071.875 → 57,866.020 msec로 약 12.1배</div></details>
 <details class="q"><summary>naive 구현과 outer-k 구현의 차이로 올바른 것은?
 <ol class="opt"><li>outer-k는 곱셈 횟수가 N²으로 줄어듦</li><li>outer-k는 계산 결과가 naive와 달라짐</li><li>outer-k는 loop 순서만 바꿔 cache 사용을 개선함</li><li>outer-k는 GPU에서 실행되는 CUDA 커널</li></ol></summary><div class="a">③ – 곱셈 횟수(N³)와 결과는 같고 loop 순서만 바뀜. outer-k도 <code>__host__</code> CPU 함수</div></details>
-<details class="q"><summary>naive 구현에서 가장 안쪽 k loop가 B를 읽는 방식이 cache에 불리한 이유는?</summary><div class="a"><code>indB = k * N + x</code>라서 k가 1 늘 때마다 N칸(5,000개 float = 20,000바이트)씩 건너뛰며 B를 열 방향으로 읽기 때문. outer-k는 가장 안쪽이 x라서 B[k][x]를 한 행 안에서 연속으로 읽고, 고정된 B의 k행을 모든 y에서 다시 씀</div></details>
+<details class="q"><summary>naive 구현에서 가장 안쪽 k loop가 B의 원소를 읽는 순서와, 그 순서가 cache에 불리한 이유는?</summary><div class="a"><code>indB = k * N + x</code>라서 k가 1 늘 때마다 N칸(5,000개 float = 20,000바이트)씩 건너뛰며 B를 열 방향으로 읽기 때문. outer-k는 가장 안쪽이 x라서 B[k][x]를 한 행 안에서 연속으로 읽고, 고정된 B의 k행을 모든 y에서 다시 씀</div></details>
 
 <details class="q"><summary>global memory 행렬 곱 kernel에서 A[gy][k]의 인덱스 = (①), B[k][gx]의 인덱스 = (②)이다. 빈칸에 들어갈 말은?</summary><div class="a">① <code>gy * stride + k</code> ② <code>k * stride + gx</code>. pitched matrix이므로 N이 아니라 stride를 곱함</div></details>
 <details class="q"><summary>N = 5,000, <code>dimBlock(32, 32, 1)</code>, <code>dimGrid((N + dimBlock.x - 1) / dimBlock.x, (N + dimBlock.y - 1) / dimBlock.y, 1)</code>일 때 실행 화면의 gridDim과 total thr 출력 결과는?</summary><div class="a"><code>gridDim = 157 * 157 * 1</code>, <code>total thr = 5024 * 5024 * 1</code>. (5000 + 31) / 32 = 157 (정수 나눗셈), 157 × 32 = 5,024</div></details>
@@ -16103,7 +16103,7 @@ cublasSaxpy(handle, N, ___②___, devPtrX, 1, devPtrY, 1);</pre></summary><div c
 
 <section id="traps">
 <h2><span class="n">!</span>헷갈리는 것 모음</h2>
-<p class="sub">시험 직전 5분용</p>
+<p class="sub">시험 직전 5분 복습</p>
 <div class="tbl"><table>
 <tr><th>이거랑</th><th>이거</th><th>장</th></tr>
 <tr><td>kernel_cpu_mat_mul (원소 1개, main에 2중 loop)</td><td>kernel_cpu_mat_mul_outerK (행렬 전체, memset 필요)</td><td>9주차</td></tr>
