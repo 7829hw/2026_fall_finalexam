@@ -34,6 +34,12 @@ pre mark.y .c{color:var(--hl-ink)}
 .mpc-src{font-size:13px;color:var(--muted)}
 .mpc-trace td,.mpc-trace th{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
 .mpc-trace td b{color:var(--warn)}
+.mpc-qq{background:var(--exam-soft);border-left:4px solid var(--exam);border-radius:4px;padding:10px 14px;margin:14px 0 8px;font-size:15px}
+.mpc-qq::before{content:"기출 문제";display:block;font-size:12px;color:var(--exam);font-weight:700}
+.mpc-qq p{margin:4px 0}
+.mpc-ans{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;padding:10px 14px;margin:8px 0 18px;font-size:15px}
+.mpc-ans::before{content:"답";display:block;font-size:12px;color:var(--green);font-weight:700}
+.mpc-ans p{margin:6px 0}
 </style>
 <link rel="stylesheet" href="assets/typography.css">
 </head>
@@ -49,7 +55,7 @@ pre mark.y .c{color:var(--hl-ink)}
 <div class="wrap">
 <nav class="nav" aria-label="목차">
   <ol>
-    <li><a href="#map">기출 대응표<small>무엇을 외울까</small></a></li>
+    <li><a href="#map">기출 문제와 답<small>후기 11문제</small></a></li>
     <li><a href="#mat">행렬 곱·덧셈<small>9주차 ★★★</small></a></li>
     <li><a href="#atom">atomic·CAS<small>10주차 ★★★</small></a></li>
     <li><a href="#math">fast math<small>9주차 ★★★</small></a></li>
@@ -63,12 +69,12 @@ pre mark.y .c{color:var(--hl-ink)}
 
 <main>
 <div class="hero">
-  <p class="d">강의자료에서 교수님이 노란 형광펜으로 칠한 코드만 모아, 기출 문제에 맞춰 외울 순서대로 다시 묶었다.</p>
+  <p class="d">강의자료에서 교수님이 노란 형광펜으로 칠한 코드만 모아, 기출 문제에 맞춰 외울 순서대로 다시 묶었다. 맨 앞의 <a href="#map">기출 문제와 답</a>에 후기에 남은 기출 문제마다 답안을 적었다.</p>
   <p>원자료: 9~14주차 강의자료 18개(PDF) 중 노란 형광펜이 있는 187쪽 · 기출: 25년 2학기 수강자 후기의 문제 예시</p>
   <dl>
     <dt>표시</dt><dd>코드 안의 <span class="mpc-hl">노란 바탕</span> = 슬라이드에서 형광펜이 칠해진 부분 그대로. 분홍·보라 바탕(바뀐 줄 표시)은 형광펜이 아니므로 표시하지 않았다.</dd>
     <dt>중요도</dt><dd>★★★ = 기출 손코딩·서술에 바로 쓰는 코드, ★★ = 기출 원리 설명에 필요한 코드, ★ = 형광펜이지만 기출과 거리가 있는 코드</dd>
-    <dt>공부법</dt><dd>① <a href="#map">기출 대응표</a>로 범위 확인 → ② ★★★ 절의 코드를 손으로 써 보기 → ③ 각 절 끝의 기출 문제를 정답을 가린 채 풀기 → ④ 빈칸 모드로 용어 확인</dd>
+    <dt>공부법</dt><dd>① <a href="#map">기출 문제와 답</a>부터 외우기 → ② ★★★ 절의 코드를 손으로 써 보기 → ③ 각 절 끝의 기출 문제를 정답을 가린 채 풀기 → ④ 빈칸 모드로 용어 확인</dd>
     <dt>함께 보기</dt><dd><a href="massiveparallel_finalexam.html">대규모병렬컴퓨팅 기말고사 총정리</a> · 개념 설명과 그림은 총정리 노트에 있다.</dd>
   </dl>
   <p class="how">상단의 <b>빈칸 모드</b>를 켜면 본문의 시험 용어가 가려진다. 코드 블록은 가려지지 않으므로, 손코딩 연습은 각 절 끝의 기출 문제 정답을 접은 채로 하면 된다.</p>
@@ -76,32 +82,358 @@ pre mark.y .c{color:var(--hl-ink)}
 
 <!-- ============ MAP ============ -->
 <section id="map">
-<h2><span class="n">00</span>기출 대응표</h2>
+<h2><span class="n">00</span>기출 문제와 답</h2>
 <div class="sum"><b class="t">한 줄 요약</b><ul class="callout-list">
-  <li>기출 15문제 중 8~15번(문항당 20~25점)이 손코딩·서술형임.</li>
-  <li>행렬 커널, atomicCAS, 탐색 커널, 정렬 3종이 형광펜 코드와 바로 이어짐.</li>
-  <li>약어·함수 비교 같은 짧은 문제도 형광펜 줄에서 나옴.</li>
+  <li>25년 2학기 수강자 후기에 남은 기출 문제를 순서대로 옮기고 문제마다 답안을 적었음(이름·닉네임·과목 명칭 기재 문항 제외).</li>
+  <li>Q1~Q7은 짧은 답, Q8 이후는 손코딩·서술형(문항당 20~25점)이며 틀린 답은 0점 처리.</li>
+  <li>답안의 코드는 강의자료의 형광펜 코드를 바탕으로 작성함.</li>
 </ul></div>
 
-<h3>00-1 기출 문제 예시와 외울 코드</h3>
-<p>후기에 따르면 Q1~Q4는 약술, Q5~Q6은 객관식, Q7은 저배점 서술, Q8~Q15는 문항당 20~25점의 서술형이다. 이전 학기와 달리 대부분 손코딩이나 서술형이었고, 의미 없는 답이나 틀린 답은 0점 처리한다고 시험지에 적혀 있었다고 한다. 아래 표는 후기에 남은 문제 예시를 형광펜 코드와 짝지은 것이다.</p>
+<h3 id="qa-abbr">00-1 약어의 전체 명칭: SM, CAS, GEMM, GEMV</h3>
+<p>약어 문제는 영어 전체 명칭을 정확히 써야 한다. 한 줄 설명을 덧붙이면 의미를 알고 쓴 답이 된다.</p>
+<div class="mpc-qq"><p>다음 약어들의 전체 명칭: SM, CAS, GEMM, GEMV</p></div>
+<div class="mpc-ans"><div class="tbl"><table>
+<tr><th>약어</th><th>전체 명칭</th><th>덧붙일 설명</th></tr>
+<tr><td>SM</td><td><b>Streaming Multiprocessor</b></td><td>GPU의 실행 단위, SM 안에 독립 unit 여러 개, 1 unit = 32 SP + 8 SFU + 1 CU</td></tr>
+<tr><td>CAS</td><td><b>Compare And Swap</b></td><td>atomic operation 중 가장 기본, 현재 값 = 예상값일 때만 새 값으로 교체</td></tr>
+<tr><td>GEMM</td><td><b>GEneral Matrix Multiplication</b></td><td>BLAS level 3(행렬-행렬), Z ← αAB + βC, cuBLAS 함수 cublasSgemm</td></tr>
+<tr><td>GEMV</td><td><b>GEneralized Matrix-Vector multiplication</b></td><td>BLAS level 2(행렬-벡터), z ← αAx + βy, cuBLAS 함수 cublasSgemv</td></tr>
+</table></div></div>
+<div class="trap"><strong>헷갈림 주의</strong> SM = streaming <b>multi</b>processor(SP = streaming processor와 구분). GEMM = 행렬 × 행렬, GEMV = 행렬 × 벡터.</div>
+
+<h3 id="qa-cas">00-2 atomicCAS 실행 직후의 *address 값</h3>
+<p>atomicCAS 문제는 반환값 back과 old_val을 비교해 교체가 일어났는지 판단하는 문제이다. 기출의 실제 숫자는 후기에 남아 있지 않으므로, 아래 답은 규칙과 숫자 예시로 적었다.</p>
+<div class="mpc-qq"><p>(객관식) 다음과 같은 CUDA 코드가 실행된다고 가정할 때, atomicCAS의 동작 원리에 기반하여 물음에 답하시오.</p>
+<pre>int new_val = old_val + 100;
+<span class="c">// atomicCAS(address, compare, val)</span>
+int back = atomicCAS(address, old_val, new_val);</pre>
+<p>Q: 각 케이스(Case 1, Case 2)에서 주어진 old_val과 반환된 back 값을 보고, 해당 라인이 실행된 직후 *address(메모리)에 저장되어 있는 최종 값</p></div>
+<div class="mpc-ans">
+<p>atomicCAS는 아래 세 단계를 다른 thread가 끼어들 수 없게 한 번에 실행한다.</p>
+<pre>int atomicCAS(int* address, int compare, int val);
+<span class="c">// step 1. current = read (*address);</span>
+<span class="c">// step 2. (*address) = (current == compare) ? val : current;</span>
+<span class="c">// return current;   // 성공·실패와 관계없이 항상 current 반환</span></pre>
 <div class="tbl"><table>
-<tr><th>기출 문제(후기 기준)</th><th>외울 형광펜 코드</th><th>바로 가기</th></tr>
-<tr><td>약어의 전체 명칭: SM, CAS, GEMM, GEMV</td><td>SM = streaming multiprocessor, CAS = compare and swap, GEMM·GEMV(cuBLAS)</td><td><a href="#etc-abbr">약어 모음</a></td></tr>
-<tr><td>(객) atomicCAS 실행 뒤 Case 1·2의 back과 *address 값</td><td><code>back = atomicCAS( address, old_value, new_value );</code></td><td><a href="#atom-cas">10-1 atomicCAS</a></td></tr>
-<tr><td>(객) 아토믹 오퍼레이션 관련(기억 안 남)</td><td>atomicAdd·atomicMin·atomicMax, MyAtomicAdd</td><td><a href="#atom-count">10-1 count 커널</a></td></tr>
-<tr><td>(주관) cos(), cosf(), __cosf() 비교 설명</td><td><code>kernelMathTest</code>, <code>__sinf</code>·<code>__cosf</code></td><td><a href="#math-cmp">09-2 비교</a></td></tr>
-<tr><td>dev_matA·dev_matB·dev_matC(nullptr)로 C = A + B 커널과 호출 코드</td><td><code>kernel_mat_mul</code> 구조 + launch 줄</td><td><a href="#mat-ans">09-1 기출 답안</a></td></tr>
-<tr><td>같은 상황에서 C = A * B 커널과 호출 코드</td><td><code>kernel_mat_mul</code>, <code>kernel_mat_mul &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;(…)</code></td><td><a href="#mat-gpu">09-1 global memory</a></td></tr>
-<tr><td>정렬 안 된 int A[1024*1024*1024]에서 타깃 k의 개수 찾기</td><td><code>atomicAdd(&amp;devNumFound, 1)</code>, <code>kernel_search_all</code></td><td><a href="#search-all">11-2 search all</a></td></tr>
-<tr><td>같은 배열에서 타깃 정수 찾기(최초 1개만)</td><td><code>atomicMin(&amp;devIndex, i)</code>, <code>kernel_lin_search</code></td><td><a href="#search-lin">11-1 linear search</a></td></tr>
-<tr><td>[8, 2, 5, 3, 1, 7, 4, 6] Bitonic Sort 원리와 단계별 swap</td><td><code>bitonicSort</code> 재귀, <code>kernel_bitonic_sort_block</code></td><td><a href="#sort-bitonic">12-2 bitonic</a></td></tr>
-<tr><td>같은 배열로 Parallel Odd-Even Transposition Sort 단계별 기록</td><td><code>cpu_even_odd_sort</code>, <code>kernel_even_odd_sort_block</code></td><td><a href="#sort-evenodd">12-1 even-odd</a></td></tr>
-<tr><td>A[1024*1024*1024]에 대한 counting merge sort 방법 서술</td><td><code>bsearch_excl</code>·<code>bsearch_incl</code>, <code>kernel_merge_sort_step</code></td><td><a href="#sort-merge">12-3 counting merge</a></td></tr>
+<tr><th>경우</th><th>판정</th><th>실행 직후 *address</th><th>숫자 예시</th></tr>
+<tr><td>Case back == old_val</td><td>그사이 아무도 안 바꿈 → 교체 성공</td><td><b>new_val = old_val + 100</b></td><td>old_val 50, back 50 → 150</td></tr>
+<tr><td>Case back ≠ old_val</td><td>다른 thread가 먼저 바꿈 → 교체 실패</td><td><b>back</b>(메모리 값 그대로)</td><td>old_val 50, back 70 → 70</td></tr>
 </table></div>
+<ul>
+<li>근거: 반환값 back = 비교 직전에 읽은 실제 값(current)</li>
+<li>실패하면 메모리는 바뀌지 않으므로 *address = 그 순간의 값 = back</li>
+<li>표의 숫자는 이해를 돕기 위한 예시</li>
+</ul>
+</div>
+
+<h3 id="qa-atomic">00-3 아토믹 오퍼레이션 객관식</h3>
+<p>후기에는 "기억 안 남, 아토믹 오퍼레이션 관련이었나?"로만 남아 있다. 문제를 알 수 없으므로, 강의에서 강조한 atomic operation의 사실 중 객관식 보기로 나오기 쉬운 것을 정답 문장으로 정리했다.</p>
+<div class="mpc-qq"><p>(객관식) 기억 안 남. 아토믹 오퍼레이션 관련이었나?</p></div>
+<div class="mpc-ans"><ul>
+<li>atomic operation = 여러 thread가 같은 변수를 update할 때 생기는 <b>race condition</b> 해결, shared memory·global memory 모두 대상</li>
+<li>naive <code>devCount = devCount + 1</code>을 1G개 thread가 실행 → 결과가 N보다 훨씬 작음(예: 12,359)</li>
+<li>atomicAdd·atomicSub·atomicExch·atomicMin·atomicMax·atomicAnd·atomicOr·atomicXor·atomicCAS = TYPE(int, unsigned, unsigned long long, float, double) 사용, atomicInc·atomicDec = unsigned 전용</li>
+<li>atomic 함수의 반환값 = 연산 <b>전</b> 메모리 값</li>
+<li>CAS = 가장 기본 연산 → 다른 atomic 함수를 atomicCAS + while loop로 구현 가능(MyAtomicAdd), 단 하드웨어 구현보다 매우 느릴 수 있음</li>
+<li>float를 atomicCAS로 다룰 때 = <code>__float_as_int</code>·<code>__int_as_float</code>로 비트를 그대로 옮김</li>
+<li>block 안 shared memory에서 먼저 모으고 block마다 1번 global atomic → global atomic 1G번 → 1M번으로 감소</li>
+<li>atomicAdd_block = block 범위 atomic(CUDA), ROCm은 atomicAdd가 scope 자동 처리</li>
+<li>옛 architecture에서는 <code>identifier "atomicAdd" is undefined</code> 오류 → nvcc에 -arch sm_75 같은 옵션 지정</li>
+</ul></div>
+
+<h3 id="qa-cos">00-4 cos(), cosf(), __cosf() 비교</h3>
+<p>세 함수는 모두 코사인을 계산하지만 자료형, 제공 위치, 정확도와 속도가 다르다. 표로 정리하고 실행 시간 수치를 덧붙이면 된다.</p>
+<div class="mpc-qq"><p>(주관식) cos(), cosf(), __cosf() 비교 설명</p></div>
+<div class="mpc-ans">
+<div class="tbl"><table>
+<tr><th>함수</th><th>자료형</th><th>제공</th><th>정확도·속도</th></tr>
+<tr><td>cos()</td><td>double</td><td>C 표준 수학 함수(&lt;math.h&gt;), CUDA도 __device__ 버전 제공</td><td>double precision. float 변수에 쓰면 double 변환이 끼어 느려짐</td></tr>
+<tr><td>cosf()</td><td>float</td><td>&lt;math.h&gt;의 float 버전, CUDA runtime math library의 __device__ 함수</td><td>single precision, 정확한 값. 예제(core 1개) 81.541 msec</td></tr>
+<tr><td>__cosf()</td><td>float</td><td>CUDA fast-math 내장 함수(intrinsic), device 전용</td><td>빠른 근삿값(fast approximate value), 정확도 ↓. 예제 9.415 msec로 약 9배 빠름</td></tr>
+</table></div>
+<ul>
+<li>각도 단위 = 모두 radian</li>
+<li>이름 규칙: 뒤에 f = float 버전, 앞에 __ = fast-math 내장 함수</li>
+<li>float 계산은 상수 1.0f, 함수 cosf처럼 float 버전으로 맞춰야 빠름(float-safe)</li>
+<li>sin과 cos을 함께 구하면 __sincosf(x, &amp;s, &amp;c) 9.413 msec, 여기에 __fmaf_rn(곱셈+덧셈 한 단계)까지 쓰면 8.961 msec</li>
+</ul>
+</div>
+
+<h3 id="qa-add">00-5 행렬 덧셈 C = A + B 커널과 호출 코드</h3>
+<p>dev 포인터가 nullptr로만 초기화되어 있으므로 device 메모리 할당과 복사부터 써야 한다. 커널은 원소 (gy, gx) 하나를 thread 하나가 맡는다. 행렬 크기는 문제에 없으므로 N×N, host 행렬은 matA·matB·matC로 가정했다.</p>
+<div class="mpc-qq"><p>상황: 메모리에 float* dev_matA, dev_matB, dev_matC가 nullptr로 초기화. (a) 두 행렬의 합 C = A + B를 수행하기 위한 CUDA Kernel 함수 (b) 해당 커널 함수를 호출하는 Code Segment 작성</p></div>
+<div class="mpc-ans">
+<p>(a) 커널 함수는 아래와 같다. 덧셈은 같은 위치끼리 더하므로 k loop가 없다.</p>
+<pre>__global__ void kernel_mat_add(float* C, const float* A, const float* B, int N) {
+    int gy = blockIdx.y * blockDim.y + threadIdx.y; <span class="c">// row</span>
+    int gx = blockIdx.x * blockDim.x + threadIdx.x; <span class="c">// column</span>
+    if (gy &lt; N &amp;&amp; gx &lt; N) {
+        int ind = gy * N + gx; <span class="c">// to get [gy][gx]</span>
+        C[ind] = A[ind] + B[ind];
+    }
+}</pre>
+<p>(b) 호출 code segment는 아래와 같다.</p>
+<pre><span class="c">// GPU part: memory allocation</span>
+cudaMalloc((void**)&amp;dev_matA, N * N * sizeof(float));
+cudaMalloc((void**)&amp;dev_matB, N * N * sizeof(float));
+cudaMalloc((void**)&amp;dev_matC, N * N * sizeof(float));
+<span class="c">// host to device copy</span>
+cudaMemcpy(dev_matA, matA, N * N * sizeof(float), cudaMemcpyHostToDevice);
+cudaMemcpy(dev_matB, matB, N * N * sizeof(float), cudaMemcpyHostToDevice);
+<span class="c">// kernel dimensions</span>
+dim3 dimBlock(32, 32, 1);
+dim3 dimGrid((N + dimBlock.x - 1) / dimBlock.x, (N + dimBlock.y - 1) / dimBlock.y, 1);
+<span class="c">// CUDA kernel launch</span>
+kernel_mat_add &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;(dev_matC, dev_matA, dev_matB, N);
+cudaDeviceSynchronize();
+<span class="c">// device to host copy</span>
+cudaMemcpy(matC, dev_matC, N * N * sizeof(float), cudaMemcpyDeviceToHost);
+<span class="c">// free</span>
+cudaFree(dev_matA);
+cudaFree(dev_matB);
+cudaFree(dev_matC);</pre>
+<ul>
+<li>dimGrid = 올림 나눗셈 → N이 32의 배수가 아니어도 전체를 덮음</li>
+<li>if (gy &lt; N &amp;&amp; gx &lt; N) → 남는 thread가 행렬 밖을 쓰지 않게 막음</li>
+</ul>
+</div>
+
+<h3 id="qa-mul">00-6 행렬 곱셈 C = A * B 커널과 호출 코드</h3>
+<p>곱셈 커널은 강의자료 9-1의 kernel_mat_mul과 같은 구조이다. C의 원소 하나는 A의 gy행과 B의 gx열의 내적이므로 커널 안에 k loop가 하나 필요하다. 호출 code segment는 덧셈과 같고 커널 이름만 다르다.</p>
+<div class="mpc-qq"><p>상황: 메모리에 float* dev_matA, dev_matB, dev_matC가 nullptr로 초기화. (a) C = A * B를 수행하기 위한 CUDA Kernel 함수 (b) 해당 커널 함수를 호출하는 Code Segment 작성</p></div>
+<div class="mpc-ans">
+<p>(a) 커널 함수는 아래와 같다. 형광펜 표시는 슬라이드에서 칠해진 이름이다.</p>
+<pre>__global__ void <mark class="y">kernel_mat_mul</mark>(float* C, const float* A, const float* B, int N) {
+    int gy = blockIdx.y * blockDim.y + threadIdx.y;
+    int gx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (gy &lt; N &amp;&amp; gx &lt; N) {
+        float ans = 0.0f;
+        for (int k = 0; k &lt; N; ++k) {
+            int indA = gy * N + k; <span class="c">// to get A[gy][k]</span>
+            int indB = k * N + gx; <span class="c">// to get B[k][gx]</span>
+            ans += A[indA] * B[indB];
+        }
+        int indC = gy * N + gx; <span class="c">// to get C[gy][gx]</span>
+        C[indC] = ans;
+    }
+}</pre>
+<p>(b) 호출 code segment는 아래와 같다. 형광펜 표시는 슬라이드에서 칠해진 launch 줄이다.</p>
+<pre><span class="c">// GPU part: memory allocation</span>
+cudaMalloc((void**)&amp;dev_matA, N * N * sizeof(float));
+cudaMalloc((void**)&amp;dev_matB, N * N * sizeof(float));
+cudaMalloc((void**)&amp;dev_matC, N * N * sizeof(float));
+<span class="c">// host to device copy</span>
+cudaMemcpy(dev_matA, matA, N * N * sizeof(float), cudaMemcpyHostToDevice);
+cudaMemcpy(dev_matB, matB, N * N * sizeof(float), cudaMemcpyHostToDevice);
+<span class="c">// GPU part: pre-calculate the kernel dimensions</span>
+dim3 dimBlock(32, 32, 1);
+dim3 dimGrid((N + dimBlock.x - 1) / dimBlock.x, (N + dimBlock.y - 1) / dimBlock.y, 1);
+<span class="c">// CUDA kernel launch</span>
+<mark class="y">kernel_mat_mul &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;(dev_matC, dev_matA, dev_matB, N);</mark>
+cudaDeviceSynchronize();
+<span class="c">// device to host copy</span>
+cudaMemcpy(matC, dev_matC, N * N * sizeof(float), cudaMemcpyDeviceToHost);
+cudaFree(dev_matA);
+cudaFree(dev_matB);
+cudaFree(dev_matC);</pre>
+<ul>
+<li>A[gy][k] = A[gy * N + k], B[k][gx] = B[k * N + gx], C[gy][gx] = C[gy * N + gx]</li>
+<li>슬라이드 원본은 cudaMallocPitch로 할당해 N 대신 stride = devPitchA / sizeof(float)를 씀</li>
+<li>더 빠른 방법(덧붙이면 좋은 내용): TILE_WIDTH × TILE_WIDTH tile을 __shared__ s_A·s_B에 올리고 __syncthreads()로 적재·계산을 구분하는 tiled approach</li>
+</ul>
+</div>
+
+<h3 id="qa-count">00-7 정렬 안 된 A[1024*1024*1024]에서 타깃 k의 개수 찾기</h3>
+<p>1G개 원소를 thread가 나눠 검사하고, 찾은 개수를 하나의 전역 변수에 모은다. 여러 thread가 동시에 같은 변수를 늘리므로 atomic 연산이 필요하다.</p>
+<div class="mpc-qq"><p>정렬 안 된 int A[1024*1024*1024] 배열 내에서 타깃 정수 k의 개수를 찾기 위한 방법 서술</p></div>
+<div class="mpc-ans">
+<ul>
+<li>N = 1024³ = 2³⁰ = 1G개, BLOCK_SIZE = 1,024 → block 1M개, thread i가 A[i] 하나 검사</li>
+<li>전역 카운터 <code>__device__ int devCount = 0;</code></li>
+<li>A[i] == k인 thread만 <code>atomicAdd(&amp;devCount, 1)</code> → 일반 덧셈은 race condition으로 개수가 틀림</li>
+<li>커널 종료 후 cudaMemcpyFromSymbol로 devCount를 host로 복사 = k의 개수</li>
+</ul>
+<pre>__device__ int devCount = 0;
+
+__global__ void kernel_count_k(const int* pData, int N, int k) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; N &amp;&amp; pData[i] == k) {
+        atomicAdd( &amp;devCount, 1 );
+    }
+}
+    dim3 dimBlock(1024, 1, 1);
+    dim3 dimGrid((N + dimBlock.x - 1) / dimBlock.x, 1, 1);
+    kernel_count_k &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;(devPtrSrc, N, k);
+    cudaDeviceSynchronize();
+    cudaMemcpyFromSymbol(&amp;hostCount, devCount, sizeof(int), 0, cudaMemcpyDeviceToHost);</pre>
+<p>개선 방법도 함께 쓰면 좋다. 아래 세 가지는 강의에서 다룬 방법이다.</p>
+<ul>
+<li>shared memory: block마다 <code>__shared__ int sCount</code>에 먼저 세고(atomicAdd_block), thread 0이 <code>atomicAdd(&amp;devCount, sCount)</code> 1번 → global atomic 1G번 → 1M번</li>
+<li>range 방식: thread 1M개가 연속 LEN = 1,024개씩(begin = i * LEN, end = (i + 1) * LEN) 검사</li>
+<li>stride 방식: thread 1M개가 STRIDE = 1M 간격(j = i; j &lt; N; j += STRIDE)으로 검사 → 이웃 thread가 이웃 주소를 읽어 가장 효과적</li>
+<li>위치까지 필요하면 <code>int index = atomicAdd(&amp;devNumFound, 1); pIndex[index] = i;</code> → atomicAdd 반환값(이전 개수)을 저장 자리로 씀</li>
+</ul>
+</div>
+
+<h3 id="qa-first">00-8 A[1024*1024*1024]에서 타깃 정수 최초 1개 찾기</h3>
+<p>정렬되지 않은 배열이므로 이진 탐색은 쓸 수 없고 전체를 검사하는 linear search를 병렬로 한다. 여러 thread가 동시에 찾을 수 있으므로 가장 앞의 index 하나만 남기는 장치가 필요하다.</p>
+<div class="mpc-qq"><p>int A[1024*1024*1024] 배열에서 타깃 정수를 찾는 법(최초 1개만) 서술</p></div>
+<div class="mpc-ans">
+<ul>
+<li>전역 변수 <code>__device__ int devIndex = INT_MAX;</code></li>
+<li>thread i가 A[i] 검사, 같으면 <code>atomicMin(&amp;devIndex, i)</code> → 실행 순서와 무관하게 가장 작은 index만 남음</li>
+<li>종료 후 cudaMemcpyFromSymbol로 가져와 devIndex ≥ N(= INT_MAX 그대로)이면 NOT FOUND, 아니면 A[devIndex]가 최초 위치</li>
+<li>CPU처럼 break로 멈출 수 없음 → 다른 thread를 멈추지 못하므로 atomicMin으로 최솟값을 고름</li>
+</ul>
+<pre>__device__ int devIndex = INT_MAX; <span class="c">// index to the found value</span>
+
+__global__ void kernel_lin_search(const int* pData, int N, int value) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; N) {
+        if (pData[i] == value) {
+            atomicMin( &amp;devIndex, i );
+        }
+    }
+}
+    kernel_lin_search &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;(devPtrSrc, N, targetValue);
+    cudaDeviceSynchronize();
+    cudaMemcpyFromSymbol(&amp;hostIndex, devIndex, sizeof(hostIndex), 0, cudaMemcpyDeviceToHost);</pre>
+<p>thread 수를 줄이는 방법도 있다. 이때는 thread마다 여러 원소를 보므로 찾는 즉시 return으로 멈춘다.</p>
+<pre><span class="c">// range: thread 1개가 연속 LEN(1024)개 검사</span>
+__global__ void kernel_lin_search_range(const int* pData, int N, int value, int LEN) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    int begin = min( i * LEN, N );
+    int end = min( (i + 1) * LEN, N );
+    for (int j = begin; j &lt; end; ++j) {
+        if (pData[j] == value) {
+            atomicMin( &amp;devIndex, j );
+            return; <span class="c">// stop immediately</span>
+        }
+    }
+}
+<span class="c">// stride: thread 1개가 STRIDE(1024 * 1024) 간격으로 검사</span>
+__global__ void kernel_lin_search_stride(const int* pData, int N, int value, int stride) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    for (int j = i; j &lt; N; j += stride) {
+        if (pData[j] == value) {
+            atomicMin( &amp;devIndex, j );
+            return; <span class="c">// stop immediately</span>
+        }
+    }
+}</pre>
+</div>
+<div class="trap"><strong>헷갈림 주의</strong> 개수 세기 = atomicAdd, 최초 1개 = atomicMin(INT_MAX에서 시작).</div>
+
+<h3 id="qa-bitonic">00-9 [8, 2, 5, 3, 1, 7, 4, 6]의 Bitonic Sort</h3>
+<p>bitonic sort는 길이를 2, 4, 8로 늘리며 bitonic sequence를 만들고 병합한다. 아래 답은 강의의 GPU 커널(kernel_bitonic_sort_block)과 같은 비교 순서로 진행했고, swap이 일어날 때마다 배열 상태를 적었다.</p>
+<div class="mpc-qq"><p>상황: 1부터 8까지의 정수가 무작위로 섞여 있는 배열이 있다. (예: [8, 2, 5, 3, 1, 7, 4, 6]) (a) 이 배열을 오름차순으로 Bitonic Sort 하는 원리와 방법을 설명 (b) 정렬이 진행되는 과정을 단계별로 보이고, 배열 요소의 위치 변화(Swap)가 있을 때마다 그 상태 적기</p></div>
+<div class="mpc-ans">
+<p>(a) 원리와 방법은 다음과 같다.</p>
+<ul>
+<li>bitonic sequence = 증가하다가 감소하는(또는 반대) 수열</li>
+<li>bitonic merge = bitonic sequence를 반 간격(n/2) 떨어진 원소끼리 비교·교환 → 앞 절반 ≤ 뒤 절반이 되고 두 절반이 다시 bitonic → 간격을 절반씩 줄이며 반복하면 정렬됨</li>
+<li>방법: 길이 2 → 4 → 8로 늘리며, 이웃 부분 수열을 증가(↑)·감소(↓)로 번갈아 정렬해 더 긴 bitonic sequence를 만들고 병합. 마지막 단계는 전체를 ↑로 병합</li>
+<li>비교 쌍이 데이터와 무관하게 정해져 있어 한 단계의 비교를 모두 동시에 수행 가능, 단계 수 = log₂n(log₂n + 1)/2 = 8개에 6단계, 원소 수는 2의 거듭제곱</li>
+</ul>
+<p>(b) 진행 과정은 아래 표와 같다. ↑ = 작은 값을 앞으로, ↓ = 큰 값을 앞으로 보내는 비교이다.</p>
+<div class="tbl"><table class="mpc-trace">
+<tr><th>단계(비교 쌍)</th><th>swap</th><th>swap 직후 배열</th></tr>
+<tr><td>시작</td><td>–</td><td>[8, 2, 5, 3, 1, 7, 4, 6]</td></tr>
+<tr><td rowspan="2">① 길이 2, 간격 1<br>(0,1)↑ (2,3)↓ (4,5)↑ (6,7)↓</td><td>(0,1) 8↔2</td><td>[<b>2</b>, <b>8</b>, 5, 3, 1, 7, 4, 6]</td></tr>
+<tr><td>(6,7) 4↔6</td><td>[2, 8, 5, 3, 1, 7, <b>6</b>, <b>4</b>]</td></tr>
+<tr><td rowspan="2">② 길이 4, 간격 2<br>(0,2)↑ (1,3)↑ (4,6)↓ (5,7)↓</td><td>(1,3) 8↔3</td><td>[2, <b>3</b>, 5, <b>8</b>, 1, 7, 6, 4]</td></tr>
+<tr><td>(4,6) 1↔6</td><td>[2, 3, 5, 8, <b>6</b>, 7, <b>1</b>, 4]</td></tr>
+<tr><td rowspan="2">③ 길이 4, 간격 1<br>(0,1)↑ (2,3)↑ (4,5)↓ (6,7)↓</td><td>(4,5) 6↔7</td><td>[2, 3, 5, 8, <b>7</b>, <b>6</b>, 1, 4]</td></tr>
+<tr><td>(6,7) 1↔4</td><td>[2, 3, 5, 8, 7, 6, <b>4</b>, <b>1</b>]</td></tr>
+<tr><td rowspan="2">④ 길이 8, 간격 4<br>(0,4)↑ (1,5)↑ (2,6)↑ (3,7)↑</td><td>(2,6) 5↔4</td><td>[2, 3, <b>4</b>, 8, 7, 6, <b>5</b>, 1]</td></tr>
+<tr><td>(3,7) 8↔1</td><td>[2, 3, 4, <b>1</b>, 7, 6, 5, <b>8</b>]</td></tr>
+<tr><td rowspan="2">⑤ 길이 8, 간격 2<br>(0,2)↑ (1,3)↑ (4,6)↑ (5,7)↑</td><td>(1,3) 3↔1</td><td>[2, <b>1</b>, 4, <b>3</b>, 7, 6, 5, 8]</td></tr>
+<tr><td>(4,6) 7↔5</td><td>[2, 1, 4, 3, <b>5</b>, 6, <b>7</b>, 8]</td></tr>
+<tr><td rowspan="2">⑥ 길이 8, 간격 1<br>(0,1)↑ (2,3)↑ (4,5)↑ (6,7)↑</td><td>(0,1) 2↔1</td><td>[<b>1</b>, <b>2</b>, 4, 3, 5, 6, 7, 8]</td></tr>
+<tr><td>(2,3) 4↔3</td><td>[1, 2, <b>3</b>, <b>4</b>, 5, 6, 7, 8] 완료</td></tr>
+</table></div>
+<ul>
+<li>③ 뒤 [2, 3, 5, 8 | 7, 6, 4, 1] = 앞 절반 증가 + 뒤 절반 감소 → 길이 8 bitonic sequence 완성, ④~⑥이 최종 병합</li>
+<li>같은 단계 안의 swap은 겹치지 않아 실제로는 동시에 일어남(표는 순서대로 적은 것)</li>
+</ul>
+<p class="memo">강의의 CPU 재귀 버전(cpu_bitonic_sort)은 뒤 절반 안에서 방향이 한 번 더 뒤집혀 ① 단계 방향이 (↑, ↓, ↓, ↑)가 되므로 중간 배열이 다르다. 원리와 최종 결과는 같으며, 답안에는 어느 방식으로 진행했는지 밝히면 된다.</p>
+</div>
+
+<h3 id="qa-oddeven">00-10 같은 배열의 Parallel Odd-Even Transposition Sort</h3>
+<p>odd-even transposition sort는 짝수 phase와 홀수 phase를 번갈아 반복한다. 아래 답은 강의 코드(cpu_even_odd_sort)처럼 even phase를 먼저 하고, 배열 요소가 바뀔 때마다 상태를 적었다.</p>
+<div class="mpc-qq"><p>(a) 이 배열에 대해 Parallel Odd-Even Transposition Sort를 수행하는 방법을 설명하시오. (b) 정렬 과정을 단계별로 보이고, 배열 요소의 변화가 있을 때마다 기록</p></div>
+<div class="mpc-ans">
+<p>(a) 방법은 다음과 같다.</p>
+<ul>
+<li>even phase = (0,1) (2,3) (4,5) (6,7) 쌍을 비교, 앞이 크면 swap</li>
+<li>odd phase = (1,2) (3,4) (5,6) 쌍을 비교, 앞이 크면 swap</li>
+<li>한 phase 안의 쌍은 서로 겹치지 않음 → thread마다 쌍 하나를 맡아 동시에 비교(병렬)</li>
+<li>even·odd phase를 n/2번 반복(8개면 4회, 총 8 phase) → 정렬 완료 보장, O(n²) 비교</li>
+<li>GPU: thread tx가 even phase에 (2tx, 2tx+1), odd phase에 (2tx−1, 2tx)를 맡고 phase 사이에 __syncthreads()</li>
+</ul>
+<p>(b) 진행 과정은 아래 표와 같다.</p>
+<div class="tbl"><table class="mpc-trace">
+<tr><th>phase</th><th>swap</th><th>swap 직후 배열</th></tr>
+<tr><td>시작</td><td>–</td><td>[8, 2, 5, 3, 1, 7, 4, 6]</td></tr>
+<tr><td rowspan="2">1회 even</td><td>(0,1) 8↔2</td><td>[<b>2</b>, <b>8</b>, 5, 3, 1, 7, 4, 6]</td></tr>
+<tr><td>(2,3) 5↔3</td><td>[2, 8, <b>3</b>, <b>5</b>, 1, 7, 4, 6]</td></tr>
+<tr><td rowspan="3">1회 odd</td><td>(1,2) 8↔3</td><td>[2, <b>3</b>, <b>8</b>, 5, 1, 7, 4, 6]</td></tr>
+<tr><td>(3,4) 5↔1</td><td>[2, 3, 8, <b>1</b>, <b>5</b>, 7, 4, 6]</td></tr>
+<tr><td>(5,6) 7↔4</td><td>[2, 3, 8, 1, 5, <b>4</b>, <b>7</b>, 6]</td></tr>
+<tr><td rowspan="3">2회 even</td><td>(2,3) 8↔1</td><td>[2, 3, <b>1</b>, <b>8</b>, 5, 4, 7, 6]</td></tr>
+<tr><td>(4,5) 5↔4</td><td>[2, 3, 1, 8, <b>4</b>, <b>5</b>, 7, 6]</td></tr>
+<tr><td>(6,7) 7↔6</td><td>[2, 3, 1, 8, 4, 5, <b>6</b>, <b>7</b>]</td></tr>
+<tr><td rowspan="2">2회 odd</td><td>(1,2) 3↔1</td><td>[2, <b>1</b>, <b>3</b>, 8, 4, 5, 6, 7]</td></tr>
+<tr><td>(3,4) 8↔4</td><td>[2, 1, 3, <b>4</b>, <b>8</b>, 5, 6, 7]</td></tr>
+<tr><td rowspan="2">3회 even</td><td>(0,1) 2↔1</td><td>[<b>1</b>, <b>2</b>, 3, 4, 8, 5, 6, 7]</td></tr>
+<tr><td>(4,5) 8↔5</td><td>[1, 2, 3, 4, <b>5</b>, <b>8</b>, 6, 7]</td></tr>
+<tr><td>3회 odd</td><td>(5,6) 8↔6</td><td>[1, 2, 3, 4, 5, <b>6</b>, <b>8</b>, 7]</td></tr>
+<tr><td>4회 even</td><td>(6,7) 8↔7</td><td>[1, 2, 3, 4, 5, 6, <b>7</b>, <b>8</b>]</td></tr>
+<tr><td>4회 odd</td><td>없음</td><td>[1, 2, 3, 4, 5, 6, 7, 8] 완료</td></tr>
+</table></div>
+</div>
+
+<h3 id="qa-merge">00-11 A[1024*1024*1024]의 counting merge sort</h3>
+<p>counting merge sort는 정렬된 두 리스트를 합칠 때 원소마다 최종 위치를 직접 계산하는 병렬 merge sort이다. 원리, 동률 처리, shared memory 단계와 global memory 단계를 순서대로 쓰면 된다.</p>
+<div class="mpc-qq"><p>A[1024*1024*1024]에 대해서 counting merge sort 하는 법 서술</p></div>
+<div class="mpc-ans">
+<p>원리는 다음과 같다.</p>
+<ul>
+<li>정렬된 두 리스트 A, B(각 stride개)를 합칠 때 원소의 최종 위치 = 자기 리스트 안의 index + 상대 리스트에서 자기보다 앞에 올 원소 수(rank)</li>
+<li>rank는 상대 리스트에서 이진 탐색으로 구함 → 원소마다 독립 계산이라 thread마다 동시에 위치를 정하고 옮길 수 있음</li>
+<li>동률 처리: A 원소는 bsearch_exclusive(&lt; 개수), B 원소는 bsearch_inclusive(≤ 개수) → 같은 값이면 A가 앞자리, 위치 충돌 없음</li>
+</ul>
+<pre>int pos = tx &amp; (stride - 1);              <span class="c">// 리스트 안 자기 index</span>
+int* base = sData + 2 * (tx - pos);       <span class="c">// 병합할 두 리스트의 시작</span>
+int keyA = base[pos + 0];
+int keyB = base[pos + stride];
+int posA = bsearch_excl&lt;dir&gt;(keyA, base + stride, stride, stride) + pos;
+int posB = bsearch_incl&lt;dir&gt;(keyB, base + 0, stride, stride) + pos;
+__syncthreads();                          <span class="c">// 모두 읽은 뒤</span>
+base[posA] = keyA;
+base[posB] = keyB;
+__syncthreads();                          <span class="c">// 모두 쓴 뒤 다음 단계</span></pre>
+<p>1G개를 정렬하는 절차는 다음과 같다.</p>
+<ul>
+<li>① 1단계(local sort): thread block 1개(1,024 threads)가 2,048개를 shared memory에 올려 stride 1 → 2 → … → 1,024로 병합(kernel_merge_sort_block), 11단계, 끝나면 2,048개짜리 정렬 구간 2¹⁹ = 524,288개</li>
+<li>② 2단계(global sort): stride 2,048부터 2배씩 늘리며 global memory에서 병합, 한 단계 = 커널 1번(kernel_merge_sort_step), 19단계. 커널 경계가 grid 전체 동기화 역할</li>
+<li>③ global 단계는 같은 배열에서 읽고 쓰면 다른 block의 데이터를 덮어쓰므로 버퍼 2개를 ping-pong: <code>dst = 1 - dst;</code>로 src·dst를 번갈아 바꿈</li>
+<li>④ 전체 단계 수 = log₂2³⁰ = 30(11 + 19), 각 단계 O(n)개 원소를 병렬 처리</li>
+<li>개선(new counting merge sort): 리스트가 커지면 SAMPLE_STRIDE 간격 sampling point의 rank로 큰 병합을 block 하나가 처리할 sub-block 병합으로 나눔</li>
+</ul>
+<pre>int dst = 0;
+for (int stride = 2048; stride &lt; N; stride &lt;&lt;= 1) {
+    dst = 1 - dst; <span class="c">// current destination buffer</span>
+    if (dst == 1) {
+        kernel_merge_sort_step&lt;direction&gt; &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;( devPtrData1, devPtrData0, stride );
+    } else {
+        kernel_merge_sort_step&lt;direction&gt; &lt;&lt;&lt; dimGrid, dimBlock&gt;&gt;&gt;( devPtrData0, devPtrData1, stride );
+    }
+}</pre>
+</div>
 <div class="exam"><strong>시험 포인트</strong><ul class="callout-list">
-  <li>서술형 8문항 중 6문항 이상이 행렬·탐색·정렬 코드에서 나옴 → ★★★ 절부터 손코딩 연습.</li>
-  <li>후기: 많이 적으면 점수를 준다는 말이 있으나 사실 여부 불명, 틀린 답은 0점.</li>
+  <li>위치 = 자기 index + 상대 rank, A = exclusive(&lt;), B = inclusive(≤).</li>
+  <li>shared memory local sort(2,048개) → global memory merge(ping-pong 버퍼 2개).</li>
 </ul></div>
 </section>
 
