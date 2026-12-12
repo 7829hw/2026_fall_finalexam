@@ -1,4 +1,4 @@
-"""여러 검증자가 같은 파일(예: 예상 문제 섹션)에 낸 수정을 순서대로 적용 (exam-audit fix 모드, 동시 편집 방지).
+"""수정안 파일(들)을 한 파일에 순서대로 적용 (원문이 정확히 한 번 있을 때만 바꿈).
 usage: python3 -I tools/apply_edits.py <file.html> <edits.json> [<edits.json> ...]
   edits.json = {"edits": [{"old": "파일에 정확히 한 번 있는 문자열", "new": "바꿀 문자열", "why": "근거"}]}
   old가 0번 또는 2번 이상 나오면 그 수정은 건너뛰고 SKIP으로 보고(파일을 망가뜨리지 않음)

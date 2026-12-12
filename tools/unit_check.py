@@ -1,4 +1,4 @@
-"""작업 단위 조각의 자동 검사를 한 번에 실행 (본문 작성자·내용 검증자가 쓰는 명령 하나, 매뉴얼 5-4).
+"""작업 단위 조각의 자동 검사를 한 번에 실행 (본문 작성·자체 검증 단계에서 쓰는 명령 하나, 매뉴얼 5-3).
 usage: python3 -I tools/unit_check.py <workdir> <uid> [--figures] [--ui]
   body.html·quiz.html lint(--fragment) / tonelint 후보 수(문맥 판단용, 오류 아님) / 그림 placeholder·명세 오류 /
   --figures: 그림이 모두 verified인지와 그림 조각 정적 검사(본문 작성 중에는 빼고, 검증 단계에서 씀)

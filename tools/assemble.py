@@ -1,4 +1,4 @@
-"""초안 조각을 한 페이지로 조립 (exam-build / exam-update 워크플로우의 조립 단계).
+"""초안 조각을 한 페이지로 조립 (exam-build / exam-update 스킬의 조립 단계).
 usage:
   python3 -I tools/assemble.py <workdir> <page.html>                 plan.json 전체로 새 페이지
   python3 -I tools/assemble.py <workdir> <preview.html> --only <uid>  한 단위만 미리보기(검증자 렌더 확인용, 커밋 금지 _preview_*.html)
@@ -134,7 +134,7 @@ def figtail():
 TR = lambda rows: '\n'.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % t for t in rows)
 def add_css(head):
     if not css: return head
-    i = head.rindex('</style>'); return head[:i] + '\n/* ---- 워크플로우 단위별 그림 CSS ---- */\n' + '\n'.join(css) + '\n' + head[i:]
+    i = head.rindex('</style>'); return head[:i] + '\n/* ---- 단위별 그림 CSS ---- */\n' + '\n'.join(css) + '\n' + head[i:]
 
 if splice:
     P = open(page, encoding='utf-8').read(); n0 = len(P)

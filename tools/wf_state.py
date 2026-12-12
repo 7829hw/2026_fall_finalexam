@@ -1,4 +1,4 @@
-"""워크플로우 작업 폴더의 진행 상태 JSON과 결과 보고서 (재개·보고용, LLM 없이 파일로 판단).
+"""작업 폴더(.work/<slug>)의 진행 상태 JSON과 결과 보고서 (재개·보고용, LLM 없이 파일로 판단).
 usage: python3 -I tools/wf_state.py <workdir> [--compact] [--figures-detail] [--report <out.md>]
 
 작업 폴더 구조(docs/MANUAL.md 5-5)
@@ -12,7 +12,7 @@ usage: python3 -I tools/wf_state.py <workdir> [--compact] [--figures-detail] [--
   verified = verify.json이 pass 또는 issues(검증 1회 완료). 예전 폴더의 fail/incomplete는 미완료
   units[uid].figures = {manifest, legacy, counts, ready, errors[], pending_requests, need_work[fid...], batches[[fid...]...], source_changed[]}
   ready = 모든 단위가 초안·검증 완료이고 그림이 모두 verified/omitted (조립 가능)
-  --compact : 워크플로우용 짧은 한 줄 JSON
+  --compact : 짧은 한 줄 JSON
   --report  : 단위별 검증 결과(고친 것·남은 문제)·그림 상태를 마크다운으로 저장(보고서 생성에 LLM을 쓰지 않음)"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -63,7 +63,7 @@ if '--report' in sys.argv:
     os.makedirs(os.path.dirname(os.path.abspath(rp)), exist_ok=True)
     open(rp, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('REPORT:', rp)
-elif '--compact' in sys.argv:  # 워크플로우용 짧은 형식(에이전트가 옮겨 적는 크기를 줄임)
+elif '--compact' in sys.argv:  # 짧은 형식
     print(json.dumps({'plan': out['plan'], 'ready': out['ready'], 'units': {u: {'prep': x['prep'], 'draft': x['draft'], 'verify': x['verify'],
            'figures': {k: x['figures'][k] for k in ('manifest', 'ready', 'errors', 'pending_requests', 'need_work', 'batches', 'source_changed')}} for u, x in out['units'].items()}},
            ensure_ascii=False, separators=(',', ':')))

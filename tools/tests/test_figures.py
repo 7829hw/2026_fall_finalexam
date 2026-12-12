@@ -1,4 +1,4 @@
-"""도구 테스트: check_figures.py / assemble.py(그림 placeholder) / wf_state.py / pdf_prep.py / unit_check.py / autocheck.py / apply_edits.py / wf_cost.py.
+"""도구 테스트: check_figures.py / assemble.py(그림 placeholder) / wf_state.py / pdf_prep.py / unit_check.py / autocheck.py / apply_edits.py.
 실행: python3 -m pytest -q tools/tests   (또는 python3 -m unittest discover tools/tests)
 fig_render.js 테스트는 Playwright·Chromium이 있을 때만 실행."""
 import json, os, shutil, subprocess, sys, tempfile, unittest
@@ -255,7 +255,7 @@ class FigureToolTests(unittest.TestCase):
         self.f.frag(ids[0], GOOD_SVG.format(fid=ids[0]).replace('viewBox="0 0 200 60" ', '')); self.f.build(ids[0])
         full = py(TOOLS / 'check_figures.py', 'state', self.f.u1, '--json').stdout
         comp = py(TOOLS / 'check_figures.py', 'state', self.f.u1, '--compact').stdout
-        self.assertLess(len(comp) * 3, len(full))                                  # 에이전트가 옮겨 적는 크기를 크게 줄임
+        self.assertLess(len(comp) * 3, len(full))                                  # 짧은 형식이 크기를 크게 줄임
         c = json.loads(comp)['u01']
         self.assertEqual(c['figures'][ids[0]], ['failed', 'low', 1]); self.assertEqual(c['figures'][ids[1]][0], 'todo')
         self.assertEqual(c['batches'][0][0], ids[0])

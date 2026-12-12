@@ -1,4 +1,4 @@
-"""새 정형 도구 테스트: pdf_prep.py / unit_check.py / autocheck.py / apply_edits.py / wf_state.py --report / wf_cost.py."""
+"""새 정형 도구 테스트: pdf_prep.py / unit_check.py / autocheck.py / apply_edits.py / wf_state.py --report."""
 import json, shutil, sys, tempfile, unittest
 from pathlib import Path
 
@@ -86,36 +86,6 @@ class WorkdirToolTests(unittest.TestCase):
         page.write_text(page.read_text(encoding='utf-8').replace('</section>', '', 1), encoding='utf-8')
         r = py(TOOLS / 'autocheck.py', page, '--no-browser')
         self.assertIn('AUTOCHECK: 1 errors (lint)', r.stdout, r.stdout)
-
-
-class CostTests(unittest.TestCase):
-    def test_cost_dedup_failed_roles_and_versions(self):
-        d = Path(tempfile.mkdtemp())
-        try:
-            def agent(aid, label, model, msgs, sub=''):
-                p = d / sub; p.mkdir(exist_ok=True)
-                (p / ('agent-%s.meta.json' % aid)).write_text(json.dumps({'description': label, 'model': model}), encoding='utf-8')
-                (p / ('agent-%s.jsonl' % aid)).write_text('\n'.join(json.dumps({'message': m}) for m in msgs), encoding='utf-8')
-            u = lambda i, o, cr=0, cw=0: {'input_tokens': i, 'output_tokens': o, 'cache_read_input_tokens': cr, 'cache_creation_input_tokens': cw}
-            m1 = {'id': 'm1', 'model': 'claude-opus-5-5', 'usage': u(1000, 100, 10000, 0)}
-            agent('a', 'draft:u01', 'opus', [m1, m1, {'id': 'm2', 'model': 'claude-opus-5-5', 'usage': u(0, 50)}])   # 같은 메시지 중복 기록
-            agent('b', 'verify:u01', 'sonnet', [{'id': 'm3', 'model': 'claude-sonnet-5-5', 'usage': u(2000, 200)}])
-            agent('c', 'fig:build:u01:1', 'haiku', [])                                                                # 결과 없음(실패)
-            agent('a', 'draft:u01', 'opus', [m1], sub='child')                                                        # 하위 폴더의 같은 에이전트
-            r = py(TOOLS / 'wf_cost.py', d, '--json')
-            j = json.loads(r.stdout)
-            t = j['total']
-            self.assertEqual((t['agents'], t['failed'], t['calls']), (3, 1, 3))
-            self.assertEqual((t['input'], t['cache_read'], t['output']), (3000, 10000, 350))
-            exp = (4 * (1000 + 0.1 * 10000) + 20 * 150 + 2 * 2000 + 10 * 200) / 1e6
-            self.assertAlmostEqual(t['cost'], round(exp, 4), places=4)
-            roles = {(x['model'], x['key']) for x in j['rows']}
-            self.assertIn(('opus', 'draft'), roles); self.assertIn(('haiku', 'fig:build'), roles)
-            self.assertEqual(j['served_models'], {'opus-5-5': 2, 'sonnet-5-5': 1})
-            ju = json.loads(py(TOOLS / 'wf_cost.py', d, '--json', '--by', 'unit').stdout)
-            self.assertEqual({x['key'] for x in ju['rows']}, {'u01'})
-        finally:
-            shutil.rmtree(d, ignore_errors=True)
 
 
 if __name__ == '__main__':

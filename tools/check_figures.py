@@ -1,9 +1,9 @@
-"""그림 재구성 도구 (exam-units 워크플로우의 그림 단계, docs/MANUAL.md 5-6).
+"""그림 재구성 도구 (exam-units 스킬의 그림 단계, docs/MANUAL.md 5-6).
 usage:
   python3 -I tools/check_figures.py validate <unitdir> [--refresh]    manifest.json 검증·정규화 → MANIFEST: OK. 쪽 해시는 처음 또는 --refresh(그림 명세를 다시 확인함)일 때만 기록
   python3 -I tools/check_figures.py merge-requests <unitdir>          figures/requests/*.json(본문 작성자의 new/fix/omit 요청)을 manifest에 반영
   python3 -I tools/check_figures.py state <workdir|unitdir> [--write] [--uid u01] [--json | --compact]
-                                                                      그림별 상태와 작업 묶음(batches). --compact: 워크플로우용 짧은 형식
+                                                                      그림별 상태와 작업 묶음(batches). --compact: 짧은 한 줄 형식
   python3 -I tools/check_figures.py stamp <unitdir> <fid> [--model m] [--note 글] [--no-render]
                                                                       자체 확인 기록: 정적 검사(check)와 렌더 검사(fig_render.js)를 직접 실행하고
                                                                       결과·해시를 <fid>.build.json에 찍음. 둘 다 통과해야 verified
@@ -452,7 +452,7 @@ def main():
             for u, s in res.items():
                 base = W if len(res) == 1 and os.path.basename(os.path.normpath(W)) == u else os.path.join(W, 'units', u)
                 if s['manifest']: jsave(os.path.join(base, 'figures', 'progress.json'), s)
-        if '--compact' in a:  # 워크플로우가 에이전트를 거쳐 받는 짧은 형식: fid → [status, difficulty, attempts]
+        if '--compact' in a:  # 짧은 형식: fid → [status, difficulty, attempts]
             res = {u: {'manifest': s['manifest'], 'ready': s['ready'], 'errors': s['errors'], 'pending_requests': s['pending_requests'],
                        'batches': s['batches'], 'figures': {k: [v['status'], v['difficulty'], v['attempts']] for k, v in s['figures'].items()}}
                    for u, s in res.items()}
