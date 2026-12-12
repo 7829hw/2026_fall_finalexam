@@ -53,6 +53,12 @@
   window.addEventListener('beforeprint',function(){setAll(true)});
 
   if(!bar)return;
+  // Match anchor offsets to the actual header height when a title wraps.
+  if(nav&&window.ResizeObserver){
+    new ResizeObserver(function(){
+      root.style.setProperty('--header-height',bar.offsetHeight+'px');
+    }).observe(bar);
+  }
 
   /* a mouse click focuses the button; drop that focus so nothing in the bar looks "active" */
   bar.addEventListener('click',function(e){
@@ -71,7 +77,7 @@
   function setBlank(on){
     document.body.classList.toggle('blank',on);
     btn.setAttribute('aria-pressed',on?'true':'false');
-    label(btn,on?'빈칸 모드 켜짐':'빈칸 모드','빈칸');
+
     document.querySelectorAll('.k').forEach(function(k){
       k.classList.remove('show');
       if(on){k.setAttribute('tabindex','0');k.setAttribute('role','button');}
@@ -109,6 +115,15 @@
       var a=li.querySelector(':scope > a[href^="#"]');if(!a)return;
       var sec=document.getElementById(a.getAttribute('href').slice(1)),it={li:li,a:a,sec:sec,subs:[]};
       items.push(it);
+      // Keep the original label for mobile chips and the cloned bottom sheet.
+      var title=a.firstChild,small=a.querySelector('small');
+      var part=title&&title.nodeType===3&&title.data.match(/^(\d+(?:장|주차|\.\d+))(\s+.*)?$/);
+      if(part&&small){
+        var number=document.createElement('span');
+        number.className='chapter-number';number.textContent=part[1];
+        title.before(number);title.data=part[2]||'';
+        a.classList.add(part[2]?'with-note':'with-title');
+      }
       if(!sec)return;
       var hs=[].filter.call(sec.querySelectorAll('h3'),function(h){return !h.closest('details')});
       if(!hs.length)return;
@@ -229,6 +244,9 @@
         it.subs.forEach(function(s,k){s.a.classList.toggle('on',i===c&&k===sIdx)});
       });
       var act=subs[sIdx]?subs[sIdx].a:items[c].a;
+      var previous=nav.querySelector('[aria-current]');
+      if(previous)previous.removeAttribute('aria-current');
+      act.setAttribute('aria-current','location');
       if(mq.matches){
         /* phone chip bar: centre the current chapter chip */
         if(chChanged&&navOl&&navOl.scrollWidth>navOl.clientWidth){

@@ -162,6 +162,7 @@ main{min-width:0}
   .nav li a{border:1px solid var(--line);border-radius:999px;padding:0 15px;margin:0;min-height:38px;display:flex;align-items:center;white-space:nowrap;background:var(--surface);
             box-shadow:0 1px 2px rgba(20,30,40,.06)}
   .nav li a small{display:none}
+  .nav .with-note .chapter-number{margin-right:.3em}
   .nav li a.on{border-color:var(--green);background:var(--green-soft)}
   .nav ol.sub{display:none !important}
   .hero{margin-top:4px}
@@ -307,3 +308,50 @@ main figure>svg.fz{display:block}
 }
 @media (prefers-reduced-motion:reduce){.toc-fab,.toc-scrim,.toc-sheet,.toc-sheet .tw svg{transition:none}}
 @media print{.toc-fab,.toc-sheet,.toc-scrim{display:none !important}}
+
+/* 학습 도구와 페이지 이동 */
+.bar h1 .post{color:var(--muted);font-weight:400}
+.bar .icon{border-color:transparent}
+.bar .icon:hover{background:var(--paper)}
+.bar #answersBtn{margin-left:-4px}
+.bar #answersBtn[aria-pressed="false"]{border-color:var(--line);color:var(--ink)}
+.bar #answersBtn[aria-pressed="false"]:hover{background:var(--paper);border-color:var(--muted)}
+.bar #blankBtn{position:relative;padding-inline:24px}
+.bar #blankBtn::before{content:"";position:absolute;left:8px;width:.7em;height:.38em;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-.1em) rotate(-45deg);visibility:hidden}
+.bar #blankBtn[aria-pressed="true"]::before{visibility:visible}
+@media (min-width:601px){
+  .bar #answersBtn .l{display:grid}
+  .bar #answersBtn .l::after{content:"정답 모두 펼치기";visibility:hidden;height:0}
+  .bar #answersBtn + .icon{position:relative;margin-left:20px}
+  .bar #answersBtn + .icon::before{content:"";position:absolute;left:-18px;width:1px;height:20px;background:var(--line)}
+}
+@media (max-width:600px){
+  .bar #blankBtn{padding-inline:18px}
+  .bar #blankBtn::before{left:5px;width:.55em;height:.32em}
+  .bar #answersBtn{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar .icon,.bar .toggle,.nav a{transition:background-color .15s,border-color .15s,color .15s}
+}
+
+/* 데스크톱 목차 */
+@media screen and (width > 900px) and ((height > 520px) or (width > 1100px)){
+  html:has(.nav){scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--header-height,var(--bar-h)) + 16px)}
+  .bar:has(#blankBtn){position:sticky;top:env(safe-area-inset-top,0px)}
+  .nav{
+    --nav-top:calc(env(safe-area-inset-top,0px) + var(--header-height,var(--bar-h)) + 20px);
+    top:var(--nav-top);max-height:calc(100dvh - var(--nav-top) - 20px);
+    --number-width:3rem;
+  }
+  .nav li a{padding:7px 8px 7px 12px;line-height:1.45;overflow-wrap:anywhere;border-radius:0 6px 6px 0}
+  .nav li a:focus-visible{outline-offset:-2px}
+  .nav li a:hover{background:var(--surface)}
+  .nav>ol>li>a.on{background:var(--green-soft);box-shadow:inset 1px 0 var(--green)}
+  .nav a:is(.with-title,.with-note){display:grid;grid-template-columns:var(--number-width) minmax(0,1fr);align-items:baseline}
+  .nav .chapter-number{font:500 var(--text-secondary)/1.45 "JetBrains Mono",ui-monospace,monospace}
+  .nav li a.with-title small{font:inherit;color:inherit}
+  .nav a.with-note small{grid-column:2}
+  .nav ol.sub a{position:relative;padding:6px 8px 6px calc(12px + var(--number-width));font-size:var(--text-secondary)}
+  .nav ol.sub a.on{color:var(--green)}
+  .nav ol.sub li.g .sn{position:absolute;left:12px;top:8px;font-size:.8em}
+}
