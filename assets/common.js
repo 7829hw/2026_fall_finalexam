@@ -53,12 +53,6 @@
   window.addEventListener('beforeprint',function(){setAll(true)});
 
   if(!bar)return;
-  // Match anchor offsets to the actual header height when a title wraps.
-  if(nav&&window.ResizeObserver){
-    new ResizeObserver(function(){
-      root.style.setProperty('--header-height',bar.offsetHeight+'px');
-    }).observe(bar);
-  }
 
   /* a mouse click focuses the button; drop that focus so nothing in the bar looks "active" */
   bar.addEventListener('click',function(e){

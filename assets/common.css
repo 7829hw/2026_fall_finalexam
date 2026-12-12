@@ -336,13 +336,7 @@ main figure>svg.fz{display:block}
 
 /* 데스크톱 목차 */
 @media screen and (width > 900px) and ((height > 520px) or (width > 1100px)){
-  html:has(.nav){scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--header-height,var(--bar-h)) + 16px)}
-  .bar:has(#blankBtn){position:sticky;top:env(safe-area-inset-top,0px)}
-  .nav{
-    --nav-top:calc(env(safe-area-inset-top,0px) + var(--header-height,var(--bar-h)) + 20px);
-    top:var(--nav-top);max-height:calc(100dvh - var(--nav-top) - 20px);
-    --number-width:3rem;
-  }
+  .nav{--number-width:3rem}
   .nav li a{padding:7px 8px 7px 12px;line-height:1.45;overflow-wrap:anywhere;border-radius:0 6px 6px 0}
   .nav li a:focus-visible{outline-offset:-2px}
   .nav li a:hover{background:var(--surface)}
