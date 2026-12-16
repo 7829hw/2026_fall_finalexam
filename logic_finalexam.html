@@ -476,6 +476,10 @@ figure.fig figcaption b{color:var(--green)}
 .ch08-u02-fig01-c2{width:56%}
 .ch08-u02-fig01-t th,.ch08-u02-fig01-t td{vertical-align:middle;text-align:center;word-break:keep-all}
 .ch08-u02-fig01-t th{font-weight:700}
+
+/* ---- 단위별 그림 CSS ---- */
+/* u01 */
+.u01-concept-table th:first-child{white-space:nowrap}.u01-concept-table td:first-child{word-break:keep-all;min-width:5em}.u01-concept-table .k{white-space:nowrap}
 </style>
 <link rel="stylesheet" href="assets/typography.css">
 </head>
@@ -491,6 +495,7 @@ figure.fig figcaption b{color:var(--green)}
 <div class="wrap">
 <nav class="nav" aria-label="목차">
   <ol>
+    <li><a href="#concepts">요약<small>핵심 개념</small></a></li>
     <li><a href="#ch03">3장<small>논증 종류</small></a></li>
     <li><a href="#ch04">4장<small>요소 분석</small></a></li>
     <li><a href="#ch05">5장<small>구조 분석</small></a></li>
@@ -509,6 +514,7 @@ figure.fig figcaption b{color:var(--green)}
   <p>30문제 전부 객관식(각 3점, 90점 만점 후 10점 가산) · 자료: 강의자료 PDF, 녹취록, 발표자료촬영본(연습문제 판서)</p>
   <dl>
     <dt>범위</dt><dd>강의자료 [6]~[26] (4주차 1쪽 ~ 15주차 끝)</dd>
+    <dt>요약</dt><dd><a href="#concepts">논증의 핵심 개념</a> · 연역과 귀납, 논증의 구조, 세 가지 평가 기준을 한눈에 비교한다.</dd>
     <dt>3장</dt><dd><a href="#ch03">논증의 종류</a> · 연역논증과 귀납논증을 구분하고 논증 형식의 종류를 익힌다.</dd>
     <dt>4장</dt><dd><a href="#ch04">논증의 요소 분석</a> · 글에서 논증의 결론과 전제를 찾아 요소를 나눈다.</dd>
     <dt>5장</dt><dd><a href="#ch05">논증의 구조 분석</a> · 논증의 구조를 분석하고 재구성하며 강화와 약화를 판단한다.</dd>
@@ -520,6 +526,88 @@ figure.fig figcaption b{color:var(--green)}
   </dl>
   <p class="how">상단의 <b>빈칸 모드</b>를 켜면 형광펜으로 표시한 시험 용어가 가려진다. 각 빈칸을 누르면 용어를 확인할 수 있다. 그림은 강의자료 슬라이드의 화면과 도식을 바탕으로 다시 그렸다.</p>
 </div>
+
+<!-- ============ CONCEPTS ============ -->
+
+<section id="concepts">
+<h2><span class="n">요약</span>논증의 핵심 개념</h2>
+<div class="sum"><b class="t">한 줄 요약</b>논증은 주장하려는 결론과 그 결론을 뒷받침하는 이유인 전제로 구성됨. 연역은 전제가 모두 참일 때 결론이 반드시 참인지, 귀납은 결론이 참일 가능성이 얼마나 높은지로 평가함. 좋은 논증의 세 조건 = 받아들일 만한 전제, 결론과의 관련성, 결론의 범위에 걸맞은 충분한 근거.</div>
+<h3>03-1 연역과 귀납의 차이</h3>
+<p>논증의 종류는 전제가 결론을 어느 정도까지 뒷받침한다고 주장하는지에 따라 갈린다. 같은 대상에 관한 논증도 결론을 보장하려는지, 가능성을 높이려는지에 따라 평가 기준이 달라진다.</p>
+<div class="tbl u01-concept-table"><table>
+<thead><tr><th>종류</th><th>전제가 모두 참일 때의 주장</th><th>평가 기준</th></tr></thead>
+<tbody>
+<tr><th scope="row">연역</th><td>결론이 거짓일 가능성을 배제함</td><td>반례가 불가능하면 <span class="k">타당</span>, 타당하고 전제가 실제로 모두 참이면 <span class="k">건전</span></td></tr>
+<tr><th scope="row">귀납</th><td>결론이 참일 가능성이 높지만 거짓일 수도 있음</td><td>전제가 결론을 지지하는 정도에 따라 <span class="k">강함</span>과 약함으로 평가</td></tr>
+</tbody></table></div>
+<div class="ex"><p>“수강생 전원이 출석했고 민지는 수강생이다”에서 민지의 출석은 필연적으로 따라온다. ‘전원’을 ‘대부분’으로 바꾸면 두 전제가 모두 참이어도 민지가 결석했을 수 있다.</p></div>
+<div class="trap"><strong>헷갈림 주의</strong> 참·거짓은 명제의 성질, 타당·부당은 전제와 결론 사이의 관계에 대한 판정. 결론이 실제로 참이어도 그 결론에 이르는 추론은 부당할 수 있음.</div>
+
+<h3>03-8 조건명제와 타당한 추론</h3>
+<p>조건명제 P → Q는 P가 성립하면 Q도 성립한다는 뜻이다. 따라서 P는 Q의 <span class="k">충분조건</span>이고 Q는 P의 <span class="k">필요조건</span>이다. P가 참이고 Q가 거짓인 경우에만 이 조건명제가 거짓이 된다.</p>
+<ul>
+  <li><b>전건긍정법</b>　P → Q와 P에서 Q를 도출</li>
+  <li><b>후건부정법</b>　P → Q와 ~Q에서 ~P를 도출. 원래 조건명제와 <span class="k">대우</span>(~Q → ~P)는 동치</li>
+  <li><b>후건긍정·전건부정</b>　Q에서 P를 추론하거나 ~P에서 ~Q를 추론하면 부당함. P가 거짓이고 Q가 참인 경우가 두 추론의 반례</li>
+</ul>
+<div class="ex"><p>정사각형이면 직사각형이다. 가로와 세로의 길이가 다른 직사각형도 있으므로 직사각형이라는 사실만으로 정사각형이라고 단정할 수 없다.</p></div>
+
+<h3>03-19 정언명제와 모순관계</h3>
+<p>정언명제는 두 집합 S와 P의 관계를 나타낸다. ‘모든’과 ‘어떤’은 대상의 범위를, 긍정과 부정은 그 대상이 P에 속하는지를 나타낸다. 한 명제의 부정은 그 명제가 거짓이 되는 조건을 표현한다.</p>
+<div class="tbl u01-concept-table"><table>
+<thead><tr><th>전칭명제</th><th>그 부정에 해당하는 특칭명제</th></tr></thead>
+<tbody>
+<tr><td><b>A</b> 모든 S는 P이다.</td><td><b>O</b> 어떤 S는 P가 아니다.</td></tr>
+<tr><td><b>E</b> 어떤 S도 P가 아니다.</td><td><b>I</b> 어떤 S는 P이다.</td></tr>
+</tbody></table></div>
+<p>‘모두 출석했다’의 부정은 ‘한 명 이상 결석했다’이다. 한 명만 결석해도 원래 주장이 거짓이 되므로 전원이 결석할 필요는 없다.</p>
+<div class="exam"><strong>벤 다이어그램</strong> 빗금 = 해당 영역이 비어 있음. x = 그 영역에 적어도 하나가 존재함. 전제만 표시했을 때 결론의 내용까지 이미 나타나면 타당함.</div>
+
+<h3>03-24 귀납논증의 유형</h3>
+<p>귀납논증은 관찰한 사실에서 아직 확인하지 못한 사실로 나아간다. 무엇을 근거로 어디까지 결론을 넓히는지에 따라 필요한 증거가 달라진다.</p>
+<div class="tbl u01-concept-table"><table>
+<thead><tr><th>유형</th><th>추론 방향</th><th>강도를 좌우하는 조건</th></tr></thead>
+<tbody>
+<tr><td>귀납적 일반화</td><td>표본 → 모집단</td><td>표본의 크기와 대표성</td></tr>
+<tr><td>통계적 삼단논법</td><td>집단의 비율 → 개별 사례</td><td>해당 비율과 그 사례에 더 잘 맞는 하위 집단의 정보</td></tr>
+<tr><td>유비논증</td><td>두 대상의 공통점 → 다른 속성도 비슷할 가능성</td><td>결론과 관련된 유사점과 차이점</td></tr>
+<tr><td>인과논증</td><td>함께 나타난 현상 → 원인과 결과</td><td>시간 순서, 다른 원인과 공통 원인의 가능성</td></tr>
+<tr><td>최선의 설명으로의 추론</td><td>관찰한 사실 → 그 사실을 가장 잘 설명하는 가설</td><td>경쟁 가설에 비해 얼마나 잘 설명하는지</td></tr>
+</tbody></table></div>
+<p>밀의 원인 발견법에서 <b>일치법</b>은 결과가 나타난 사례들의 공통 조건을, <b>차이법</b>은 결과가 다른 두 사례에서 유일하게 다른 조건을 찾는다. 두 방법을 함께 쓰면 일치 차이 병용법이고, 두 현상의 변화가 함께 나타나는지 살피면 공변법이다.</p>
+<p><b>가설연역법</b>은 가설에서 예측을 이끌어 관찰과 비교한다. 가설 H와 보조가설 A에서 관찰 결과 O를 예측했다면 (H ∧ A) → O로 나타낸다.</p>
+<ul>
+  <li>O 관찰 → 다른 가설도 O를 설명할 수 있으므로 H의 참을 확정할 수 없음</li>
+  <li>~O 관찰 → H와 A 중 적어도 하나가 거짓. 어느 쪽이 거짓인지는 추가 근거가 필요함</li>
+</ul>
+
+<h3>04-7 숨은 전제와 자비의 원리</h3>
+<p>글에서 어떤 문장이 전제인지는 그 문장이 결론을 받아들일 이유를 제시하는지로 판단한다. 명시된 이유와 결론 사이에 빠진 연결 고리가 있으면 <span class="k">숨은 전제</span>를 찾아 보충한다.</p>
+<div class="ex"><p>“시험 기간에 도서관 좌석이 부족하므로 빈 강의실을 개방해야 한다”에서 좌석 부족은 전제이고 강의실 개방은 결론이다. 두 문장을 잇는 데는 ‘좌석이 부족할 때는 빈 강의실을 학습 공간으로 제공해야 한다’는 판단이 필요하다.</p></div>
+<p><span class="k">자비의 원리</span>는 논증자의 의도에 맞는 해석 중에서 논증을 가장 강하게 만드는 해석을 택하는 원칙이다. 숨은 전제도 논증자가 받아들일 만한 내용이어야 한다.</p>
+
+<h3>05-2 전제의 지지 구조와 강화·약화</h3>
+<p>논증의 구조는 전제들이 결론을 뒷받침하는 방식이다. 아래에서 화살표는 근거가 뒷받침하는 주장 쪽을 가리킨다. 전제 하나를 빼 보면서 나머지 전제가 어떤 역할을 하는지 비교할 수 있다.</p>
+<div class="tbl u01-concept-table"><table>
+<thead><tr><th>구조</th><th>지지 관계</th><th>구분 기준</th></tr></thead>
+<tbody>
+<tr><th scope="row">결합</th><td>(① + ②) → ③</td><td>①과 ②가 함께 있어야 하나의 근거가 됨</td></tr>
+<tr><th scope="row">합류</th><td>① → ③<br>② → ③</td><td>①을 빼도 ②가 독립적으로 ③을 지지함</td></tr>
+<tr><th scope="row">연쇄</th><td>① → ② → ③</td><td>②는 ①의 결론이자 ③의 전제인 <span class="k">중간 결론</span></td></tr>
+</tbody></table></div>
+<p>새 정보가 전제의 신뢰도나 전제와 결론 사이의 연결을 높이면 <b>강화</b>, 낮추면 <b>약화</b>가 된다. 결론을 직접 뒷받침하거나 반박하는 정보도 같은 효과를 낸다. 지지 정도에 변화가 없으면 어느 쪽에도 해당하지 않는다.</p>
+
+<h3>06-2 수용성·관련성·충분성</h3>
+<p>논증을 평가할 때는 전제 자체를 믿을 수 있는지, 그 전제가 결론을 뒷받침하는지, 근거를 모두 합치면 결론을 받아들이기에 충분한지를 구분한다. ‘시험 기간 내내 도서관 좌석이 부족하다’는 결론을 예로 들 수 있다.</p>
+<div class="tbl u01-concept-table"><table>
+<thead><tr><th>기준</th><th>근거의 문제점</th><th>대표 오류</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="k">수용성</span></th><td>고장 난 계수기의 기록을 그대로 사용함. 기록 자체를 신뢰하기 어려움</td><td>의심스러운 가정, 부적합한 권위, 순환논증</td></tr>
+<tr><th scope="row"><span class="k">관련성</span></th><td>도서관 건물이 오래됐다는 사실만 제시함. 좌석이 수요보다 부족한지 알 수 없음</td><td>인신공격, 피장파장, 허수아비 공격</td></tr>
+<tr><th scope="row"><span class="k">충분성</span></th><td>어느 날 점심에 만석이라 기다린 학생을 관찰함. 그 시간의 상황을 시험 기간 전체로 넓히기에는 근거가 부족함</td><td>성급한 일반화, 잘못된 유비, 공통 원인 무시</td></tr>
+</tbody></table></div>
+<div class="tip">같은 관찰도 결론의 범위에 따라 충분성이 달라진다. 하루 점심의 대기 기록은 ‘그날 점심에 자리를 구하지 못한 학생이 있었다’는 결론을 뒷받침하기에 충분하다.</div>
+</section>
 
 <!-- ============ CH03 ============ -->
 
